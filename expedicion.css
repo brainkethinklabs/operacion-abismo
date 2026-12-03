@@ -1,0 +1,55 @@
+/* Glass, enamel and warm instrument lighting throughout the expedition. */
+#app.menu .bg { background-position: center 34%; }
+#app.menu .shade {
+  background: linear-gradient(180deg,#02132455 0%,transparent 24%,#04172219 44%,#03131a99 90%);
+}
+#app.menu .hero:before { background: radial-gradient(ellipse,#06233550,transparent 70%); }
+#app.menu .menuform {
+  background: linear-gradient(152deg,#113541f2,#051c29f8 65%);
+  box-shadow: inset 0 1px #9cd8d54d,0 12px 40px #0005;
+}
+#app .vehicle.active {
+  background: linear-gradient(145deg,#1e5656,#102f39);
+  box-shadow: inset 0 0 0 1.5px #83d9c5;
+}
+#app .card .primary,.bubble button.primary,.field button.primary {
+  color: #18252b;
+  background: linear-gradient(160deg,#ffe5a7,#edbb63);
+  box-shadow: inset 0 1px #fff4cd,0 3px 8px #00161c2e;
+}
+button:active:not(:disabled) { filter: brightness(.93); }
+.depth,.field .readout { font-variant-numeric: tabular-nums; }
+.depth { text-shadow: 0 2px 9px #00172488; }
+.rail i.current { background: #a0f1d9; box-shadow: 0 0 7px #74debd80; }
+.is-ocean .deep {
+  background: linear-gradient(160deg,#051f2f35,#000c19);
+  opacity: calc(var(--dark,0) * .42);
+}
+#rig .beam {
+  background: radial-gradient(ellipse at 98% 5%,#d5f7efaa,#b4e5e75e 19%,#8cc8da1c 65%,transparent 90%);
+}
+.field .readout strong {
+  padding: 4px 8px; background: #031923b8; border-radius: 7px; color: #eafff7;
+}
+.field .readout strong:empty { display:none; }
+.field .coach { box-shadow:0 12px 44px #0008,inset 0 1px #fff; }
+#glass[data-depth="200"] .lamp {
+  background: radial-gradient(ellipse at 11% 7%,#c7f3e438,transparent 66%);
+}
+#glass[data-depth="1000"] .lamp {
+  background: linear-gradient(132deg,transparent 13%,#a2dfcd17 38%,#9dd3c80c 47%,transparent 59%);
+}
+#glass[data-depth="7902"] .lamp {
+  background: radial-gradient(ellipse at 13% 73%,#8ac3cb25,transparent 55%);
+}
+.field .specimen img { filter: drop-shadow(0 2px 3px #00131e88); }
+.field #countdown { font-variant-numeric:tabular-nums; text-shadow:0 0 22px #7ce7d872; }
+#app .waterline { pointer-events:none; position:absolute; inset:0; opacity:0; }
+#app.menu .waterline {
+  opacity:1;
+  background:radial-gradient(ellipse at 32% 35%,#8fe8d817,transparent 44%);
+}
+@media (prefers-reduced-motion:no-preference) {
+  #app.menu .waterline { animation:surface-light 8s ease-in-out infinite alternate; }
+  @keyframes surface-light { from {transform:translateY(-1.2%);opacity:.25} to {transform:translateY(2%);opacity:1} }
+}
