@@ -14,4 +14,4 @@ Para probar en local, abre `index.html` o ejecuta `python -m http.server 8000` e
 
 ## Imagen y sonido
 
-La versión 1.1 incorpora recreaciones visuales de la superficie del Pacífico y el talud, así como un ambiente de cabina sintetizado que cambia con la profundidad. El primer toque habilita el sonido. Las señales de captura, muestreo y análisis acompañan los controles táctiles. Los fondos de los visores conservan la iluminación y las partículas animadas mientras se preparan los videos de Seedance.
+La versión 1.1.1 incorpora recreaciones visuales de la superficie del Pacífico y el talud, así como un ambiente de cabina sintetizado que cambia con la profundidad. El primer toque habilita el sonido. Las señales de captura, muestreo y análisis acompañan los controles táctiles. Los fondos de los visores conservan la iluminación y las partículas animadas mientras se preparan los videos de Seedance.
