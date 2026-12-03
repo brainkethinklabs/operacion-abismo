@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#061923"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="Arte/icon-192.png"><link rel="icon" href="Arte/icon-192.png"><link rel="manifest" href="abismo.webmanifest"><meta name="application-version" content="1.1.1"><link rel="preload" href="Arte/pacifico.webp" as="image" fetchpriority="high"><title>ABISMO · Chile a 8000 metros de profundidad</title><style>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#061923"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="Arte/icon-192.png"><link rel="icon" href="Arte/icon-192.png"><link rel="manifest" href="abismo.webmanifest"><meta name="application-version" content="1.2.0"><link rel="preload" href="Arte/pacifico.webp" as="image" fetchpriority="high"><title>ABISMO · Chile a 8000 metros de profundidad</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#04131d;color:#f5fbff;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}#app{position:relative;isolation:isolate;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:max(12px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));gap:8px;background:#06141e}.bg,.shade,.scene{position:absolute;inset:0;pointer-events:none}.bg{z-index:-4;background-size:cover;background-position:center;transition:filter .7s;animation:slowzoom 24s ease-in-out infinite alternate}.shade{z-index:-2;background:linear-gradient(180deg,#04132280,transparent 36%,#061725bb 58%,#04121df5 93%)}.scene{z-index:-3;overflow:hidden}.scene[hidden]{display:none}.deep{position:absolute;inset:0;background:linear-gradient(165deg,#052c3f,#000913 85%);opacity:var(--dark,0);transition:opacity 1s}.particle{position:absolute;inset:-20%;opacity:.45;background-image:radial-gradient(circle,#d7e9df 0 1px,transparent 1.6px),radial-gradient(circle,#91c8db 0 .8px,transparent 1.6px);background-size:101px 137px,153px 179px;animation:drift 17s linear infinite;mask-image:linear-gradient(transparent,#000 25%,#000)}.submarine{position:absolute;left:50%;top:38%;width:min(48vw,420px);height:24vh;object-fit:contain;transform:translate(-50%,-50%);filter:brightness(var(--sub-light,1)) drop-shadow(0 6px 12px #0009);transition:top 1.35s cubic-bezier(.3,0,.35,1),filter .8s;z-index:1}.submarine.moving{top:51%}.beam{position:absolute;left:50%;top:39%;width:min(42vw,340px);height:26vh;transform:translate(-92%,-17%);clip-path:polygon(95% 4%,100% 6%,0 98%,0 35%);background:linear-gradient(260deg,#dcf7fc50,transparent 80%);filter:blur(6px);transition:top 1.35s}.scene:has(.moving) .beam{top:52%}.scene:has(.moving) .particle{animation-duration:3s}.scene.launching .deep{animation:submerge 3.1s ease both}.scene.launching .particle{animation:submerge 3.1s ease both}.scene.launching .submarine{left:27%;top:64%;width:min(22vw,180px);height:15vh;animation:launch 3.1s ease both}.scene.launching .beam{display:none}
 header{display:flex;align-items:center;gap:10px;justify-content:space-between;position:relative;min-height:34px}.mark{font-size:12px;letter-spacing:.17em;font-weight:800;color:#fff;white-space:nowrap}#head{font-size:10px;letter-spacing:.10em;color:#cce7ef;text-align:center}.topbuttons{display:flex;gap:8px}.utility{font-size:11px;min-height:34px;border:1px solid #d5e9f84d;border-radius:18px;padding:6px 11px;background:#092534a8;color:#e6f2f8;font-weight:650;white-space:nowrap}
 .content{width:min(100%,860px);margin:auto auto 0;display:flex;flex-direction:column;gap:10px;position:relative;min-height:0}.hero{margin-bottom:4vh;text-shadow:0 3px 16px #0009}.title{font-weight:900;font-size:clamp(54px,10vw,120px);line-height:.88;letter-spacing:-.065em;margin:0;background:linear-gradient(180deg,#fff 40%,#9ddde9 95%);background-clip:text;color:transparent;text-shadow:none}.title .pre{display:block;color:#f8fbff;font-size:.30em;letter-spacing:.24em;line-height:1.6;font-weight:750}.hero .sub{font-size:clamp(17px,3vw,24px);font-style:italic;font-weight:650;margin-top:10px}.eyebrow,.stage-title{letter-spacing:.14em;font-size:10px;font-weight:800;text-transform:uppercase;color:#9adddf}.sub{font-size:15px;line-height:1.4;margin:0;color:#d1e3e8}.small{font-size:12px;color:#c1d6de;line-height:1.25}.footer-text{font-size:10px;color:#a5c0c9;letter-spacing:.05em}.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}.link{background:transparent;border:0;color:#bfe2ec;text-decoration:underline;font-weight:650;font-size:12px;min-height:34px;padding:6px 9px}
@@ -123,12 +123,11 @@ html,body{overflow:clip}
 body{position:fixed;inset:0}
 #app{overflow:clip}
 #app.sampling #content{position:fixed;inset:0;width:100vw;height:100dvh;translate:none!important;transform:none!important;overflow:clip}
-</style><link rel="stylesheet" href="expedicion.css?v=1.1"></head><body><div id="app"><div class="bg" id="priorBg"></div><div class="bg" id="bg"></div><div class="scene" id="scene" hidden><div class="deep" id="deep"></div><div class="particle"></div><div id="rig"><div class="hull"><div class="beam"></div><img class="submarine" id="submarine" alt="Sumergible seleccionado"><div class="engine" aria-hidden="true"><i style="--size:3px;--dx:35px;--dy:-12px;--period:0.60s;--delay:-0.00s"></i><i style="--size:4px;--dx:39px;--dy:-19px;--period:0.73s;--delay:-0.13s"></i><i style="--size:5px;--dx:43px;--dy:-26px;--period:0.86s;--delay:-0.26s"></i><i style="--size:6px;--dx:47px;--dy:-33px;--period:0.99s;--delay:-0.39s"></i><i style="--size:3px;--dx:51px;--dy:-40px;--period:0.60s;--delay:-0.52s"></i><i style="--size:4px;--dx:55px;--dy:-12px;--period:0.73s;--delay:-0.65s"></i><i style="--size:5px;--dx:59px;--dy:-19px;--period:0.86s;--delay:-0.78s"></i><i style="--size:6px;--dx:63px;--dy:-26px;--period:0.99s;--delay:-0.91s"></i><i style="--size:3px;--dx:67px;--dy:-33px;--period:0.60s;--delay:-1.04s"></i><i style="--size:4px;--dx:71px;--dy:-40px;--period:0.73s;--delay:-1.17s"></i><i style="--size:5px;--dx:75px;--dy:-12px;--period:0.86s;--delay:-1.30s"></i><i style="--size:6px;--dx:79px;--dy:-19px;--period:0.99s;--delay:-1.43s"></i></div></div></div></div><div class="shade"></div><div class="waterline" aria-hidden="true"></div><header><span class="mark">ABISMO</span><span id="head"></span><button id="restart" class="link" onclick="if(state==='end'||confirm('¿Volver al inicio y borrar esta bitácora?'))reset()">Reiniciar</button></header><main class="content" id="content"></main></div><div id="wash" hidden aria-hidden="true"><video id="breaker" src="Arte/Ola_2x.webm" preload="none" muted playsinline disablepictureinpicture></video></div><dialog class="notebook" id="notebook"><div class="eyebrow">BITÁCORA CIENTÍFICA</div><div id="notes"></div><nav><button class="link" id="prevNote" onclick="pageNote(-1)">Anterior</button><span id="noteIndex" class="small"></span><button class="link" id="nextNote" onclick="pageNote(1)">Siguiente</button></nav><button class="primary" onclick="document.getElementById('notebook').close()">Cerrar bitácora</button></dialog><script src="sonido.js?v=1.1"></script><script>const DATA={"stages":[{"depth":200,"title":"La última luz","lesson":"La luz del Sol se debilita al atravesar el agua. La cantidad de luz depende de las condiciones del océano. El fitoplancton necesita luz para hacer fotosíntesis.","questions":[{"prompt":"¿Qué pasa con la luz al bajar?","options":["Se debilita","Aumenta","No cambia"],"correct":0,"explanation":"Recuerda lo aprendido: Se debilita."},{"prompt":"¿Qué necesita el fitoplancton para hacer fotosíntesis?","options":["Luz","Arena","Oscuridad total"],"correct":0,"explanation":"Recuerda lo aprendido: Luz."},{"prompt":"¿La luz desaparece siempre a la misma profundidad?","options":["No, depende del agua","Sí, en todos los mares","Solo de noche"],"correct":0,"explanation":"Recuerda lo aprendido: No, depende del agua."}],"cards":[{"title":"La luz se debilita","text":"Al bajar, el agua absorbe y dispersa la luz del Sol. La profundidad hasta la que llega depende de las condiciones del océano."},{"title":"Vida que usa la luz","text":"El fitoplancton utiliza la luz para hacer fotosíntesis. No todos los mares pierden la luz a la misma profundidad. Los copépodos son pequeños crustáceos del zooplancton."}],"mini":{"slot":2,"title":"Observatorio de plancton","mode":"moving","description":"Toca los tres copépodos que pasan por el visor. Puedes detener su movimiento.","finish":"¡Tres observaciones registradas! Los copépodos son pequeños crustáceos del zooplancton.","rounds":[{"prompt":"Registra 3 organismos","items":[{"label":"Copépodo 1","icon":"copepod","valid":true},{"label":"Copépodo 2","icon":"copepod","valid":true},{"label":"Copépodo 3","icon":"copepod","valid":true}]}]}},{"depth":1000,"title":"Nieve marina","lesson":"La luz solar ya no es significativa. La nieve marina son partículas orgánicas que caen desde las capas superiores y pueden alimentar organismos profundos.","questions":[{"prompt":"¿Qué es la nieve marina?","options":["Partículas orgánicas","Hielo de las nubes","Piedras calientes"],"correct":0,"explanation":"Recuerda lo aprendido: Partículas orgánicas."},{"prompt":"¿De dónde vienen muchas de esas partículas?","options":["De capas superiores","Del espacio","De volcanes siempre"],"correct":0,"explanation":"Recuerda lo aprendido: De capas superiores."},{"prompt":"¿Qué necesita la cápsula para iluminar?","options":["Focos artificiales","Luz solar directa","Nada"],"correct":0,"explanation":"Recuerda lo aprendido: Focos artificiales."}],"cards":[{"title":"Un mundo sin Sol","text":"A unos 1.000 m la luz solar ya no es significativa. Los focos del sumergible permiten observar el entorno."},{"title":"Nieve que alimenta","text":"La nieve marina está formada por partículas orgánicas que caen desde las capas superiores. Es alimento para muchos organismos profundos. En la muestra virtual, distinguiremos estos restos orgánicos de una roca o una burbuja."}],"mini":{"slot":0,"title":"Recolector de nieve marina","mode":"sort","description":"Selecciona los tres restos orgánicos. Deja las burbujas y la roca.","finish":"¡Muestra virtual lista! La nieve marina transporta materia orgánica hacia aguas profundas.","rounds":[{"prompt":"Clasifica 3 restos orgánicos","items":[{"label":"Roca","icon":"rock","valid":false},{"label":"Restos de plancton","icon":"snow","valid":true},{"label":"Agregado orgánico","icon":"snow","valid":true},{"label":"Burbuja","icon":"bubble","valid":false},{"label":"Fragmento orgánico","icon":"snow","valid":true}]}]}},{"depth":4000,"title":"El peso invisible","lesson":"El peso del agua aumenta la presión con la profundidad. A 4.000 m es del orden de cientos de atmósferas. La cápsula está diseñada para resistirla.","questions":[{"prompt":"¿Qué aumenta al descender?","options":["La presión","La luz solar","El viento"],"correct":0,"explanation":"Recuerda lo aprendido: La presión."},{"prompt":"¿Cómo es la presión aquí?","options":["Muy alta","Cero","Igual a la superficie"],"correct":0,"explanation":"Recuerda lo aprendido: Muy alta."},{"prompt":"¿Por qué hace falta una cápsula especial?","options":["Para resistir la presión","Para producir luz solar","Para calentar el océano"],"correct":0,"explanation":"Recuerda lo aprendido: Para resistir la presión."}],"cards":[{"title":"El peso del agua","text":"Cuanto más abajo estamos, más agua tenemos encima. Por eso aumenta la presión."},{"title":"Una cápsula resistente","text":"A 4.000 m la presión es muy alta: del orden de cientos de atmósferas. La cápsula está diseñada para resistirla."}]},{"depth":6000,"title":"La frontera hadal","lesson":"La zona hadal comienza aproximadamente a 6.000 m. La Fosa de Atacama se relaciona con la subducción de la placa de Nazca bajo Sudamérica. También hay vida a gran profundidad.","questions":[{"prompt":"¿Dónde comienza aproximadamente la zona hadal?","options":["6.000 metros","20 metros","100 metros"],"correct":0,"explanation":"Recuerda lo aprendido: 6.000 metros."},{"prompt":"¿Qué placas intervienen en la fosa?","options":["Nazca y Sudamérica","Solo la Antártica","Ninguna"],"correct":0,"explanation":"Recuerda lo aprendido: Nazca y Sudamérica."},{"prompt":"¿Existe vida en la zona hadal?","options":["Sí","Nunca","Solo árboles"],"correct":0,"explanation":"Recuerda lo aprendido: Sí."}],"cards":[{"title":"Más allá de los 6.000 m","text":"La zona hadal comienza aproximadamente a 6.000 metros. A pesar de sus condiciones extremas, existe vida."},{"title":"Cómo nace una fosa","text":"La Fosa de Atacama se relaciona con la placa de Nazca que desciende bajo la placa Sudamericana."}]},{"depth":7680,"title":"Una expedición histórica","lesson":"En JCATE 2026, científicos de Chile y China investigaron la fosa utilizando el Fendouzhe y el Tansuo-1. Valeria Cortés descendió a 7.680 m. Esta estación es un homenaje educativo, no una recreación exacta.","questions":[{"prompt":"¿Qué países colaboraron en JCATE?","options":["Chile y China","Chile y Canadá","Japón y España"],"correct":0,"explanation":"Recuerda lo aprendido: Chile y China."},{"prompt":"¿Qué vehículo se usó en JCATE?","options":["Fendouzhe","Un velero","Audacia"],"correct":0,"explanation":"Recuerda lo aprendido: Fendouzhe."},{"prompt":"¿A qué profundidad llegó Valeria Cortés?","options":["7.680 m","200 m","100 m"],"correct":0,"explanation":"Recuerda lo aprendido: 7.680 m."}],"cards":[{"title":"Chile y China","text":"En JCATE 2026, Chile y China colaboraron para explorar la fosa con el Fendouzhe, desde el Tansuo-1."},{"title":"Una inmersión histórica","text":"La científica chilena Valeria Cortés descendió a 7.680 metros. Recordamos este hito independientemente del sumergible que elegiste."}]},{"depth":7902,"title":"El depredador de la oscuridad","lesson":"Dulcibella camanchaca es un pequeño crustáceo anfípodo depredador. Se recuperaron ejemplares a 7.902 m en 2023 mediante un lander; su descripción científica se publicó en 2024.","questions":[{"prompt":"¿Qué es Dulcibella camanchaca?","options":["Un crustáceo","Una planta","Una roca"],"correct":0,"explanation":"Recuerda lo aprendido: Un crustáceo."},{"prompt":"¿A qué profundidad se recuperaron ejemplares?","options":["7.902 m","200 m","10 m"],"correct":0,"explanation":"Recuerda lo aprendido: 7.902 m."},{"prompt":"¿Qué equipo recuperó las muestras?","options":["Un lander","Un avión","Un buzo recreativo"],"correct":0,"explanation":"Recuerda lo aprendido: Un lander."}],"cards":[{"title":"Un pequeño depredador","text":"Dulcibella camanchaca es un crustáceo anfípodo depredador, adaptado a las profundidades. Los anfípodos tienen cuerpo segmentado y patas articuladas."},{"title":"Una muestra excepcional","text":"Ejemplares de Dulcibella fueron recuperados a 7.902 m en 2023 por un lander; su descripción científica se publicó en 2024."}],"mini":{"slot":0,"title":"Laboratorio hadal","mode":"match","description":"Compara las ilustraciones y reconoce las características de un anfípodo.","finish":"¡Ficha completa! Dulcibella camanchaca es un anfípodo depredador; esta ilustración es un esquema, no una identificación taxonómica.","rounds":[{"prompt":"Busca el cuerpo segmentado con patas articuladas.","items":[{"label":"Medusa","icon":"jelly","valid":false},{"label":"Anfípodo","icon":"amphi","valid":true},{"label":"Pez","icon":"fish","valid":false}]},{"prompt":"Ahora señala las patas articuladas del crustáceo.","items":[{"label":"Patas","icon":"legs","valid":true},{"label":"Aleta","icon":"fin","valid":false},{"label":"Tentáculos","icon":"tentacle","valid":false}]}]}},{"depth":8000,"title":"Ocho mil metros bajo Chile","lesson":"En 2018, el lander Audacia alcanzó 8.081 m. El Limiting Factor exploró la fosa en 2022. Los hitos de esta experiencia pertenecen a distintas expediciones científicas.","questions":[{"prompt":"¿Qué llegó a 8.081 m en 2018?","options":["Audacia","Un dron aéreo","El Tansuo-1"],"correct":0,"explanation":"Recuerda lo aprendido: Audacia."},{"prompt":"¿Qué sumergible tripulado exploró en 2022?","options":["Limiting Factor","Un velero","Un avión"],"correct":0,"explanation":"Recuerda lo aprendido: Limiting Factor."},{"prompt":"¿Qué representa esta expedición?","options":["Un recorrido educativo","Un récord personal real","Una licencia de pilotaje"],"correct":0,"explanation":"Recuerda lo aprendido: Un recorrido educativo."}],"cards":[{"title":"Audacia y el fondo","text":"En 2018, el lander Audacia alcanzó 8.081 m. En 2022, el sumergible Limiting Factor exploró la fosa."},{"title":"Una aventura de conocimiento","text":"Nuestra expedición reúne hitos de distintas misiones científicas. Es una experiencia educativa, no una inmersión real ni una licencia de pilotaje."}]}]};const IMG={"ship_real": "Arte/base-ship_real.jpg", "ship_portrait": "Arte/base-ship_portrait.jpg", "ocean": "Arte/base-ocean.jpg", "deep": "Arte/base-deep.jpg", "hadal": "Arte/base-hadal.jpg", "abyss": "Arte/base-abyss.jpg", "fendouzhe": "Arte/base-fendouzhe.jpg", "limiting": "Arte/base-limiting.jpg", "subf": "Arte/subf.webp", "subl": "Arte/subl.webp", "scientist": "Arte/base-scientist.png", "muestra": "Arte/muestra.webp", "tableta": "Arte/tableta.webp", "logro": "Arte/logro.webp"};const AUDIO={"ambient": "Arte/base-ambient.wav", "tap": "Arte/base-tap.wav", "splash": "Arte/base-splash.wav", "descent": "Arte/base-descent.wav", "success": "Arte/base-success.wav"};let ambient=null, state='menu',name='',vehicle=0,stage=0,card=0,question=0,answer=-1,correct=false,order=[],timer=null,anim=0,depth=0,completed=0,notes=[],notePage=0,target=0;const V=[{name:'Fendouzhe',year:'JCATE 2026',ship:'Tansuo-1',image:'fendouzhe',sprite:'subf'},{name:'Limiting Factor',year:'Atacama Hadal 2022',ship:'DSSV Pressure Drop',image:'limiting',sprite:'subl'}];const $=id=>document.getElementById(id),escape=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));const fmt=n=>Math.round(n).toLocaleString('es-CL');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+</style><link rel="stylesheet" href="expedicion.css?v=1.2.0"></head><body><div id="app"><div class="bg" id="priorBg"></div><div class="bg" id="bg"></div><div class="scene" id="scene" hidden><div class="deep" id="deep"></div><div class="particle"></div><div id="rig"><div class="hull"><div class="beam"></div><img class="submarine" id="submarine" alt="Sumergible seleccionado"><div class="engine" aria-hidden="true"><i style="--size:3px;--dx:35px;--dy:-12px;--period:0.60s;--delay:-0.00s"></i><i style="--size:4px;--dx:39px;--dy:-19px;--period:0.73s;--delay:-0.13s"></i><i style="--size:5px;--dx:43px;--dy:-26px;--period:0.86s;--delay:-0.26s"></i><i style="--size:6px;--dx:47px;--dy:-33px;--period:0.99s;--delay:-0.39s"></i><i style="--size:3px;--dx:51px;--dy:-40px;--period:0.60s;--delay:-0.52s"></i><i style="--size:4px;--dx:55px;--dy:-12px;--period:0.73s;--delay:-0.65s"></i><i style="--size:5px;--dx:59px;--dy:-19px;--period:0.86s;--delay:-0.78s"></i><i style="--size:6px;--dx:63px;--dy:-26px;--period:0.99s;--delay:-0.91s"></i><i style="--size:3px;--dx:67px;--dy:-33px;--period:0.60s;--delay:-1.04s"></i><i style="--size:4px;--dx:71px;--dy:-40px;--period:0.73s;--delay:-1.17s"></i><i style="--size:5px;--dx:75px;--dy:-12px;--period:0.86s;--delay:-1.30s"></i><i style="--size:6px;--dx:79px;--dy:-19px;--period:0.99s;--delay:-1.43s"></i></div></div></div></div><div class="shade"></div><div class="waterline" aria-hidden="true"></div><header><span class="mark">ABISMO</span><span id="head"></span><button id="restart" class="link" onclick="if(state==='end'||confirm('¿Volver al inicio y borrar esta bitácora?'))reset()">Reiniciar</button></header><main class="content" id="content"></main></div><div id="wash" hidden aria-hidden="true"><video id="breaker" src="Arte/Ola_2x.webm" preload="none" muted playsinline disablepictureinpicture></video></div><dialog class="notebook" id="notebook"><div class="eyebrow">BITÁCORA CIENTÍFICA</div><div id="notes"></div><nav><button class="link" id="prevNote" onclick="pageNote(-1)">Anterior</button><span id="noteIndex" class="small"></span><button class="link" id="nextNote" onclick="pageNote(1)">Siguiente</button></nav><button class="primary" onclick="document.getElementById('notebook').close()">Cerrar bitácora</button></dialog><script src="sonido.js?v=1.1"></script><script>const DATA={"stages":[{"depth":200,"title":"La última luz","lesson":"La luz del Sol se debilita al atravesar el agua. La cantidad de luz depende de las condiciones del océano. El fitoplancton necesita luz para hacer fotosíntesis.","questions":[{"prompt":"¿Qué pasa con la luz al bajar?","options":["Se debilita","Aumenta","No cambia"],"correct":0,"explanation":"Recuerda lo aprendido: Se debilita."},{"prompt":"¿Qué necesita el fitoplancton para hacer fotosíntesis?","options":["Luz","Arena","Oscuridad total"],"correct":0,"explanation":"Recuerda lo aprendido: Luz."},{"prompt":"¿La luz desaparece siempre a la misma profundidad?","options":["No, depende del agua","Sí, en todos los mares","Solo de noche"],"correct":0,"explanation":"Recuerda lo aprendido: No, depende del agua."}],"cards":[{"title":"La luz se debilita","text":"Al bajar, el agua absorbe y dispersa la luz del Sol. La profundidad hasta la que llega depende de las condiciones del océano."},{"title":"Vida que usa la luz","text":"El fitoplancton utiliza la luz para hacer fotosíntesis. No todos los mares pierden la luz a la misma profundidad. Los copépodos son pequeños crustáceos del zooplancton."}],"mini":{"slot":2,"title":"Observatorio de plancton","mode":"moving","description":"Toca los tres copépodos que pasan por el visor. Puedes detener su movimiento.","finish":"¡Tres observaciones registradas! Los copépodos son pequeños crustáceos del zooplancton.","rounds":[{"prompt":"Registra 3 organismos","items":[{"label":"Copépodo 1","icon":"copepod","valid":true},{"label":"Copépodo 2","icon":"copepod","valid":true},{"label":"Copépodo 3","icon":"copepod","valid":true}]}]}},{"depth":1000,"title":"Nieve marina","lesson":"La luz solar ya no es significativa. La nieve marina son partículas orgánicas que caen desde las capas superiores y pueden alimentar organismos profundos.","questions":[{"prompt":"¿Qué es la nieve marina?","options":["Partículas orgánicas","Hielo de las nubes","Piedras calientes"],"correct":0,"explanation":"Recuerda lo aprendido: Partículas orgánicas."},{"prompt":"¿De dónde vienen muchas de esas partículas?","options":["De capas superiores","Del espacio","De volcanes siempre"],"correct":0,"explanation":"Recuerda lo aprendido: De capas superiores."},{"prompt":"¿Qué necesita la cápsula para iluminar?","options":["Focos artificiales","Luz solar directa","Nada"],"correct":0,"explanation":"Recuerda lo aprendido: Focos artificiales."}],"cards":[{"title":"Un mundo sin Sol","text":"A unos 1.000 m la luz solar ya no es significativa. Los focos del sumergible permiten observar el entorno."},{"title":"Nieve que alimenta","text":"La nieve marina está formada por partículas orgánicas que caen desde las capas superiores. Es alimento para muchos organismos profundos. En la muestra virtual, distinguiremos estos restos orgánicos de una roca o una burbuja."}],"mini":{"slot":0,"title":"Recolector de nieve marina","mode":"sort","description":"Selecciona los tres restos orgánicos. Deja las burbujas y la roca.","finish":"¡Muestra virtual lista! La nieve marina transporta materia orgánica hacia aguas profundas.","rounds":[{"prompt":"Clasifica 3 restos orgánicos","items":[{"label":"Roca","icon":"rock","valid":false},{"label":"Restos de plancton","icon":"snow","valid":true},{"label":"Agregado orgánico","icon":"snow","valid":true},{"label":"Burbuja","icon":"bubble","valid":false},{"label":"Fragmento orgánico","icon":"snow","valid":true}]}]}},{"depth":4000,"title":"El peso invisible","lesson":"El peso del agua aumenta la presión con la profundidad. A 4.000 m es del orden de cientos de atmósferas. La cápsula está diseñada para resistirla.","questions":[{"prompt":"¿Qué aumenta al descender?","options":["La presión","La luz solar","El viento"],"correct":0,"explanation":"Recuerda lo aprendido: La presión."},{"prompt":"¿Cómo es la presión aquí?","options":["Muy alta","Cero","Igual a la superficie"],"correct":0,"explanation":"Recuerda lo aprendido: Muy alta."},{"prompt":"¿Por qué hace falta una cápsula especial?","options":["Para resistir la presión","Para producir luz solar","Para calentar el océano"],"correct":0,"explanation":"Recuerda lo aprendido: Para resistir la presión."}],"cards":[{"title":"El peso del agua","text":"Cuanto más abajo estamos, más agua tenemos encima. Por eso aumenta la presión."},{"title":"Una cápsula resistente","text":"A 4.000 m la presión es muy alta: del orden de cientos de atmósferas. La cápsula está diseñada para resistirla."}]},{"depth":6000,"title":"La frontera hadal","lesson":"La zona hadal comienza aproximadamente a 6.000 m. La Fosa de Atacama se relaciona con la subducción de la placa de Nazca bajo Sudamérica. También hay vida a gran profundidad.","questions":[{"prompt":"¿Dónde comienza aproximadamente la zona hadal?","options":["6.000 metros","20 metros","100 metros"],"correct":0,"explanation":"Recuerda lo aprendido: 6.000 metros."},{"prompt":"¿Qué placas intervienen en la fosa?","options":["Nazca y Sudamérica","Solo la Antártica","Ninguna"],"correct":0,"explanation":"Recuerda lo aprendido: Nazca y Sudamérica."},{"prompt":"¿Existe vida en la zona hadal?","options":["Sí","Nunca","Solo árboles"],"correct":0,"explanation":"Recuerda lo aprendido: Sí."}],"cards":[{"title":"Más allá de los 6.000 m","text":"La zona hadal comienza aproximadamente a 6.000 metros. A pesar de sus condiciones extremas, existe vida."},{"title":"Cómo nace una fosa","text":"La Fosa de Atacama se relaciona con la placa de Nazca que desciende bajo la placa Sudamericana."}]},{"depth":7680,"title":"Una expedición histórica","lesson":"En JCATE 2026, científicos de Chile y China investigaron la fosa utilizando el Fendouzhe y el Tansuo-1. Valeria Cortés descendió a 7.680 m. Esta estación es un homenaje educativo, no una recreación exacta.","questions":[{"prompt":"¿Qué países colaboraron en JCATE?","options":["Chile y China","Chile y Canadá","Japón y España"],"correct":0,"explanation":"Recuerda lo aprendido: Chile y China."},{"prompt":"¿Qué vehículo se usó en JCATE?","options":["Fendouzhe","Un velero","Audacia"],"correct":0,"explanation":"Recuerda lo aprendido: Fendouzhe."},{"prompt":"¿A qué profundidad llegó Valeria Cortés?","options":["7.680 m","200 m","100 m"],"correct":0,"explanation":"Recuerda lo aprendido: 7.680 m."}],"cards":[{"title":"Chile y China","text":"En JCATE 2026, Chile y China colaboraron para explorar la fosa con el Fendouzhe, desde el Tansuo-1."},{"title":"Una inmersión histórica","text":"La científica chilena Valeria Cortés descendió a 7.680 metros. Recordamos este hito independientemente del sumergible que elegiste."}]},{"depth":7902,"title":"El depredador de la oscuridad","lesson":"Dulcibella camanchaca es un pequeño crustáceo anfípodo depredador. Se recuperaron ejemplares a 7.902 m en 2023 mediante un lander; su descripción científica se publicó en 2024.","questions":[{"prompt":"¿Qué es Dulcibella camanchaca?","options":["Un crustáceo","Una planta","Una roca"],"correct":0,"explanation":"Recuerda lo aprendido: Un crustáceo."},{"prompt":"¿A qué profundidad se recuperaron ejemplares?","options":["7.902 m","200 m","10 m"],"correct":0,"explanation":"Recuerda lo aprendido: 7.902 m."},{"prompt":"¿Qué equipo recuperó las muestras?","options":["Un lander","Un avión","Un buzo recreativo"],"correct":0,"explanation":"Recuerda lo aprendido: Un lander."}],"cards":[{"title":"Un pequeño depredador","text":"Dulcibella camanchaca es un crustáceo anfípodo depredador, adaptado a las profundidades. Los anfípodos tienen cuerpo segmentado y patas articuladas."},{"title":"Una muestra excepcional","text":"Ejemplares de Dulcibella fueron recuperados a 7.902 m en 2023 por un lander; su descripción científica se publicó en 2024."}],"mini":{"slot":0,"title":"Laboratorio hadal","mode":"match","description":"Compara las ilustraciones y reconoce las características de un anfípodo.","finish":"¡Ficha completa! Dulcibella camanchaca es un anfípodo depredador; esta ilustración es un esquema, no una identificación taxonómica.","rounds":[{"prompt":"Busca el cuerpo segmentado con patas articuladas.","items":[{"label":"Medusa","icon":"jelly","valid":false},{"label":"Anfípodo","icon":"amphi","valid":true},{"label":"Pez","icon":"fish","valid":false}]},{"prompt":"Ahora señala las patas articuladas del crustáceo.","items":[{"label":"Patas","icon":"legs","valid":true},{"label":"Aleta","icon":"fin","valid":false},{"label":"Tentáculos","icon":"tentacle","valid":false}]}]}},{"depth":8000,"title":"Ocho mil metros bajo Chile","lesson":"En 2018, el lander Audacia alcanzó 8.081 m. El Limiting Factor exploró la fosa en 2022. Los hitos de esta experiencia pertenecen a distintas expediciones científicas.","questions":[{"prompt":"¿Qué llegó a 8.081 m en 2018?","options":["Audacia","Un dron aéreo","El Tansuo-1"],"correct":0,"explanation":"Recuerda lo aprendido: Audacia."},{"prompt":"¿Qué sumergible tripulado exploró en 2022?","options":["Limiting Factor","Un velero","Un avión"],"correct":0,"explanation":"Recuerda lo aprendido: Limiting Factor."},{"prompt":"¿Qué representa esta expedición?","options":["Un recorrido educativo","Un récord personal real","Una licencia de pilotaje"],"correct":0,"explanation":"Recuerda lo aprendido: Un recorrido educativo."}],"cards":[{"title":"Audacia y el fondo","text":"En 2018, el lander Audacia alcanzó 8.081 m. En 2022, el sumergible Limiting Factor exploró la fosa."},{"title":"Una aventura de conocimiento","text":"Nuestra expedición reúne hitos de distintas misiones científicas. Es una experiencia educativa, no una inmersión real ni una licencia de pilotaje."}]}]};const IMG={"ship_real": "Arte/base-ship_real.jpg", "ship_portrait": "Arte/base-ship_portrait.jpg", "ocean": "Arte/base-ocean.jpg", "deep": "Arte/base-deep.jpg", "hadal": "Arte/base-hadal.jpg", "abyss": "Arte/base-abyss.jpg", "fendouzhe": "Arte/base-fendouzhe.jpg", "limiting": "Arte/base-limiting.jpg", "subf": "Arte/subf.webp", "subl": "Arte/subl.webp", "scientist": "Arte/base-scientist.png", "muestra": "Arte/muestra-12.webp", "tableta": "Arte/tableta-12.webp", "logro": "Arte/logro-12.webp"};const AUDIO={"ambient": "Arte/base-ambient.wav", "tap": "Arte/base-tap.wav", "splash": "Arte/base-splash.wav", "descent": "Arte/base-descent.wav", "success": "Arte/base-success.wav"};let ambient=null, state='menu',name='',vehicle=0,stage=0,card=0,question=0,answer=-1,correct=false,order=[],timer=null,anim=0,depth=0,completed=0,notes=[],notePage=0,target=0;const V=[{name:'Fendouzhe',year:'JCATE 2026',ship:'Tansuo-1',image:'fendouzhe',sprite:'subf'},{name:'Limiting Factor',year:'Atacama Hadal 2022',ship:'DSSV Pressure Drop',image:'limiting',sprite:'subl'}];const $=id=>document.getElementById(id),escape=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));const fmt=n=>Math.round(n).toLocaleString('es-CL');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 Object.assign(IMG,{pacifico:'Arte/pacifico.webp',talud:'Arte/talud.webp',twilight:'Arte/visor-200.webp',midnight:'Arte/visor-1000.webp',trench:'Arte/visor-7902.webp'});
-function setBg(key,brightness=1){let layer=$('bg');if(layer.dataset.key!==key){$('priorBg').style.backgroundImage=layer.style.backgroundImage;layer.dataset.key=key;if(!reduced&&$('priorBg').style.backgroundImage)layer.animate([{opacity:0},{opacity:1}],{duration:660});}$('bg').style.backgroundImage=`url(${IMG[key]})`;$('bg').style.filter=`brightness(${brightness})`;}
-function reset(){if(waveBusy)return;washInto(()=>{clearTimeout(timer);cancelAnimationFrame(anim);if($('notebook').open)$('notebook').close();state='menu';name='';stage=card=question=completed=depth=0;notes=[];render(false)})}
+function reset(){if(waveBusy)return;clearTimeout(timer);cancelAnimationFrame(anim);washInto(()=>{if($('notebook').open)$('notebook').close();state='menu';name='';stage=card=question=completed=depth=0;notes=[];render(false)})}
 function selectName(){name=$('name').value.trim()||'Explorador/a';state='select';render()}
-function selectVehicle(i){name=$('name')?.value||name;vehicle=i;sound('tap');render()}
+function selectVehicle(i){name=$('name')?.value??name;vehicle=i;sound('tap');render()}
 
 function sound(key){
  if(sonidoAbismo.cue(key))return;
@@ -140,12 +139,11 @@ function startAmbient(){
 document.addEventListener('pointerdown',startAmbient,{once:true,passive:true});
 document.addEventListener('keydown',startAmbient,{once:true});
 function nextCard(){if(state!=='learn')return;sound('tap');let s=DATA.stages[stage],c=s.cards[card];notes.push({title:c.title,text:c.text,depth:Math.round(depth)});let previous=stage===0?0:DATA.stages[stage-1].depth;let next=card===0?Math.round(previous+(s.depth-previous)*.5):s.depth;animateTo(next,()=>{if(card===0){card=1;state='learn';render()}else{state='checkpoint';render()}})}
-function animateTo(next,done){state='descent';target=next;sound('descent');render();let from=depth,begin=performance.now(),duration=reduced?0:1650;function tick(now){let t=duration?Math.min(1,(now-begin)/duration):1;drawDescent(reduced?0:t);let easing=t*t*(3-2*t);depth=from+(next-from)*easing;paintDepth();if(t<1)anim=requestAnimationFrame(tick);else{depth=next;done()}}anim=requestAnimationFrame(tick)}
-function paintDepth(){sonidoAbismo.mix(depth,state==='descent');let d=$('liveDepth');if(d)d.textContent=fmt(depth)+' m';$('deep').style.setProperty('--dark',Math.min(.85,depth/4000));$('submarine').style.setProperty('--sub-light',Math.max(.66,1-depth/24000));}
+function paintDepth(){sonidoAbismo.mix(depth,state==='descent');let d=$('liveDepth');if(d){const text=fmt(depth)+' m';if(d.textContent!==text)d.textContent=text}$('deep').style.setProperty('--dark',Math.min(.85,depth/4000));$('submarine').style.setProperty('--sub-light',Math.max(.66,1-depth/24000));}
 function startQuiz(){if(state!=='checkpoint')return;state='quiz';question=0;nextQ()}
-function nextQ(){miniReset();answer=-1;correct=false;order=[0,1,2];for(let i=2;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}render()}
+function nextQ(){answer=-1;correct=false;order=[0,1,2];for(let i=2;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}render()}
 function choose(i){if(correct||state!=='quiz'||activeMini())return;answer=i;correct=order[i]===DATA.stages[stage].questions[question].correct;if(correct){completed++;sound('success')}else sound('tap');render()}
-function advance(){if(!correct||state!=='quiz')return;if(++question<3){nextQ();return}if(stage===6){state='end';render();return}stage++;card=question=0;state='learn';render()}
+function advance(){if(waveBusy||!correct||state!=='quiz')return;if(++question<3){nextQ();return}if(stage===6){state='end';render();return}stage++;card=question=0;state='learn';render()}
 function typeDiscovery(line=document.querySelector('.bubble p.sub')){
  if(!line||line.dataset.typing)return;
  const full=line.textContent;
@@ -156,13 +154,14 @@ function typeDiscovery(line=document.querySelector('.bubble p.sub')){
  const shown=document.createTextNode(''),caret=document.createElement('i'),rest=document.createElement('span');
  caret.className='typing-caret';rest.className='unwritten';rest.textContent=full;
  run.append(shown,caret,rest);line.replaceChildren(sr,run);
- let start=null,frame=0,last=-1;
+ let elapsed=0,previous=null,frame=0,last=-1;
  function finish(){cancelAnimationFrame(frame);line.textContent=full;line.dataset.typing='done';line.onclick=null}
  function tick(now){
   if(!line.isConnected)return;
-  if(waveBusy||document.hidden){start=null;frame=requestAnimationFrame(tick);return}
-  if(start===null)start=now;
-  const n=Math.max(0,Math.floor((now-start-160)/(reduced?16:32)));
+  if(waveBusy||document.hidden){previous=null;frame=requestAnimationFrame(tick);return}
+  if(previous!==null)elapsed+=now-previous;
+  previous=now;
+  const n=Math.max(0,Math.floor((elapsed-65)/(reduced?12:20)));
   if(n>=full.length){finish();return}
   if(n!==last){shown.data=full.slice(0,n);rest.textContent=full.slice(n);last=n}
   frame=requestAnimationFrame(tick);
@@ -204,14 +203,7 @@ function pageNote(d){notePage=Math.max(0,Math.min(notes.length-1,notePage+d));re
 
 
 const MINI_ICONS={"copepod": "Arte/copepod.webp", "snow": "Arte/snow.webp", "rock": "Arte/rock.webp", "bubble": "Arte/bubble.webp", "amphi": "Arte/amphi.webp", "jelly": "Arte/jelly.webp", "fish": "Arte/fish.webp", "legs": "Arte/legs.webp", "fin": "Arte/fin.webp", "tentacle": "Arte/tentacle.webp", "plankton": "Arte/plankton.webp", "lander": "Arte/lander.webp"};
-let miniRound=0, miniTaken=new Set(), miniHits=0, miniPaused=reduced, miniFeedback='';
 const activeMini=()=>{let m=DATA.stages[stage].mini;return m&&m.slot===question?m:null};
-function miniReset(){miniRound=0;miniTaken=new Set();miniHits=0;miniPaused=reduced;miniFeedback='';}
-function miniTotal(m){return m.rounds.reduce((n,r)=>n+r.items.filter(x=>x.valid).length,0)}
-function miniToggle(){miniPaused=!miniPaused;let grid=document.querySelector('.mini-grid');if(grid)grid.classList.toggle('paused',miniPaused);let b=$('miniPause');if(b){b.textContent=miniPaused?'Activar movimiento':'Pausar movimiento';b.setAttribute('aria-pressed',String(miniPaused))}}
-function miniTap(index){let m=activeMini();if(!m||state!=='quiz'||correct||miniTaken.has(index))return;let r=m.rounds[miniRound],it=r.items[index];if(!it)return;if(!it.valid){miniFeedback='Casi. Observa la pista y vuelve a intentarlo.';sound('tap');$('miniFeedback').textContent=miniFeedback;return}miniTaken.add(index);miniHits++;sound('tap');if(miniTaken.size===r.items.filter(x=>x.valid).length){if(miniRound===m.rounds.length-1){correct=true;completed++;miniFeedback=m.finish;sound('success')}else{miniRound++;miniTaken=new Set();miniFeedback='¡Bien! Ahora completa el siguiente detalle.'}}else miniFeedback='¡Registro correcto!';render()}
-function miniHtml(m){let total=miniTotal(m),r=m.rounds[miniRound];return `<div class="card mini-card"><div class="mini-top"><span class="checkpoint">CHECKPOINT · DESAFÍO ${question+1}/3 · PRÁCTICA</span><span class="mini-count">${miniHits}/${total}</span></div><h2>${escape(m.title)}</h2><p class="sub">${escape(m.description)}</p><div class="mini-steps" aria-hidden="true">${Array.from({length:total},(_,i)=>`<i class="${i<miniHits?'done':''}"></i>`).join('')}</div><p class="small">${escape(r.prompt)}</p><div class="mini-grid ${m.mode==='moving'?'moving':''} ${miniPaused?'paused':''}">${r.items.map((it,i)=>`<div class="mini-lane"><button class="mini-target ${miniTaken.has(i)?'done':''}" onclick="miniTap(${i})" ${correct||miniTaken.has(i)?'disabled':''} aria-label="${escape(it.label)}${miniTaken.has(i)?' registrado':''}"><img alt="" src="${MINI_ICONS[it.icon]}"><span>${miniTaken.has(i)?'✓ ':''}${escape(it.label)}</span></button></div>`).join('')}</div><p id="miniFeedback" class="mini-feedback" role="status" aria-live="polite">${escape(miniFeedback||'Sin tiempo límite. Puedes repetir sin perder progreso.')}</p><div class="mission-action">${correct?'<button class="primary" onclick="advance()">Continuar →</button>':m.mode==='moving'?`<button class="link" id="miniPause" aria-pressed="${miniPaused}" onclick="miniToggle()">${miniPaused?'Activar movimiento':'Pausar movimiento'}</button>`:''}<button class="link" onclick="showLesson()">Bitácora</button></div><p class="mini-tip">Ilustraciones esquemáticas · actividad virtual</p></div>`}
-
 let lastPage='';
 function render(transition=true){
  const toField=state==='quiz'&&!!activeMini();
@@ -221,38 +213,31 @@ function render(transition=true){
  let a=$('app');a.classList.toggle('menu',state==='menu');a.classList.toggle('is-ocean',under);$('scene').hidden=!(under||state==='launch');$('scene').classList.toggle('launching',state==='launch');
  const page=state==='end'?'end':[state,stage,card,question].join('-');
  c.className='content';
- if(lastPage&&page!==lastPage&&!toField&&!reduced){c.animate([{opacity:.15,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:310,easing:'ease-out'})}
+ if(lastPage&&page!==lastPage&&!toField&&!reduced){
+   queueMicrotask(()=>{if(page!==lastPage)return;const card=c.lastElementChild;if(card)card.animate([{opacity:.5,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:185,easing:'ease-out'})})
+ }
  lastPage=page;$('head').textContent=state==='menu'?'EXPEDICIÓN CIENTÍFICA':state==='launch'?'LANZAMIENTO':`ESTACIÓN ${Math.min(stage+1,7)} DE 7`;
  if(under||state==='launch'){$('submarine').src=IMG[V[vehicle].sprite];$('submarine').classList.toggle('moving',state==='descent');paintDepth()}
  if(state==='menu'){
  sonidoAbismo.mix(0,false);setBg('pacifico',1);
- c.innerHTML=`<div class="hero"><h1 class="title"><img class="brand-logo" src="${brandLogo.src}" alt="ABISMO · Chile a 8000 metros de profundidad"></h1></div><div class="card menuform"><label class="label" for="name">NOMBRE DEL EXPLORADOR/A</label><input id="name" placeholder="Tu nombre" maxlength="50" value="${escape(name)}" autocomplete="off"><span class="label">ELIGE TU CÁPSULA</span><div class="select">${V.map((v,i)=>`<button class="vehicle ${i===vehicle?'active':''}" aria-pressed="${i===vehicle}" onclick="selectVehicle(${i})"><img src="${IMG[v.sprite]}" alt="Modelo preliminar de ${v.name}"><strong>${v.name}</strong><span>${v.year}</span><span>${v.ship}</span></button>`).join('')}</div><button class="primary" onclick="startExpedition()">INICIAR EXPEDICIÓN　→</button><p class="small">7 estaciones · 18 preguntas · 3 minijuegos · v1.1.1</p></div>`;return;
+ c.innerHTML=`<div class="hero"><h1 class="title"><img class="brand-logo" src="${brandLogo.src}" alt="ABISMO · Chile a 8000 metros de profundidad"></h1></div><div class="card menuform"><label class="label" for="name">NOMBRE DEL EXPLORADOR/A</label><input id="name" enterkeyhint="done" placeholder="Tu nombre" maxlength="50" value="${escape(name)}" autocomplete="off"><span class="label">ELIGE TU CÁPSULA</span><div class="select">${V.map((v,i)=>`<button class="vehicle ${i===vehicle?'active':''}" aria-pressed="${i===vehicle}" onclick="selectVehicle(${i})"><img src="${IMG[v.sprite]}" alt="Modelo preliminar de ${v.name}"><strong>${v.name}</strong><span>${v.year}</span><span>${v.ship}</span></button>`).join('')}</div><button class="primary" onclick="startExpedition()">INICIAR EXPEDICIÓN　→</button><p class="small">7 estaciones · 18 preguntas · 3 minijuegos · v1.2.0</p></div>`;return;
  }
  if(state==='launch'){
  setBg(vehicle===0?(innerWidth<innerHeight?'ship_portrait':'ship_real'):'ocean');
  c.innerHTML=`<div class="card launchmsg"><div class="eyebrow">INICIANDO INMERSIÓN · ${V[vehicle].year}</div><h2>${V[vehicle].ship}</h2><p class="sub">Descenso automático de ${V[vehicle].name}.</p><p class="small">${vehicle===0?'Composición animada de referencia.':'Escena oceánica provisional; buque de apoyo no representado.'}</p></div>`;return;
  }
- let b=depth<200?'ocean':depth<1000?'twilight':depth<4000?'midnight':depth<7680?'talud':'trench';
+ let b=waterZone(depth);
  setBg(b,1);
  let top=`<div class="hud"><div class="meterline"><div><div class="stage-title">PROFUNDIDAD ACTUAL</div><div class="depth" id="liveDepth">${fmt(depth)} m</div></div><div class="depth-info small">${V[vehicle].name}<br>${completed}/21 desafíos · meta ${fmt(s.depth)} m</div></div><div class="rail" aria-label="Progreso de siete estaciones">${DATA.stages.map((_,i)=>`<i class="${i<stage||state==='end'?'done':i===stage?'current':''}"></i>`).join('')}</div></div>`;
  let guide=(title,body,button,label)=>`<div class="dialogue"><img class="guide" src="${IMG[state==="checkpoint"?"logro":([0,1,5].includes(stage)&&card===1?"muestra":"tableta")]}" alt="Dra. Valentina, guía ficticia"><div class="bubble"><div class="speaker">Dra. Valentina · Guía científica</div><h2>${escape(title)}</h2><p class="sub">${escape(body)}</p><div class="mission-action"><button class="primary" onclick="${button}">${label}</button>${notes.length?'<button class="link" onclick="showLesson()">Bitácora</button>':''}</div></div></div>`;
- if(state==='descent'){c.innerHTML=top+`<div class="card"><div class="eyebrow">DESCENSO AUTOMÁTICO</div><h2>Hacia ${fmt(target)} m</h2><p class="sub">Continuamos la exploración.</p></div>`;return}
+ if(state==='descent'){c.innerHTML=top+`<div class="card dive-panel"><div class="eyebrow">EN INMERSIÓN</div><h2>Hacia ${fmt(target)} m</h2><div class="dive-rail" aria-hidden="true"><i id="dive-track"></i></div></div>`;return}
  if(state==='end'){loadDiploma().catch(()=>{});c.innerHTML=top+`<div class="card center"><img class="celebra" src="${IMG.logro}" alt=""><div class="badge">EXPLORADOR/A HADAL</div><h2>¡Lo lograste, ${escape(name)}!</h2><p class="sub">8.000 metros · 21 desafíos · 14 descubrimientos</p><button class="primary" onclick="diploma()">Descargar diploma　↓</button><button class="link" onclick="showLesson()">Revisar bitácora</button></div>`;return}
- if(state==='learn'){if(s.mini)prepareVisor(s.depth);let f=s.cards[card];c.innerHTML=top+`<div class="counter"><span class="eyebrow">DESCUBRIMIENTO ${card+1}/2</span><span class="small">${notes.length}/14 guardados</span></div>`+guide(f.title,f.text,'nextCard()',card===1?'Llegar al checkpoint ↓':'Siguiente ↓');typeDiscovery();return}
- if(state==='checkpoint'){c.innerHTML=top+`<div class="checkpoint">CHECKPOINT ALCANZADO · ${fmt(s.depth)} M</div>`+guide(s.title,'¡Llegamos! Completa tres desafíos sobre lo que acabamos de descubrir para seguir descendiendo.','startQuiz()','Comenzar desafío →');typeDiscovery();return}
- let m=activeMini();if(m){openField(m);return;}let q=s.questions[question];c.innerHTML=top+`<div class="card"><div class="checkpoint">CHECKPOINT · DESAFÍO ${question+1}/3</div><div class="quiz-title"><img alt="" src="${MINI_ICONS[["plankton","snow","lander","lander","lander","amphi","lander"][stage]]}"><h2>${escape(q.prompt)}</h2></div>${order.map((o,i)=>`<button class="choice ${answer===i?(correct?'selected':'wrong'):''}" onclick="choose(${i})" ${correct?'disabled':''}><b class="letter">${String.fromCharCode(65+i)}</b> ${escape(q.options[o])}</button>`).join('')}${answer>=0?`<p class="feedback">${correct?'¡Correcto! '+escape(q.explanation||'Excelente descubrimiento.'):'Intenta otra vez. Puedes consultar tu bitácora.'}</p>`:''}<div class="mission-action">${correct?'<button class="primary" onclick="advance()">Continuar →</button>':''}<button class="link" onclick="showLesson()">Bitácora</button></div></div>`;
+ if(state==='learn'){if(s.mini)prepareVisor(s.depth);let f=s.cards[card];c.innerHTML=top+`<div class="counter"><span class="eyebrow">DESCUBRIMIENTO ${card+1}/2</span><span class="small">${notes.length}/14 guardados</span></div>`+guide(f.title,f.text,'nextCard()',card===1?'Llegar a la estación ↓':'Siguiente ↓');typeDiscovery();return}
+ if(state==='checkpoint'){c.innerHTML=top+`<div class="checkpoint">ESTACIÓN ALCANZADA · ${fmt(s.depth)} M</div>`+guide(s.title,'Completa los tres desafíos de esta estación para seguir descendiendo.','startQuiz()','Comenzar desafío →');typeDiscovery();return}
+ let m=activeMini();if(m){openField(m);return;}let q=s.questions[question];c.innerHTML=top+`<div class="card"><div class="checkpoint">DESAFÍO ${question+1} DE 3</div><div class="quiz-title"><img alt="" src="${MINI_ICONS[["plankton","snow","lander","lander","lander","amphi","lander"][stage]]}"><h2>${escape(q.prompt)}</h2></div>${order.map((o,i)=>`<button class="choice ${answer===i?(correct?'selected':'wrong'):''}" onclick="choose(${i})" ${correct?'disabled':''}><b class="letter">${String.fromCharCode(65+i)}</b> ${escape(q.options[o])}</button>`).join('')}${answer>=0?`<p class="feedback">${correct?'¡Correcto! '+escape(q.explanation||'Excelente descubrimiento.'):'Intenta otra vez. Puedes consultar tu bitácora.'}</p>`:''}<div class="mission-action">${correct?'<button class="primary" onclick="advance()">Continuar →</button>':''}<button class="link" onclick="showLesson()">Bitácora</button></div></div>`;
 }
 const brandLogo=new Image();brandLogo.src='Arte/ABISMO_logo.webp';
 /* Shared presentation layers. Environment artwork remains behind the capsule. */
-function drawDescent(progress){
- const speed=Math.sin(progress*Math.PI);
- const rig=$('rig');
- rig.style.setProperty('--pitch',(-3.5*speed).toFixed(2)+'deg');
- rig.style.setProperty('--travel',(6*Math.sin(progress*Math.PI*1.35)*speed).toFixed(2)+'vh');
- rig.style.setProperty('--slip',(-7*speed).toFixed(2)+'px');
- rig.style.setProperty('--blur',(.85*speed).toFixed(2)+'px');
- rig.style.setProperty('--thrust',speed.toFixed(2));
-}
 let waveBusy=false;
 function washInto(change){
  if(waveBusy)return;
@@ -281,7 +266,7 @@ function washInto(change){
   tick=requestAnimationFrame(follow)
  }
  app.inert=true;layer.hidden=false;
- watchdog=setTimeout(end,3300);
+ watchdog=setTimeout(end,1950);
  if(!movie.canPlayType('video/webm; codecs="vp9"')||(/^((?!chrome|android).)*safari/i.test(navigator.userAgent))){fallback();return}
  movie.hidden=false;movie.currentTime=0;movie.onended=end;movie.onerror=fallback;
  movie.play().then(()=>{if(!done)follow()}).catch(fallback);
@@ -296,194 +281,8 @@ function startExpedition(){
  enterFullView();startAmbient();sound('tap');
  washInto(()=>{
   state='launch';render(false);
-  timer=setTimeout(()=>{sound('splash');state='learn';render()},reduced?120:1400);
+  timer=setTimeout(()=>{sound('splash');state='learn';render()},reduced?80:880);
  });
 }
 
-function recordSignal(node){
- const glass=$('glass'),b=node.getBoundingClientRect(),g=glass.getBoundingClientRect();
- if(reduced)return;
- const pulse=document.createElement('i');pulse.className='signal';pulse.style.left=(b.left+b.width/2-g.left)+'px';pulse.style.top=(b.top+b.height/2-g.top)+'px';
- glass.append(pulse);pulse.addEventListener('animationend',()=>pulse.remove(),{once:true});
-}
-function collectionStrip(f){
- const tray=$('collection');tray.replaceChildren();
- const entries=f.hunt?Array.from({length:6},(_,i)=>'micro'+i):['snow','snow','snow'];
- entries.forEach((key,i)=>{
-  const filled=f.hunt?f.types.has(i):i<f.hits;
-  const image=document.createElement('img');image.alt='';image.src= 'Arte/'+key+'.webp';image.classList.toggle('filled',filled);tray.append(image);
- });
- tray.setAttribute('aria-label',f.hunt?f.types.size+' tipos de plancton registrados':f.hits+' muestras recogidas');
-}
-function collectSnow(f,node){
- if(!f.live||!node.isConnected)return;
- const isSample=node.dataset.valid==='yes';
- if(isSample)recordSignal(node);
- node.remove();
- if(node.dataset.valid!=='yes'){$('msg').textContent='La roca o burbuja queda fuera de la muestra.';return}
- f.hits++;sound('sample');collectionStrip(f);$('hits').textContent=f.hits+' / 3';$('msg').textContent='Muestra '+f.hits+' recogida.';
- if(f.hits===3)finishField(true);
-}
-
-const specimens=['Copépodo calanoide','Copépodo ciclopoide','Cadena de diatomeas','Dinoflagelado','Larva de kril','Radiolario'];
-let field=null;
-function closeField(){
- if(field){cancelAnimationFrame(field.frame);field=null}
- $('app').classList.remove('sampling');
-}
-const fieldRules={
- moving:'Toca al menos 5 organismos antes de que terminen los 10 segundos. Cada tipo distinto se añade a tu colección.',
- sort:'Pon el dedo sobre el canastillo y arrástralo de lado a lado. Recoge 3 restos orgánicos y deja pasar las rocas y las burbujas.',
- match:'Desliza para comparar las muestras. Usa la lupa y pulsa «Analizar muestra» cuando encuentres el rasgo que te pido.'
-};
-const preparedArt=new Set();
-function prepareVisor(depth){
- for(const name of ['valentina-idea','Escotilla','visor-'+depth]){
-  if(preparedArt.has(name))continue;
-  preparedArt.add(name);
-  const link=document.createElement('link');link.rel='preload';link.as='image';link.href='Arte/'+name+'.webp';
-  document.head.append(link);
- }
-}
-function openField(m){
- const hunt=m.mode==='moving',lab=m.mode==='match';
- $('app').classList.add('sampling');
- $('content').innerHTML='<section class="field"><div class="fieldhead"><span>ESTACIÓN '+fmt(depth)+' M</span><span>'+completed+'/21 desafíos</span></div><h2>'+escape(m.title)+'</h2><div id="glass" data-depth="'+depth+'"><div class="optics" aria-hidden="true"><i class="lamp"></i><i class="silt far"></i><i class="silt near"></i></div><div id="targets"></div><div id="gate"><article class="coach"><img width="434" height="540" style="height:auto" src="Arte/valentina-idea.webp" alt="La Dra. Valentina levanta el dedo índice"><div><strong>Dra. Valentina</strong><p>'+fieldRules[m.mode]+'</p><button id="begin" class="primary">Listo</button></div></article></div></div><div class="readout"><strong id="hits"></strong><div id="collection" role="img" aria-label="Colección"></div><strong id="clock">'+(hunt?'10,0 s':'')+'</strong></div><div id="msg" role="status"></div><nav id="fieldNav"></nav></section>';
- field={m,hunt,lab,hits:0,time:0,next:0,serial:0,last:null,frame:0,live:false,round:0,index:0,types:new Set(),net:.5,zoom:false};
- if(!lab)collectionStrip(field);else $('collection').hidden=true;
- typeDiscovery(document.querySelector('.coach p'));
- $('begin').onclick=beginCountdown;
- $('hits').textContent='0 / '+(hunt?5:lab?2:3);
-}
-function beginCountdown(){
- sound('ready');
- const f=field,gate=$('gate');gate.innerHTML='<strong id="countdown" role="status">3</strong>';
- let elapsed=0,last=null;
- function frame(now){
-  if(field!==f)return;
-  if(document.hidden){last=null}else{
-   if(last!==null)elapsed+=Math.min(now-last,100);
-   last=now;
-   if(elapsed>=3000){
-    gate.innerHTML='<button id="begin" class="primary">Continuar →</button>';
-    sound('go');startField();return
-   }
-   const digit=String(3-Math.floor(elapsed/1000));const display=$('countdown');
-   if(display.textContent!==digit){
-    display.textContent=digit;sound('ready');
-    if(!reduced)display.animate([{opacity:.6,transform:'scale(1.09)'},{opacity:1,transform:'scale(1)'}],{duration:190});
-   }
-  }
-  f.frame=requestAnimationFrame(frame);
- }
- f.frame=requestAnimationFrame(frame);
-}
-function deployNet(f){
- const glass=$('glass'),net=document.createElement('div');net.id='sampler';net.tabIndex=0;
- net.setAttribute('role','slider');net.setAttribute('aria-label','Canastillo. Arrastra para moverlo, o usa las flechas.');
- net.setAttribute('aria-valuemin','0');net.setAttribute('aria-valuemax','100');
- glass.append(net);
- let tracking=null, offset=0;
- function move(x){f.net=Math.max(.12,Math.min(.88,x));net.style.left=(f.net*100)+'%';net.setAttribute('aria-valuenow',String(Math.round((f.net-.12)/.76*100)))}
- move(.5);
- net.onpointerdown=e=>{
-  if(!f.live||tracking!==null)return;
-  const r=glass.getBoundingClientRect();tracking=e.pointerId;offset=(e.clientX-r.left)/r.width-f.net;
-  net.setPointerCapture(e.pointerId);net.classList.add('held');e.preventDefault()
- };
- net.onpointermove=e=>{if(e.pointerId!==tracking)return;const r=glass.getBoundingClientRect();move((e.clientX-r.left)/r.width-offset)};
- net.onlostpointercapture=()=>{tracking=null;net.classList.remove('held')};
- net.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(f.net+(e.key==='ArrowRight'?.055:-.055))}};
-}
-
-const snowItems=[
- ['detrito','Agregado orgánico',true],['rock','Roca',false],['diatomeas','Restos de diatomeas',true],
- ['bubble','Burbuja',false],['muda','Muda de crustáceo',true]
-];
-function startField(){
- const f=field;f.live=true;$('gate').hidden=true;
- if(f.lab){showSlide();return}
- if(!f.hunt)deployNet(f);
- addTarget(f);f.next=f.hunt?.45:.68;
- function frame(now){
-  if(field!==f||!f.live)return;
-  if(!document.hidden){
-   if(f.last!==null)f.time+=(now-f.last)/1000;f.last=now;
-   if(f.hunt){$('clock').textContent=Math.max(0,10-f.time).toFixed(1).replace('.',',')+' s';if(f.time>=10){finishField(f.hits>=5);return}}
-   if(f.time>=f.next){addTarget(f);f.next=f.time+(f.hunt?.52:.66)}
-   for(const node of [...$('targets').children]){
-    const p=(f.time-Number(node.dataset.birth))/Number(node.dataset.life);
-    if(f.hunt){
-     if(p>=1){node.remove();continue}
-     node.style.left=((node.dataset.rev==='1'?1-p:p)*110-5)+'%';
-     if(!reduced)node.style.transform='translate(-50%,-50%) translateY('+Math.sin(p*6+Number(node.dataset.birth))*9+'px)';
-    }else{
-     // The object's lower edge crosses the net mouth once, including after a delayed frame.
-     const y=-.10+p*1.25;
-     const contact=y+f.objectRadius;
-     node.style.top=(y*100)+'%';
-     if(!node.checked&&contact>=.80){
-      node.checked=true;
-      if(Math.abs(Number(node.dataset.x)-f.net)<=.113){collectSnow(f,node);if(!f.live)return;continue}
-     }
-     if(y>1.12)node.remove();
-    }
-   }
-  }else f.last=null;
-  f.frame=requestAnimationFrame(frame);
- }
- f.frame=requestAnimationFrame(frame);
-}
-document.addEventListener('visibilitychange',()=>{
- if(field)field.last=null;
- if(ambient){if(document.hidden)ambient.pause();else ambient.play().catch(()=>{})}
-});
-function addTarget(f){
- const i=f.serial++,n=document.createElement(f.hunt?'button':'div');
- const variant=f.hunt?i%6:i%snowItems.length;
- const [key,label,valid]=f.hunt?['micro'+variant,specimens[variant],true]:snowItems[variant];
- n.className='specimen';n.setAttribute('aria-label',label);n.innerHTML='<img alt="" draggable="false" src="Arte/'+key+'.webp">';
- n.dataset.valid=valid?'yes':'no';n.dataset.birth=f.time;n.dataset.life=f.hunt?2.1+Math.random()*.55:2.0+Math.random()*.45;n.dataset.rev=i%2;
- if(f.hunt){
-  n.style.top=(24+(i*29)%57)+'%';n.style.left=(i%2?105:-5)+'%';
-  n.onclick=()=>{
-   if(!f.live||field!==f)return;
-   if(f.last!==null&&f.time+(performance.now()-f.last)/1000>=10){finishField(f.hits>=5);return}
-   recordSignal(n);n.remove();f.types.add(variant);collectionStrip(f);f.hits++;sound('capture');
-   $('hits').textContent=f.hits+' / 5';$('msg').textContent=f.hits>=5?'Meta alcanzada. ¡Sigue registrando!':label+' registrado';
-  }
- }else{
-  const x=.13+.74*((i*.61803399+Math.random()*.14)%1);n.dataset.x=x;n.style.left=x*100+'%';n.style.top='-10%';
- }
- $('targets').append(n);
- if(!f.hunt)f.objectRadius=n.offsetHeight/(2*Math.max(1,$('glass').clientHeight));
-}
-
-function showSlide(){
- const f=field,slides=f.round?['fin','tentacle','legs']:['fish','amphi','jelly'];
- const labels=f.round?['Aleta','Tentáculo','Patas articuladas']:['Pez','Anfípodo','Medusa'];
- $('targets').innerHTML='<div class="slide"><img alt="'+labels[f.index]+'" src="Arte/'+slides[f.index]+'.webp"><span>Muestra '+(f.index+1)+' de 3</span></div>';
- const lens=document.createElement('button');lens.id='inspect';lens.type='button';
- function focusLens(){const slide=$('targets').querySelector('.slide');slide.classList.toggle('magnified',f.zoom);lens.setAttribute('aria-pressed',String(f.zoom));lens.textContent=f.zoom?'− 1×':'+ 2×';lens.setAttribute('aria-label',f.zoom?'Restablecer aumento':'Ampliar el detalle')}
- lens.onclick=()=>{f.zoom=!f.zoom;sound('scan');focusLens()};$('targets').append(lens);focusLens();
- $('msg').textContent=f.round?'Busca el apéndice articulado del crustáceo.':'Localiza el anfípodo de cuerpo segmentado.';
- $('fieldNav').innerHTML='<button id="prev" aria-label="Muestra anterior">‹</button><button id="scan">Analizar muestra</button><button id="next" aria-label="Muestra siguiente">›</button>';
- function move(d){f.index=(f.index+d+3)%3;sound('tap');showSlide()}
- $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
- let x;$('glass').ontouchstart=e=>{x=e.changedTouches[0].clientX};$('glass').ontouchend=e=>{let d=e.changedTouches[0].clientX-x;if(Math.abs(d)>35)move(d<0?1:-1)};
- $('scan').onclick=()=>{if(slides[f.index]!== (f.round?'legs':'amphi')){
- const hints={fish:'Busca patas articuladas en vez de aletas.',jelly:'Observa si hay segmentos bajo el cuerpo.',fin:'Una aleta no tiene articulaciones visibles.',tentacle:'El tentáculo es flexible. Busca un apéndice dividido en segmentos.'};
- $('msg').textContent=hints[slides[f.index]];return}
- f.hits++;$('hits').textContent=f.hits+' / 2';if(f.round){finishField(true);return}sound('sample');f.zoom=true;f.round=1;f.index=0;showSlide()};
-}
-function finishField(win){
- const f=field;if(!f.live)return;f.live=false;cancelAnimationFrame(f.frame);
- $('sampler')?.remove();$('glass').onpointerdown=null;$('glass').onpointermove=null;
- $('glass').ontouchend=null;$('glass').ontouchstart=null;$('targets').replaceChildren();$('fieldNav').replaceChildren();$('gate').hidden=false;
- const b=$('begin');
- if(win){correct=true;completed++;sound('success');b.textContent='Continuar →';b.onclick=advance;$('msg').textContent=f.hunt?'¡Ronda completa! '+f.hits+' registros · '+f.types.size+' de 6 tipos observados.':f.m.finish}
- else{b.textContent='Volver a intentar';b.onclick=()=>{openField(f.m);beginCountdown()};$('msg').textContent='Registraste '+f.hits+'. Necesitas 5. Puedes repetir la ronda.'}
-}
-
-render();
-</script></body></html>
+</script><script src="inmersion.js?v=1.2.0"></script><script src="visor.js?v=1.2.0"></script><script>render()</script></body></html>

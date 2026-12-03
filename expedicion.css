@@ -53,3 +53,94 @@ button:active:not(:disabled) { filter: brightness(.93); }
   #app.menu .waterline { animation:surface-light 8s ease-in-out infinite alternate; }
   @keyframes surface-light { from {transform:translateY(-1.2%);opacity:.25} to {transform:translateY(2%);opacity:1} }
 }
+
+/* The hull fills the square screen, including the area outside the curved glass. */
+html,body,#app,dialog { overscroll-behavior:none;touch-action:none; }
+html { -webkit-text-size-adjust:100%;text-size-adjust:100%; }
+#app,dialog { -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent; }
+#app input { -webkit-user-select:text;user-select:text;font-size:16px; }
+#app.menu.typing-name {height:var(--keyboard-height);padding-bottom:8px;}
+#app.menu.typing-name .hero,.typing-name .menuform>.small {display:none;}
+#app.menu.typing-name .menuform {gap:5px;}
+#app.menu.typing-name .vehicle img {max-height:35px;}
+#app.sampling .field {
+  --lip:clamp(7px,2vmin,12px);
+  --curve:clamp(20px,6.2vmin,34px);
+  --safe-x:max(22px,6vw,env(safe-area-inset-left),env(safe-area-inset-right));
+  --safe-top:max(18px,calc(env(safe-area-inset-top) + 8px));
+  --safe-bottom:max(17px,calc(env(safe-area-inset-bottom) + 7px));
+  background:linear-gradient(137deg,#475456,#1a282d 18%,#26343a 72%,#536064);
+}
+#app.sampling #glass {
+  clip-path:inset(var(--lip) round var(--curve));
+}
+#app.sampling .field:after {
+  box-sizing:border-box;background:none;
+  border:clamp(24px,7vmin,42px) solid transparent;
+  border-image:url("Arte/Escotilla.webp") 76 stretch;
+}
+.instrument {
+  position:absolute;z-index:3;top:var(--safe-top);left:var(--safe-x);right:var(--safe-x);
+  display:grid;gap:clamp(3px,.7dvh,7px);pointer-events:none;
+}
+.instrument .fieldhead {align-items:center;font-size:clamp(10px,2.8vw,12px);line-height:1.2;}
+.instrument h2 {font-size:clamp(20px,5.7vw,30px);line-height:1.12;text-wrap:balance;margin:0;}
+.instrument .readout {align-items:center;min-height:26px;font-size:clamp(15px,4vw,20px);}
+.instrument #collection {display:flex;align-items:center;justify-content:center;gap:3px;}
+.instrument #collection[hidden] {display:none}
+.instrument #collection img {width:clamp(13px,4.2vw,20px);height:20px;object-fit:contain}
+.field #gate {align-content:center;padding:clamp(98px,18dvh,150px) var(--safe-x) var(--safe-bottom);}
+.field .coach {padding:12px 12px 0 0;gap:5px;overflow:hidden;}
+.field .coach img {align-self:end;object-fit:contain;object-position:bottom;}
+.coach .sample-key {display:flex;justify-content:space-between;gap:4px;list-style:none;margin:3px 0 7px;padding:0;}
+.sample-key li {display:grid;justify-items:center;color:#214647;font:650 clamp(10px,2.7vw,12px)/1.2 system-ui;}
+.coach .sample-key img {width:26px;height:23px;object-fit:contain;filter:drop-shadow(0 1px 1px #24484766);}
+.coach p,.field-result p {text-wrap:pretty;}
+.field-result {width:min(100%,360px);display:grid;gap:13px;text-align:center;color:#ecf8f5;background:#082430f2;border:1px solid #70b3ad77;border-radius:18px;padding:22px;}
+.field-result h2,.field-result p {margin:0;}
+#app.sampling .field #msg {left:var(--safe-x);right:var(--safe-x);bottom:var(--safe-bottom);min-height:1.35em;line-height:1.32;}
+#app.sampling .field:has(#scan) #msg {bottom:calc(var(--safe-bottom) + 52px);}
+#app.sampling .field #fieldNav {bottom:var(--safe-bottom);left:var(--safe-x);right:var(--safe-x);gap:6px;}
+.field #fieldNav button {min-height:44px;}
+.field #fieldNav button:disabled {opacity:.7;}
+.field #targets .specimen {left:0;top:0;touch-action:none;will-change:transform;}
+.field #glass[data-depth="1000"] #targets,.field #glass[data-depth="200"] #targets {clip-path:inset(var(--play-start,100px) 0 0);}
+.catch-flash {position:absolute;z-index:2;pointer-events:none;color:#fff0b4;background:#052732cc;border-radius:1em;padding:1px 7px;font:bold 15px/1.45 system-ui;animation:catch-label .52s ease-out both;}
+@keyframes catch-label {from{transform:translate(-50%,-70%)}to{transform:translate(-50%,-210%);opacity:0}}
+#app.sampling #sampler {top:auto;bottom:max(13%,calc(var(--safe-bottom) + 33px));max-width:118px;}
+#sampler:before {content:"";position:absolute;inset:-4px -3px auto;height:7px;border-radius:7px;background:linear-gradient(#f6e9af,#899d85 46%,#274d52 60%,#85b6b8);pointer-events:none;}
+.field .slide {inset:max(96px,16%) 6% max(132px,22%);place-items:center;align-content:center;gap:5px;}
+.field .specimen-view {position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;width:min(77vw,340px);height:clamp(96px,34dvh,360px);border:0;border-radius:16px;background:radial-gradient(ellipse at center,#6edac516,transparent 70%);touch-action:none;}
+.field .specimen-view img {width:85%;height:90%;min-height:0;object-fit:contain;transform-origin:var(--fx,50%) var(--fy,50%);}
+.field .slide.magnified img {transform:scale(1.65);}
+.reticle {position:absolute;left:var(--fx,50%);top:var(--fy,50%);width:34px;height:34px;transform:translate(-50%,-50%);border:1px solid #8febdfb0;border-radius:50%;opacity:0;pointer-events:none;}
+.magnified .reticle {opacity:1;}
+.specimen-view.analyzing:after {content:"";position:absolute;left:2%;right:2%;height:3px;background:#a3f5dd;box-shadow:0 -5px 15px #97eddc88;animation:scan-band .36s ease-in-out both;}
+@keyframes scan-band {from{top:8%}to{top:92%}}
+.field #inspect {right:var(--safe-x);bottom:calc(var(--safe-bottom) + 88px);min-height:44px;}
+.bubble h2,.card h2 {text-wrap:balance;}
+.bubble .sub,.card .sub {text-wrap:pretty;}
+.dive-panel {padding:12px 16px;display:grid;gap:7px;}
+.dive-panel h2 {font-size:clamp(17px,5vw,24px);}
+.dive-rail {height:3px;background:#91c6ce33;border-radius:3px;overflow:hidden;}
+#dive-track {display:block;height:100%;background:#8adccc;transform-origin:left;transform:scaleX(0);}
+@media(prefers-reduced-motion:no-preference) {
+  #scene .particle {animation-duration:17s;translate:0 var(--water-rise,0px);}
+  #scene .guide,.guide {animation-duration:.25s;}
+}
+@media(max-width:374px) and (orientation:portrait) {
+  #app .dialogue {grid-template-columns:clamp(68px,23vw,84px) minmax(0,1fr);}
+  .bubble {padding:10px;}
+  .mission-action {gap:4px;flex-wrap:wrap;}
+  .field .coach {grid-template-columns:28% minmax(0,1fr);}
+}
+@media(max-height:480px) and (orientation:landscape) {
+  .instrument {left:var(--safe-x);right:auto;width:38%;}
+  .field #gate {padding:var(--safe-top) var(--safe-x) var(--safe-bottom) 42%;}
+  .field .coach {max-width:370px;}
+  .field .slide {left:36%;inset-block:10% 28%;}
+  .field .specimen-view {height:42dvh;width:32vw;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .catch-flash,.specimen-view.analyzing:after {animation:none;}
+}
