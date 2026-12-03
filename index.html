@@ -1,0 +1,465 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#061923"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="Arte/icon-192.png"><link rel="icon" href="Arte/icon-192.png"><link rel="manifest" href="abismo.webmanifest"><title>ABISMO · Chile a 8000 metros de profundidad</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#04131d;color:#f5fbff;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}#app{position:relative;isolation:isolate;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:max(12px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));gap:8px;background:#06141e}.bg,.shade,.scene{position:absolute;inset:0;pointer-events:none}.bg{z-index:-4;background-size:cover;background-position:center;transition:filter .7s;animation:slowzoom 24s ease-in-out infinite alternate}.shade{z-index:-2;background:linear-gradient(180deg,#04132280,transparent 36%,#061725bb 58%,#04121df5 93%)}.scene{z-index:-3;overflow:hidden}.scene[hidden]{display:none}.deep{position:absolute;inset:0;background:linear-gradient(165deg,#052c3f,#000913 85%);opacity:var(--dark,0);transition:opacity 1s}.particle{position:absolute;inset:-20%;opacity:.45;background-image:radial-gradient(circle,#d7e9df 0 1px,transparent 1.6px),radial-gradient(circle,#91c8db 0 .8px,transparent 1.6px);background-size:101px 137px,153px 179px;animation:drift 17s linear infinite;mask-image:linear-gradient(transparent,#000 25%,#000)}.submarine{position:absolute;left:50%;top:38%;width:min(48vw,420px);height:24vh;object-fit:contain;transform:translate(-50%,-50%);filter:brightness(var(--sub-light,1)) drop-shadow(0 6px 12px #0009);transition:top 1.35s cubic-bezier(.3,0,.35,1),filter .8s;z-index:1}.submarine.moving{top:51%}.beam{position:absolute;left:50%;top:39%;width:min(42vw,340px);height:26vh;transform:translate(-92%,-17%);clip-path:polygon(95% 4%,100% 6%,0 98%,0 35%);background:linear-gradient(260deg,#dcf7fc50,transparent 80%);filter:blur(6px);transition:top 1.35s}.scene:has(.moving) .beam{top:52%}.scene:has(.moving) .particle{animation-duration:3s}.scene.launching .deep{animation:submerge 3.1s ease both}.scene.launching .particle{animation:submerge 3.1s ease both}.scene.launching .submarine{left:27%;top:64%;width:min(22vw,180px);height:15vh;animation:launch 3.1s ease both}.scene.launching .beam{display:none}
+header{display:flex;align-items:center;gap:10px;justify-content:space-between;position:relative;min-height:34px}.mark{font-size:12px;letter-spacing:.17em;font-weight:800;color:#fff;white-space:nowrap}#head{font-size:10px;letter-spacing:.10em;color:#cce7ef;text-align:center}.topbuttons{display:flex;gap:8px}.utility{font-size:11px;min-height:34px;border:1px solid #d5e9f84d;border-radius:18px;padding:6px 11px;background:#092534a8;color:#e6f2f8;font-weight:650;white-space:nowrap}
+.content{width:min(100%,860px);margin:auto auto 0;display:flex;flex-direction:column;gap:10px;position:relative;min-height:0}.hero{margin-bottom:4vh;text-shadow:0 3px 16px #0009}.title{font-weight:900;font-size:clamp(54px,10vw,120px);line-height:.88;letter-spacing:-.065em;margin:0;background:linear-gradient(180deg,#fff 40%,#9ddde9 95%);background-clip:text;color:transparent;text-shadow:none}.title .pre{display:block;color:#f8fbff;font-size:.30em;letter-spacing:.24em;line-height:1.6;font-weight:750}.hero .sub{font-size:clamp(17px,3vw,24px);font-style:italic;font-weight:650;margin-top:10px}.eyebrow,.stage-title{letter-spacing:.14em;font-size:10px;font-weight:800;text-transform:uppercase;color:#9adddf}.sub{font-size:15px;line-height:1.4;margin:0;color:#d1e3e8}.small{font-size:12px;color:#c1d6de;line-height:1.25}.footer-text{font-size:10px;color:#a5c0c9;letter-spacing:.05em}.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}.link{background:transparent;border:0;color:#bfe2ec;text-decoration:underline;font-weight:650;font-size:12px;min-height:34px;padding:6px 9px}
+.card{display:flex;flex-direction:column;gap:9px;padding:15px 18px;background:linear-gradient(145deg,#092b3bec,#061722f9);border:1px solid #96c8d336;border-radius:17px;box-shadow:0 12px 35px #0004;position:relative}h2{margin:0;letter-spacing:-.025em;font-size:clamp(20px,3.4vw,32px);line-height:1.12}input{min-height:46px;padding:12px 14px;color:#fff;background:#e0f4ff16;border:1px solid #b8dce970;border-radius:11px;width:100%}input::placeholder{color:#bdd0d8}.primary,.card button:not(.link):not(.choice),.action{min-height:46px;border-radius:10px;border:0;background:#f4d16d;color:#10212a;font-weight:800;padding:10px 15px;text-align:center;box-shadow:0 4px 14px #0002}.select{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vehicle{min-width:0;border:1px solid #b3dae14d;background:#143547b0;border-radius:12px;padding:8px;text-align:left;color:#fff;display:flex;flex-direction:column;gap:4px}.vehicle img{width:100%;height:76px;object-fit:contain;border-radius:8px}.vehicle span{font-size:10px;line-height:1.15;color:#c1d6df}.vehicle.active{border:2px solid #6de1e5;background:#1b5664c9;box-shadow:0 0 15px #54f3ff26}.vehicle strong{font-size:14px}.menuform{gap:10px}.menuform .primary{font-size:17px;letter-spacing:.03em}.menuform .label{font-size:11px;letter-spacing:.13em;font-weight:700;color:#e1eff1}.menuform p{margin:0}
+#app.menu .content{margin-top:auto;max-width:640px}#app.menu .hero{margin:0 0 3vh}#app.menu .hero .title{font-size:clamp(50px,9vw,96px)}#app.menu .bg{background-position:center 38%}
+.hud{position:absolute;left:0;right:0;top:0;transform:translateY(-100%);display:flex;flex-direction:column;gap:5px}.meterline{display:flex;justify-content:space-between;align-items:end;gap:8px}.depth{font-size:clamp(36px,7vw,62px);font-weight:820;letter-spacing:-.07em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}.depth-info{text-align:right}.rail{display:flex;gap:5px}.rail i{height:5px;flex:1;border-radius:4px;background:#c2e8f02e}.rail i.done{background:#f4d16d}.rail i.current{background:#60e3e1}.mission-action{display:flex;gap:8px;align-items:center}.mission-action button:first-child:not(.link){flex:1}.checkpoint{font-size:10px;letter-spacing:.1em;color:#f5d476;font-weight:800}.choice{padding:10px 12px;min-height:42px;border-radius:9px;border:1px solid #6a9aa550;color:#edf8ff;background:#153647;text-align:left;font-weight:650;font-size:14px;line-height:1.2}.choice.selected{border-color:#74d6b7;background:#225f52}.choice.wrong{border-color:#ed9d88;background:#552f35}.feedback{margin:0;font-size:13px;color:#c7e9e3}.dialogue{display:grid;grid-template-columns:clamp(84px,25%,170px) minmax(0,1fr);align-items:end;gap:8px;position:relative}.guide{width:100%;max-height:35vh;object-fit:contain;object-position:center bottom;filter:drop-shadow(1px 4px 8px #0007);animation:guidein .55s ease-out both;align-self:end}.bubble{background:linear-gradient(155deg,#f3f9fc,#d8e9ef);color:#102632;border-radius:16px 16px 16px 4px;position:relative;padding:12px 13px 10px;box-shadow:0 6px 25px #0004;display:flex;flex-direction:column;gap:7px;animation:appear .36s ease-out both}.bubble:before{content:"";position:absolute;left:-9px;bottom:18px;width:18px;height:18px;background:#dfeef3;transform:rotate(45deg);z-index:-1}.bubble .sub{color:#1c3540;font-size:clamp(13px,2.6vw,17px);line-height:1.36}.bubble h2{font-size:clamp(19px,3.5vw,29px)}.speaker{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.025em;color:#116276}.speaker:before{content:"";width:7px;height:7px;border-radius:50%;background:#17888a}.bubble .mission-action .link{color:#315463}.bubble .primary{background:#116a82;color:#fff;min-height:40px;font-size:14px}.trans{animation:appear .35s ease-out}.notebook{background:#0a2230;color:#f4fbff;border:1px solid #88aab7;border-radius:16px;padding:22px;width:min(90vw,560px);max-height:88dvh;overflow:auto}.notebook::backdrop{background:#00121bd1}.notebook nav{display:flex;justify-content:space-between;align-items:center}.notebook .primary{width:100%}.medal{font-size:37px;color:#f5d476;line-height:1;text-align:center}.badge{color:#f5d476;font-size:12px;font-weight:800;letter-spacing:.12em}.is-ocean .shade{background:linear-gradient(180deg,#02111c6b,transparent 29%,#00111b08 52%,#03111be8 88%)}.is-ocean header{margin-bottom:4px}.is-ocean .content{margin-bottom:0}.is-ocean .hud{position:fixed;top:max(54px,calc(env(safe-area-inset-top) + 42px));left:max(20px,env(safe-area-inset-left));right:max(20px,env(safe-area-inset-right));transform:none;max-width:860px;margin:auto}.launchmsg{margin-bottom:6vh}.center{text-align:center}.counter{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@keyframes launch{0%{transform:translate(-50%,-180%);opacity:.95}45%{transform:translate(-50%,-55%);opacity:1}78%{transform:translate(-50%,50%);opacity:1}100%{transform:translate(-50%,130%);opacity:0}}@keyframes submerge{0%,38%{opacity:0}100%{opacity:.95}}@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.045)}}@keyframes drift{to{transform:translateY(-137px)}}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes guidein{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@media(max-width:500px){#app{padding-left:14px;padding-right:14px}.is-ocean .hud{left:14px;right:14px}.vehicle img{height:59px}.hero{margin-bottom:2vh}.menuform{padding:12px;gap:8px}.menuform .label{font-size:10px}.foot{font-size:10px}.dialogue{grid-template-columns:83px minmax(0,1fr);gap:5px}.bubble{padding:10px}.bubble h2{font-size:19px}.submarine{width:64vw}.card{padding:12px;gap:7px}.depth-info{font-size:10px}.utility{font-size:10px;padding:5px 8px}.mark{font-size:10px;letter-spacing:.10em}.footer-text{font-size:9px}.sub{font-size:14px}}
+@media(max-height:690px) and (max-width:600px){.hero .sub{font-size:15px}#app.menu .hero .title{font-size:47px}#app.menu .hero{margin-bottom:1vh}.vehicle img{height:42px}.menuform .primary{min-height:42px;font-size:14px}.menuform input{min-height:42px;padding:9px}.menuform{gap:6px}.guide{max-height:28vh}.bubble .sub{font-size:13px}.bubble h2{font-size:17px}.submarine{top:35%;height:19vh}.submarine.moving{top:47%}.beam{top:35%}.scene:has(.moving) .beam{top:47%}.card h2{font-size:19px}.card .choice{min-height:38px;padding:8px}.card .primary{min-height:40px}.feedback{font-size:12px}.is-ocean .hud{top:48px}.depth{font-size:34px}}
+@media(max-height:530px) and (min-width:580px){#app{padding:8px 16px;gap:4px}.content,#app.menu .content{max-width:100%;padding-left:46%;gap:6px;margin:auto 0 0}.hero{margin:0!important}.hero .title,#app.menu .hero .title{font-size:38px}.hero .sub{font-size:13px;margin-top:3px}.menuform{padding:8px;gap:5px}.vehicle img{height:38px}.vehicle{padding:4px;gap:2px}.vehicle strong{font-size:12px}.vehicle span{font-size:9px}.menuform input,.menuform .primary{min-height:32px;padding:5px 8px;font-size:13px}.menuform .label{font-size:9px}.card{padding:9px;gap:5px}.card h2{font-size:18px}.card .choice,.card .primary,.bubble .primary{min-height:32px;padding:5px 9px;font-size:12px}.card .sub,.bubble .sub{font-size:12px}.bubble{padding:9px}.bubble h2{font-size:16px}.dialogue{grid-template-columns:62px minmax(0,1fr);gap:5px}.guide{max-height:30vh}.submarine{left:24%;top:52%;width:37vw;height:42vh}.submarine.moving{top:67%}.beam{left:24%;top:52%}.scene:has(.moving) .beam{top:67%}.is-ocean .hud{position:fixed;top:46px;left:16px;right:auto;width:42%;max-width:none}.depth{font-size:34px}.foot{min-height:20px}.footer-text{font-size:8px}.link{min-height:26px;font-size:11px}.feedback{font-size:11px}.utility{min-height:28px}.small{font-size:10px}.launchmsg{margin-bottom:2vh}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+
+.card button.vehicle{background:#102d3edc;color:#f3f9ff;text-align:left;border:1px solid #b3dae14d;box-shadow:none;min-height:0;padding:8px}.card button.vehicle.active{border:2px solid #63e2e6;background:#174a5bcf;box-shadow:0 0 15px #54f3ff25}.card button.vehicle span{color:#c9dde6}.dialogue{grid-template-columns:clamp(110px,25%,185px) minmax(0,1fr)}.guide{transform-origin:bottom center}.bubble{isolation:isolate}.bubble:before{z-index:-1}.menuform .small{font-size:11px}
+@media(max-width:500px){.dialogue{grid-template-columns:110px minmax(0,1fr);gap:4px}.guide{max-height:32vh}.bubble .sub{font-size:13px}.bubble h2{font-size:18px}.card button.vehicle{padding:6px}}
+@media(max-height:530px) and (min-width:580px){.dialogue{grid-template-columns:78px minmax(0,1fr)}.card button.vehicle{padding:4px}.guide{max-height:34vh}}
+
+.mini-card{background:linear-gradient(150deg,#0c2c3ded,#071f2df5);padding:12px;gap:8px}.mini-top{display:flex;justify-content:space-between;align-items:center;gap:5px}.mini-top .checkpoint{font-size:10px}.mini-count{font-weight:800;color:#f9d67d;font-size:13px}.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.mini-grid.moving{grid-template-columns:1fr;gap:5px}.mini-lane{min-width:0;position:relative;display:flex;align-items:center;justify-content:center;min-height:56px}.moving .mini-lane{justify-content:flex-start;overflow:hidden;border-radius:9px;background:#153e4d77;min-height:55px}.mini-target{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;width:100%;min-height:60px;padding:3px;background:#143d50;color:#f1fafb;border:1px solid #6f9cae99;border-radius:10px;font-size:11px;font-weight:650;line-height:1.1;text-align:center;touch-action:manipulation}.mini-target img{width:43px;height:43px;object-fit:contain;pointer-events:none}.moving .mini-target{flex-direction:row;gap:6px;width:43%;min-height:52px;animation:specimenDrift 3.3s ease-in-out infinite alternate}.moving .mini-lane:nth-child(2) .mini-target{animation-delay:-1.2s;animation-duration:3.7s}.moving .mini-lane:nth-child(3) .mini-target{animation-delay:-2.2s;animation-duration:4.2s}.mini-target.done{background:#245b48;border-color:#8bc5a7;opacity:.8;animation:none!important}.mini-target:disabled{cursor:default}.mini-target.done img{opacity:.65}.mini-grid.paused .mini-target{animation-play-state:paused}.mini-feedback{font-size:12px;line-height:1.25;min-height:16px;color:#d4eee7;margin:0}.mini-card h2{font-size:clamp(18px,4.5vw,25px);margin:0}.mini-card .sub{font-size:13px;margin:0}.mini-tip{font-size:10px;color:#a8c4d2;margin:0}.mini-steps{display:flex;gap:4px}.mini-steps i{height:4px;flex:1;border-radius:6px;background:#395b6a}.mini-steps i.done{background:#f6cd68}.mini-card .mission-action{justify-content:space-between}.mini-card .primary{min-height:38px}.mini-card .link{min-height:34px}@keyframes specimenDrift{0%{transform:translateX(2%)}100%{transform:translateX(126%)}}@media(max-height:690px){.mini-target img{width:33px;height:33px}.mini-target{min-height:49px;font-size:10px}.moving .mini-lane{min-height:44px}.moving .mini-target{min-height:42px}.mini-card{gap:5px;padding:9px}.mini-card .sub{font-size:12px}.mini-card .primary{min-height:36px}}@media(prefers-reduced-motion:reduce){.moving .mini-target{animation:none!important}}
+
+.card button.mini-target{background:#143d50;color:#f1fafb;border:1px solid #6f9cae99;box-shadow:none}.card button.mini-target.done{background:#245b48;color:#f1fafb;border-color:#8bc5a7}.mini-card .small{margin:0}.mini-card .mini-tip{margin:0}
+
+:root{--mint:#91edd9;--sand:#ffe0a0;--glass:linear-gradient(145deg,#123945f5,#071b27fa)}
+.card,.notebook{background:var(--glass);border:1px solid #88d6cc55;border-radius:20px;box-shadow:0 8px 30px #00101666}
+#priorBg{z-index:-5}.mark,.stage-title,.speaker,.checkpoint,.menuform .label{font-family:Consolas,monospace}.stage-title,.checkpoint{color:var(--mint)}.rail i.current{background:var(--mint);box-shadow:0 0 8px #73ebbf77}.hud{padding:8px 12px;border-left:2px solid var(--mint);background:linear-gradient(90deg,#041923d9,transparent);border-radius:2px}.depth{font-weight:750}
+#app .card button.primary,.bubble button.primary{background:var(--sand);color:#17242a;border-radius:12px;min-height:44px}
+#app .card .vehicle{background:#153542;border:1px solid #557780;color:white}.card .vehicle.active,#app .card .vehicle.active{background:#174851;border:2px solid var(--mint)}
+#app .card button.mini-target{color:white;background:linear-gradient(145deg,#21515d,#112e3d);border:1px solid #65b5af77;box-shadow:none;padding:4px}.mini-target img{width:52px;height:46px}.mini-target.done,#app .card button.mini-target.done{background:#276457}
+.quiz-title{display:flex;align-items:center;gap:12px}.quiz-title img{width:42px;height:42px;object-fit:contain}.choice{display:flex;align-items:center;gap:10px}.letter{border:1px solid #79bab578;color:#b8f0dd;border-radius:7px;padding:3px 6px;font:700 12px monospace}.card .choice{min-height:44px}.bubble{background:#e5f4ee;border-radius:18px 18px 18px 4px}.celebra{height:min(13vh,100px);max-width:100%;object-fit:contain;align-self:center}.menu .foot .link{visibility:hidden}
+.submarine{animation:buoy 5s ease-in-out infinite alternate}.scene:has(.moving) .particle{opacity:.8}.scene.launching .submarine{animation:launch 3.1s ease both}@keyframes buoy{from{translate:0 -2px}to{translate:0 3px}}button:active{scale:.98}
+@media(max-height:690px){.quiz-title img{width:32px;height:32px}.mini-target img{height:32px}.hud{padding:4px 8px}.celebra{height:58px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+#app.sampling{background:radial-gradient(ellipse at 30% 20%,#103b4a,#051924 67%)}.sampling .bg,.sampling .scene,.sampling .shade{visibility:hidden}.sampling #content{margin:auto;max-width:530px}.field{display:grid;gap:8px}.field h2{font-size:clamp(22px,6vw,38px)}.brief{margin:0;color:#d3e6e7;font-size:14px}.fieldhead,.readout{display:flex;justify-content:space-between;color:#a1eedb;font:700 12px monospace}.readout{font-size:19px}.field #glass{height:clamp(155px,41dvh,430px);position:relative;overflow:hidden;isolation:isolate;border:1px solid #559a9c;border-radius:24px;background:radial-gradient(ellipse at 45% 45%,#164754,#092833 65%,#061d26);touch-action:manipulation}.field #targets,.field #gate,.slide{position:absolute;inset:0}.field #gate,.slide{display:grid;place-content:center}.field #gate[hidden]{display:none}.specimen{position:absolute;transform:translate(-50%,-50%);width:clamp(55px,18vw,84px);height:64px;padding:0;background:none;border:0;touch-action:manipulation}.specimen img{width:100%;height:100%;object-fit:contain;pointer-events:none}.field #msg{min-height:2.4em;font-size:14px;color:#e6eee9}.field #fieldNav{display:flex;justify-content:center;gap:8px}.field nav button,.field #begin{min-height:44px;min-width:48px;background:#f7d890;border:0;color:#122d32;border-radius:12px;padding:8px 14px;font-weight:750}.slide{text-align:center;gap:12px;color:#acdcd4;font:12px monospace}.slide img{width:150px;height:min(20dvh,160px);object-fit:contain;animation:appear .22s ease-out}.field #steady{background:transparent;color:#adebdb}.sampling .content{animation:none}
+.field #glass[data-depth="200"]{--plate:url("Arte/visor-200.webp")}
+.field #glass[data-depth="1000"]{--plate:url("Arte/visor-1000.webp")}
+.field #glass[data-depth="7902"]{--plate:url("Arte/visor-7902.webp")}
+.silt.far{background-image:radial-gradient(circle at 34% 43%,rgba(193,223,224,0.21),transparent 1px),radial-gradient(circle at 16% 39%,rgba(193,223,224,0.37),transparent 1.3px),radial-gradient(circle at 80% 32%,rgba(193,223,224,0.28),transparent 1px),radial-gradient(circle at 86% 66%,rgba(193,223,224,0.35),transparent 1px),radial-gradient(circle at 5% 65%,rgba(193,223,224,0.33),transparent 1px),radial-gradient(circle at 26% 66%,rgba(193,223,224,0.19),transparent 1.3px),radial-gradient(circle at 43% 17%,rgba(193,223,224,0.28),transparent 1px),radial-gradient(circle at 35% 70%,rgba(193,223,224,0.20),transparent 1.3px),radial-gradient(circle at 26% 11%,rgba(193,223,224,0.34),transparent 1px),radial-gradient(circle at 91% 73%,rgba(193,223,224,0.29),transparent 1.3px),radial-gradient(circle at 70% 11%,rgba(193,223,224,0.34),transparent 1px),radial-gradient(circle at 92% 96%,rgba(193,223,224,0.32),transparent 1px),radial-gradient(circle at 13% 14%,rgba(193,223,224,0.26),transparent 1.6px),radial-gradient(circle at 12% 70%,rgba(193,223,224,0.21),transparent 1px),radial-gradient(circle at 82% 72%,rgba(193,223,224,0.23),transparent 1px),radial-gradient(circle at 69% 9%,rgba(193,223,224,0.32),transparent 1.3px),radial-gradient(circle at 79% 69%,rgba(193,223,224,0.20),transparent 1px),radial-gradient(circle at 62% 53%,rgba(193,223,224,0.18),transparent 1.6px),radial-gradient(circle at 51% 3%,rgba(193,223,224,0.16),transparent 1px),radial-gradient(circle at 82% 7%,rgba(193,223,224,0.23),transparent 1.6px),radial-gradient(circle at 57% 17%,rgba(193,223,224,0.38),transparent 1.3px),radial-gradient(circle at 74% 90%,rgba(193,223,224,0.16),transparent 1.3px),radial-gradient(circle at 62% 90%,rgba(193,223,224,0.17),transparent 1.6px),radial-gradient(circle at 40% 69%,rgba(193,223,224,0.15),transparent 1px),radial-gradient(circle at 64% 47%,rgba(193,223,224,0.28),transparent 1.3px),radial-gradient(circle at 9% 63%,rgba(193,223,224,0.32),transparent 1px),radial-gradient(circle at 5% 91%,rgba(193,223,224,0.21),transparent 1px),radial-gradient(circle at 87% 61%,rgba(193,223,224,0.35),transparent 1px),radial-gradient(circle at 62% 15%,rgba(193,223,224,0.21),transparent 1px),radial-gradient(circle at 28% 13%,rgba(193,223,224,0.19),transparent 1px),radial-gradient(circle at 5% 8%,rgba(193,223,224,0.30),transparent 1px),radial-gradient(circle at 50% 75%,rgba(193,223,224,0.32),transparent 1.6px),radial-gradient(circle at 55% 64%,rgba(193,223,224,0.21),transparent 1.6px),radial-gradient(circle at 15% 62%,rgba(193,223,224,0.25),transparent 1.6px)}
+.silt.near{background-image:radial-gradient(circle at 71% 37%,rgba(193,223,224,0.25),transparent 2px),radial-gradient(circle at 26% 4%,rgba(193,223,224,0.26),transparent 2.8px),radial-gradient(circle at 6% 4%,rgba(193,223,224,0.18),transparent 2.8px),radial-gradient(circle at 13% 86%,rgba(193,223,224,0.27),transparent 1.7px),radial-gradient(circle at 88% 12%,rgba(193,223,224,0.19),transparent 2px),radial-gradient(circle at 87% 51%,rgba(193,223,224,0.26),transparent 2px),radial-gradient(circle at 64% 70%,rgba(193,223,224,0.34),transparent 2.8px),radial-gradient(circle at 53% 26%,rgba(193,223,224,0.25),transparent 2.8px),radial-gradient(circle at 34% 38%,rgba(193,223,224,0.35),transparent 1.7px),radial-gradient(circle at 43% 42%,rgba(193,223,224,0.33),transparent 1.7px),radial-gradient(circle at 49% 94%,rgba(193,223,224,0.26),transparent 2.8px),radial-gradient(circle at 97% 85%,rgba(193,223,224,0.24),transparent 2.8px),radial-gradient(circle at 70% 53%,rgba(193,223,224,0.24),transparent 2px),radial-gradient(circle at 97% 73%,rgba(193,223,224,0.30),transparent 2.8px),radial-gradient(circle at 12% 37%,rgba(193,223,224,0.17),transparent 2.8px),radial-gradient(circle at 19% 48%,rgba(193,223,224,0.16),transparent 2.8px)}
+
+.field #glass[data-depth]{background:#041722 var(--plate) center center/cover no-repeat;border-color:#69898c;box-shadow:inset 0 0 0 2px #051b2388,0 12px 28px #0004}
+.optics,.silt,.lamp{position:absolute;pointer-events:none}.optics{inset:0;overflow:hidden;border-radius:inherit;box-shadow:inset 0 0 32px #00121d88}.silt{inset:-18%}.far{animation:far-current 18s ease-in-out infinite alternate}.near{animation:near-current 8s ease-in-out infinite alternate;filter:blur(.35px)}.lamp{inset:0;background:radial-gradient(ellipse at 14% 27%,#9be6e51b,transparent 62%);animation:lamp-drift 9s ease infinite alternate}.field [data-depth="7902"] .far{opacity:.46}.field [data-depth="7902"] .lamp{opacity:.45}.field #targets{z-index:1}.field #gate{z-index:2}.field #gate[hidden]{display:none}.field .slide span{border-radius:16px;background:#041923db;padding:5px 10px}.specimen img,.slide img{filter:drop-shadow(0 1px 2px #00141b)}
+@keyframes far-current{to{transform:translate(3%,-5%)}}@keyframes near-current{to{transform:translate(-7%,9%)}}@keyframes lamp-drift{to{transform:translate(4%,2%)}}
+@media(prefers-reduced-motion:reduce){.optics *{animation:none!important}}
+/* Capsule rig keeps the exhaust and headlight attached to the moving hull. */
+#rig{position:absolute;left:50%;top:37%;width:min(65vw,425px);height:min(20vh,164px);transform:translate(-50%,-50%) translate(var(--slip,0px),var(--travel,0vh)) rotate(var(--pitch,0deg));pointer-events:none;z-index:1}
+#rig .hull{width:fit-content;height:100%;position:relative;margin:auto;max-width:100%;display:flex;align-items:center;animation:trim 5s ease-in-out infinite alternate}
+#rig .submarine{display:block;position:static;width:auto;height:auto;max-width:100%;max-height:100%;transform:none;translate:none;animation:none;object-fit:contain;filter:brightness(var(--sub-light,1)) blur(var(--blur,0px)) drop-shadow(0 4px 8px #00141e66)}
+#rig .beam{left:7%;top:55%;width:55%;height:65%;transform:translate(-92%,0);opacity:.72}
+.engine{position:absolute;left:94%;top:49%;height:4px;width:4px;opacity:var(--thrust,0);pointer-events:none}
+.engine i{position:absolute;width:var(--size);height:var(--size);border-radius:50%;border:1px solid #bbefeb85;background:radial-gradient(circle at 33% 25%,#e0fffd9c,transparent 40%);animation:exhaust var(--period) linear var(--delay) infinite;animation-play-state:paused}
+#scene:has(.moving) .engine i{animation-play-state:running}
+#scene.launching #rig{animation:lower-hull 3.1s ease both}#scene.launching .engine{opacity:.5}#scene.launching .engine i{animation-play-state:running}
+@keyframes exhaust{0%{transform:translate(0,0) scale(.25);opacity:0}17%{opacity:.9}100%{transform:translate(var(--dx),var(--dy)) scale(1.4);opacity:0}}
+@keyframes trim{from{translate:0 -2px}to{translate:0 2px}}
+@keyframes lower-hull{0%{opacity:0;translate:-8% -12vh}30%{opacity:.9}100%{opacity:1;translate:0 0}}
+#wash{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+.brand-logo{display:block;width:min(88%,410px);max-height:16dvh;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 3px 8px #02192399)}#app.menu .hero .sub{color:#e1f4ec;font-size:clamp(14px,3.3vw,19px);margin-top:5px}
+#app{--abyss:#061823;--glass:linear-gradient(155deg,#163a47f5,#0a2332fa 70%);--mint:#a0ebd5;--sand:#ffe2a2}
+.is-ocean .shade{background:linear-gradient(180deg,#03212f8c,transparent 30%,#00151b03 50%,#031520d9 88%)}.card,.notebook{border-color:#77bcb14d}
+#app :is(.card,.bubble,.field) button.primary,#fieldNav button:not(.link){color:#122b36;border:1px solid #ffe5b6;background:linear-gradient(170deg,#ffe8ad,#f4ca79);box-shadow:inset 0 1px #fff7,0 3px 9px #00131e59}
+#app .choice{border:1px solid #5b899480;background:linear-gradient(105deg,#204651,#102e3c);color:#e9f8f4;border-radius:13px}
+#app .choice.selected{background:#205b4f;border-color:#86e8c6}#app .choice.wrong{background:#56353a;border-color:#e3a592}
+button{transition:background-color .16s,box-shadow .16s,scale .12s}button:focus-visible{outline:3px solid #9bf1de;outline-offset:2px}.field #glass{touch-action:none}
+.signal{position:absolute;z-index:2;pointer-events:none;width:44px;height:44px;border:2px solid #adffdf;border-radius:50%;animation:record .4s ease-out forwards}
+@keyframes record{from{transform:translate(-50%,-50%) scale(.45);opacity:1}to{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+#collection{display:flex;align-items:center;gap:3px}#collection img{width:18px;height:18px;object-fit:contain;opacity:.32;filter:grayscale(1)}#collection img.filled{opacity:1;filter:none}
+#sampler{position:absolute;z-index:2;top:78%;width:22%;height:14%;border:2px solid #8bdccc;border-radius:12% 12% 45% 45%;background:repeating-linear-gradient(45deg,#71bcba44 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,#71bcba33 0 1px,transparent 1px 7px);transform:translateX(-50%);pointer-events:none;box-shadow:0 -2px 8px #7aecd335}
+#inspect{position:absolute;right:8px;bottom:8px;z-index:2;border-radius:20px;padding:8px;color:#def5eb;background:#09232ee8;border:1px solid #76a99d;min-height:40px}
+.slide img{transition:transform .3s;transform-origin:50% 52%}.slide.magnified img{transform:scale(1.65)}.slide span{z-index:1;justify-self:center}
+@media(max-height:690px){#rig{top:34%;height:17vh}.brand-logo{max-height:13vh}.field{gap:5px}}
+@media(prefers-reduced-motion:reduce){#rig *,#scene.launching #rig{animation:none!important}#rig{--travel:0vh!important;--pitch:0deg!important;--slip:0px!important;--blur:0px!important}.engine{display:none}}
+:root{font-synthesis:none;text-rendering:optimizeLegibility}
+body,button,input{font-family:system-ui,"Segoe UI",sans-serif}
+.bubble .sub,.card .sub,.coach p{line-height:1.42;text-shadow:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.unwritten{visibility:hidden}
+.sampling #content{margin:4px auto 0;flex:1;min-height:0}.sampling .field{display:flex;flex-direction:column;height:100%;min-height:0;gap:7px}
+.sampling .field #glass{flex:1;min-height:170px;height:auto;max-height:67dvh}
+.field #gate{padding:8px;background:linear-gradient(0deg,#02131945,#05282e18);place-items:center}
+.coach{width:min(100%,460px);display:grid;grid-template-columns:minmax(62px,34%) 1fr;align-items:center;background:#fbfdfa;color:#142f39;border-radius:16px;padding:12px 12px 0 0;gap:3px;box-shadow:0 5px 18px #00172370}
+.coach img{width:100%;align-self:end;max-height:min(26dvh,205px);object-fit:contain;object-position:bottom}
+.coach strong{color:#225e66;font-size:12px;letter-spacing:.025em}.coach p{font-size:clamp(13px,3.5vw,16px);margin:5px 0 10px}.field .coach #begin{margin-bottom:12px;width:100%;min-height:42px}
+#countdown{font:750 clamp(58px,13vw,84px)/1 system-ui;color:white;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px #052329}
+.field #msg{min-height:1.4em;margin:0}.field #fieldNav:has(#steer){display:grid;gap:1px;justify-content:stretch;background:#112e38;border:1px solid #47707a;border-radius:14px;padding:5px 14px}
+.net-label{text-align:center;font-weight:600;font-size:12px;color:#e3f4ee}#steer{display:block;width:100%;margin:0;min-height:44px;padding:0;border:none;background:transparent;accent-color:#94e2cc;touch-action:none;cursor:ew-resize;appearance:none}
+#steer::-webkit-slider-runnable-track{background:linear-gradient(90deg,#315462,#a1d4c6,#315462);height:4px;border-radius:8px}#steer::-webkit-slider-thumb{appearance:none;width:44px;height:26px;border:2px solid #fff0c6;border-radius:12px;background:linear-gradient(90deg,#d6ac5d,#ffe3a1,#d6ac5d);margin-top:-11px}
+#glass[data-depth="1000"] .specimen{pointer-events:none;height:clamp(32px,6vh,48px);width:clamp(39px,12vw,60px)}
+#sampler{top:80%;width:23%;height:11%;border-top:4px solid #ffd787;box-shadow:inset 0 3px 0 #274a46,0 0 6px #0b212a}
+@media(max-height:630px){.coach{padding-top:8px}.sampling .field{gap:5px}.field h2{font-size:21px}.coach p{margin:3px 0 7px}.field .coach #begin{margin-bottom:8px}}
+html,body{width:100%;height:100%;margin:0;overscroll-behavior:none;background:#051520}
+#app{width:100%;max-width:none;border:0;border-radius:0}
+body:fullscreen,#app:fullscreen{width:100%;height:100%}
+#app .card,#app .menuform,.bubble{border:0}
+#app.menu .hero{text-align:center;margin:0 auto 1.5vh;width:100%;position:relative;isolation:isolate}
+#app.menu .hero:before{content:'';position:absolute;z-index:-1;inset:-22% -10%;background:radial-gradient(ellipse,#061722bc,transparent 72%);pointer-events:none}
+#app.menu .brand-logo{width:min(100%,490px);max-height:24vh;margin:0 auto;object-position:center}
+#app.menu .menuform{background:linear-gradient(155deg,#0a2735ed,#041621f2)}
+#restart{color:#c7e4e3;background:#071c28ab;font-size:12px;min-height:36px;border:0}.menu #restart,.sampling header{display:none}
+#app.sampling{padding:0;gap:0;background:#03141b}
+#app.sampling #content,#app.sampling .field,#app.sampling #glass{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;transform:none;animation:none}
+#app.sampling .field{display:block;isolation:isolate;overflow:hidden}
+.field #glass{z-index:0}.field #glass .optics{box-shadow:none}
+.field:after{content:'';position:absolute;inset:0;z-index:4;background:url("Arte/Escotilla.webp") center/100% 100% no-repeat;pointer-events:none}
+.field:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#02131bc9,transparent 21%,transparent 77%,#031722a1)}
+.field>.fieldhead,.field>h2,.field>.readout,#app.sampling #msg,#app.sampling #fieldNav{position:absolute;z-index:3;margin:0;left:max(7%,env(safe-area-inset-left));right:max(7%,env(safe-area-inset-right))}
+.field>.fieldhead{top:max(4.7%,calc(env(safe-area-inset-top) + 6px));font-size:11px;pointer-events:none}
+.field>h2{top:max(8%,calc(env(safe-area-inset-top) + 25px));color:#f1faf6;font-size:clamp(21px,5.8vw,30px);pointer-events:none}
+.field>.readout{top:max(14%,calc(env(safe-area-inset-top) + 65px));align-items:center;pointer-events:none}
+#app.sampling #msg{bottom:max(6%,calc(env(safe-area-inset-bottom) + 10px));text-align:center;font-size:clamp(12px,3.4vw,15px);color:#f1fffb;text-shadow:0 1px 5px #00151c;pointer-events:none}
+#app.sampling #fieldNav{bottom:max(10%,calc(env(safe-area-inset-bottom) + 45px))}
+#app.sampling #fieldNav:empty{display:none}
+#app.sampling .field:has(#inspect) #msg,#app.sampling .field:has(#scan) #msg{bottom:21%}
+.field #gate{padding:6%;background:transparent}.coach{max-width:420px}
+.field #inspect{right:8%;bottom:29%;min-width:48px}
+#app.sampling #sampler{top:80%;height:9%;width:23%;min-height:48px;max-height:90px;pointer-events:auto;touch-action:none;user-select:none;cursor:grab}
+#sampler.held{cursor:grabbing;filter:brightness(1.22)}
+#sampler:after{content:'';position:absolute;inset:-10px -5px}
+.typing-caret{display:inline-block;width:0;position:relative}.typing-caret:after{content:'';position:absolute;left:0;bottom:-.13em;height:1em;border-left:2px solid currentColor;color:#268379}
+#wash{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+#wash video,#wash img{width:100%;height:100%;object-fit:cover;display:block}
+#wash[hidden],#wash video[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.page-reveal{animation:page-in .36s cubic-bezier(.2,.7,.25,1) both}@keyframes page-in{from{opacity:.15;translate:0 8px}to{opacity:1;translate:0 0}}}
+@media(max-height:620px){#app.menu .brand-logo{max-height:18vh}.field>h2{font-size:20px}.field>.readout{top:max(14%,calc(env(safe-area-inset-top) + 55px))}}
+html,body{overflow:clip}
+body{position:fixed;inset:0}
+#app{overflow:clip}
+#app.sampling #content{position:fixed;inset:0;width:100vw;height:100dvh;translate:none!important;transform:none!important;overflow:clip}
+</style></head><body><div id="app"><div class="bg" id="priorBg"></div><div class="bg" id="bg"></div><div class="scene" id="scene" hidden><div class="deep" id="deep"></div><div class="particle"></div><div id="rig"><div class="hull"><div class="beam"></div><img class="submarine" id="submarine" alt="Sumergible seleccionado"><div class="engine" aria-hidden="true"><i style="--size:3px;--dx:35px;--dy:-12px;--period:0.60s;--delay:-0.00s"></i><i style="--size:4px;--dx:39px;--dy:-19px;--period:0.73s;--delay:-0.13s"></i><i style="--size:5px;--dx:43px;--dy:-26px;--period:0.86s;--delay:-0.26s"></i><i style="--size:6px;--dx:47px;--dy:-33px;--period:0.99s;--delay:-0.39s"></i><i style="--size:3px;--dx:51px;--dy:-40px;--period:0.60s;--delay:-0.52s"></i><i style="--size:4px;--dx:55px;--dy:-12px;--period:0.73s;--delay:-0.65s"></i><i style="--size:5px;--dx:59px;--dy:-19px;--period:0.86s;--delay:-0.78s"></i><i style="--size:6px;--dx:63px;--dy:-26px;--period:0.99s;--delay:-0.91s"></i><i style="--size:3px;--dx:67px;--dy:-33px;--period:0.60s;--delay:-1.04s"></i><i style="--size:4px;--dx:71px;--dy:-40px;--period:0.73s;--delay:-1.17s"></i><i style="--size:5px;--dx:75px;--dy:-12px;--period:0.86s;--delay:-1.30s"></i><i style="--size:6px;--dx:79px;--dy:-19px;--period:0.99s;--delay:-1.43s"></i></div></div></div></div><div class="shade"></div><header><span class="mark">ABISMO</span><span id="head"></span><button id="restart" class="link" onclick="if(state==='end'||confirm('¿Volver al inicio y borrar esta bitácora?'))reset()">Reiniciar</button></header><main class="content" id="content"></main></div><div id="wash" hidden aria-hidden="true"><video id="breaker" src="Arte/Ola_2x.webm" preload="none" muted playsinline disablepictureinpicture></video></div><dialog class="notebook" id="notebook"><div class="eyebrow">BITÁCORA CIENTÍFICA</div><div id="notes"></div><nav><button class="link" id="prevNote" onclick="pageNote(-1)">Anterior</button><span id="noteIndex" class="small"></span><button class="link" id="nextNote" onclick="pageNote(1)">Siguiente</button></nav><button class="primary" onclick="document.getElementById('notebook').close()">Cerrar bitácora</button></dialog><script>const DATA={"stages":[{"depth":200,"title":"La última luz","lesson":"La luz del Sol se debilita al atravesar el agua. La cantidad de luz depende de las condiciones del océano. El fitoplancton necesita luz para hacer fotosíntesis.","questions":[{"prompt":"¿Qué pasa con la luz al bajar?","options":["Se debilita","Aumenta","No cambia"],"correct":0,"explanation":"Recuerda lo aprendido: Se debilita."},{"prompt":"¿Qué necesita el fitoplancton para hacer fotosíntesis?","options":["Luz","Arena","Oscuridad total"],"correct":0,"explanation":"Recuerda lo aprendido: Luz."},{"prompt":"¿La luz desaparece siempre a la misma profundidad?","options":["No, depende del agua","Sí, en todos los mares","Solo de noche"],"correct":0,"explanation":"Recuerda lo aprendido: No, depende del agua."}],"cards":[{"title":"La luz se debilita","text":"Al bajar, el agua absorbe y dispersa la luz del Sol. La profundidad hasta la que llega depende de las condiciones del océano."},{"title":"Vida que usa la luz","text":"El fitoplancton utiliza la luz para hacer fotosíntesis. No todos los mares pierden la luz a la misma profundidad. Los copépodos son pequeños crustáceos del zooplancton."}],"mini":{"slot":2,"title":"Observatorio de plancton","mode":"moving","description":"Toca los tres copépodos que pasan por el visor. Puedes detener su movimiento.","finish":"¡Tres observaciones registradas! Los copépodos son pequeños crustáceos del zooplancton.","rounds":[{"prompt":"Registra 3 organismos","items":[{"label":"Copépodo 1","icon":"copepod","valid":true},{"label":"Copépodo 2","icon":"copepod","valid":true},{"label":"Copépodo 3","icon":"copepod","valid":true}]}]}},{"depth":1000,"title":"Nieve marina","lesson":"La luz solar ya no es significativa. La nieve marina son partículas orgánicas que caen desde las capas superiores y pueden alimentar organismos profundos.","questions":[{"prompt":"¿Qué es la nieve marina?","options":["Partículas orgánicas","Hielo de las nubes","Piedras calientes"],"correct":0,"explanation":"Recuerda lo aprendido: Partículas orgánicas."},{"prompt":"¿De dónde vienen muchas de esas partículas?","options":["De capas superiores","Del espacio","De volcanes siempre"],"correct":0,"explanation":"Recuerda lo aprendido: De capas superiores."},{"prompt":"¿Qué necesita la cápsula para iluminar?","options":["Focos artificiales","Luz solar directa","Nada"],"correct":0,"explanation":"Recuerda lo aprendido: Focos artificiales."}],"cards":[{"title":"Un mundo sin Sol","text":"A unos 1.000 m la luz solar ya no es significativa. Los focos del sumergible permiten observar el entorno."},{"title":"Nieve que alimenta","text":"La nieve marina está formada por partículas orgánicas que caen desde las capas superiores. Es alimento para muchos organismos profundos. En la muestra virtual, distinguiremos estos restos orgánicos de una roca o una burbuja."}],"mini":{"slot":0,"title":"Recolector de nieve marina","mode":"sort","description":"Selecciona los tres restos orgánicos. Deja las burbujas y la roca.","finish":"¡Muestra virtual lista! La nieve marina transporta materia orgánica hacia aguas profundas.","rounds":[{"prompt":"Clasifica 3 restos orgánicos","items":[{"label":"Roca","icon":"rock","valid":false},{"label":"Restos de plancton","icon":"snow","valid":true},{"label":"Agregado orgánico","icon":"snow","valid":true},{"label":"Burbuja","icon":"bubble","valid":false},{"label":"Fragmento orgánico","icon":"snow","valid":true}]}]}},{"depth":4000,"title":"El peso invisible","lesson":"El peso del agua aumenta la presión con la profundidad. A 4.000 m es del orden de cientos de atmósferas. La cápsula está diseñada para resistirla.","questions":[{"prompt":"¿Qué aumenta al descender?","options":["La presión","La luz solar","El viento"],"correct":0,"explanation":"Recuerda lo aprendido: La presión."},{"prompt":"¿Cómo es la presión aquí?","options":["Muy alta","Cero","Igual a la superficie"],"correct":0,"explanation":"Recuerda lo aprendido: Muy alta."},{"prompt":"¿Por qué hace falta una cápsula especial?","options":["Para resistir la presión","Para producir luz solar","Para calentar el océano"],"correct":0,"explanation":"Recuerda lo aprendido: Para resistir la presión."}],"cards":[{"title":"El peso del agua","text":"Cuanto más abajo estamos, más agua tenemos encima. Por eso aumenta la presión."},{"title":"Una cápsula resistente","text":"A 4.000 m la presión es muy alta: del orden de cientos de atmósferas. La cápsula está diseñada para resistirla."}]},{"depth":6000,"title":"La frontera hadal","lesson":"La zona hadal comienza aproximadamente a 6.000 m. La Fosa de Atacama se relaciona con la subducción de la placa de Nazca bajo Sudamérica. También hay vida a gran profundidad.","questions":[{"prompt":"¿Dónde comienza aproximadamente la zona hadal?","options":["6.000 metros","20 metros","100 metros"],"correct":0,"explanation":"Recuerda lo aprendido: 6.000 metros."},{"prompt":"¿Qué placas intervienen en la fosa?","options":["Nazca y Sudamérica","Solo la Antártica","Ninguna"],"correct":0,"explanation":"Recuerda lo aprendido: Nazca y Sudamérica."},{"prompt":"¿Existe vida en la zona hadal?","options":["Sí","Nunca","Solo árboles"],"correct":0,"explanation":"Recuerda lo aprendido: Sí."}],"cards":[{"title":"Más allá de los 6.000 m","text":"La zona hadal comienza aproximadamente a 6.000 metros. A pesar de sus condiciones extremas, existe vida."},{"title":"Cómo nace una fosa","text":"La Fosa de Atacama se relaciona con la placa de Nazca que desciende bajo la placa Sudamericana."}]},{"depth":7680,"title":"Una expedición histórica","lesson":"En JCATE 2026, científicos de Chile y China investigaron la fosa utilizando el Fendouzhe y el Tansuo-1. Valeria Cortés descendió a 7.680 m. Esta estación es un homenaje educativo, no una recreación exacta.","questions":[{"prompt":"¿Qué países colaboraron en JCATE?","options":["Chile y China","Chile y Canadá","Japón y España"],"correct":0,"explanation":"Recuerda lo aprendido: Chile y China."},{"prompt":"¿Qué vehículo se usó en JCATE?","options":["Fendouzhe","Un velero","Audacia"],"correct":0,"explanation":"Recuerda lo aprendido: Fendouzhe."},{"prompt":"¿A qué profundidad llegó Valeria Cortés?","options":["7.680 m","200 m","100 m"],"correct":0,"explanation":"Recuerda lo aprendido: 7.680 m."}],"cards":[{"title":"Chile y China","text":"En JCATE 2026, Chile y China colaboraron para explorar la fosa con el Fendouzhe, desde el Tansuo-1."},{"title":"Una inmersión histórica","text":"La científica chilena Valeria Cortés descendió a 7.680 metros. Recordamos este hito independientemente del sumergible que elegiste."}]},{"depth":7902,"title":"El depredador de la oscuridad","lesson":"Dulcibella camanchaca es un pequeño crustáceo anfípodo depredador. Se recuperaron ejemplares a 7.902 m en 2023 mediante un lander; su descripción científica se publicó en 2024.","questions":[{"prompt":"¿Qué es Dulcibella camanchaca?","options":["Un crustáceo","Una planta","Una roca"],"correct":0,"explanation":"Recuerda lo aprendido: Un crustáceo."},{"prompt":"¿A qué profundidad se recuperaron ejemplares?","options":["7.902 m","200 m","10 m"],"correct":0,"explanation":"Recuerda lo aprendido: 7.902 m."},{"prompt":"¿Qué equipo recuperó las muestras?","options":["Un lander","Un avión","Un buzo recreativo"],"correct":0,"explanation":"Recuerda lo aprendido: Un lander."}],"cards":[{"title":"Un pequeño depredador","text":"Dulcibella camanchaca es un crustáceo anfípodo depredador, adaptado a las profundidades. Los anfípodos tienen cuerpo segmentado y patas articuladas."},{"title":"Una muestra excepcional","text":"Ejemplares de Dulcibella fueron recuperados a 7.902 m en 2023 por un lander; su descripción científica se publicó en 2024."}],"mini":{"slot":0,"title":"Laboratorio hadal","mode":"match","description":"Compara las ilustraciones y reconoce las características de un anfípodo.","finish":"¡Ficha completa! Dulcibella camanchaca es un anfípodo depredador; esta ilustración es un esquema, no una identificación taxonómica.","rounds":[{"prompt":"Busca el cuerpo segmentado con patas articuladas.","items":[{"label":"Medusa","icon":"jelly","valid":false},{"label":"Anfípodo","icon":"amphi","valid":true},{"label":"Pez","icon":"fish","valid":false}]},{"prompt":"Ahora señala las patas articuladas del crustáceo.","items":[{"label":"Patas","icon":"legs","valid":true},{"label":"Aleta","icon":"fin","valid":false},{"label":"Tentáculos","icon":"tentacle","valid":false}]}]}},{"depth":8000,"title":"Ocho mil metros bajo Chile","lesson":"En 2018, el lander Audacia alcanzó 8.081 m. El Limiting Factor exploró la fosa en 2022. Los hitos de esta experiencia pertenecen a distintas expediciones científicas.","questions":[{"prompt":"¿Qué llegó a 8.081 m en 2018?","options":["Audacia","Un dron aéreo","El Tansuo-1"],"correct":0,"explanation":"Recuerda lo aprendido: Audacia."},{"prompt":"¿Qué sumergible tripulado exploró en 2022?","options":["Limiting Factor","Un velero","Un avión"],"correct":0,"explanation":"Recuerda lo aprendido: Limiting Factor."},{"prompt":"¿Qué representa esta expedición?","options":["Un recorrido educativo","Un récord personal real","Una licencia de pilotaje"],"correct":0,"explanation":"Recuerda lo aprendido: Un recorrido educativo."}],"cards":[{"title":"Audacia y el fondo","text":"En 2018, el lander Audacia alcanzó 8.081 m. En 2022, el sumergible Limiting Factor exploró la fosa."},{"title":"Una aventura de conocimiento","text":"Nuestra expedición reúne hitos de distintas misiones científicas. Es una experiencia educativa, no una inmersión real ni una licencia de pilotaje."}]}]};const IMG={"ship_real": "Arte/base-ship_real.jpg", "ship_portrait": "Arte/base-ship_portrait.jpg", "ocean": "Arte/base-ocean.jpg", "deep": "Arte/base-deep.jpg", "hadal": "Arte/base-hadal.jpg", "abyss": "Arte/base-abyss.jpg", "fendouzhe": "Arte/base-fendouzhe.jpg", "limiting": "Arte/base-limiting.jpg", "subf": "Arte/subf.webp", "subl": "Arte/subl.webp", "scientist": "Arte/base-scientist.png", "muestra": "Arte/muestra.webp", "tableta": "Arte/tableta.webp", "logro": "Arte/logro.webp"};const AUDIO={"ambient": "Arte/base-ambient.wav", "tap": "Arte/base-tap.wav", "splash": "Arte/base-splash.wav", "descent": "Arte/base-descent.wav", "success": "Arte/base-success.wav"};let ambient=null, state='menu',name='',vehicle=0,stage=0,card=0,question=0,answer=-1,correct=false,order=[],timer=null,anim=0,depth=0,completed=0,notes=[],notePage=0,target=0;const V=[{name:'Fendouzhe',year:'JCATE 2026',ship:'Tansuo-1',image:'fendouzhe',sprite:'subf'},{name:'Limiting Factor',year:'Atacama Hadal 2022',ship:'DSSV Pressure Drop',image:'limiting',sprite:'subl'}];const $=id=>document.getElementById(id),escape=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));const fmt=n=>Math.round(n).toLocaleString('es-CL');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+Object.assign(IMG,{twilight:'Arte/visor-200.webp',midnight:'Arte/visor-1000.webp',trench:'Arte/visor-7902.webp'});
+function setBg(key,brightness=1){let layer=$('bg');if(layer.dataset.key!==key){$('priorBg').style.backgroundImage=layer.style.backgroundImage;layer.dataset.key=key;if(!reduced)layer.animate([{opacity:0},{opacity:1}],{duration:660});}$('bg').style.backgroundImage=`url(${IMG[key]})`;$('bg').style.filter=`brightness(${brightness})`;}
+function reset(){if(waveBusy)return;washInto(()=>{clearTimeout(timer);cancelAnimationFrame(anim);if($('notebook').open)$('notebook').close();state='menu';name='';stage=card=question=completed=depth=0;notes=[];render(false)})}
+function selectName(){name=$('name').value.trim()||'Explorador/a';state='select';render()}
+function selectVehicle(i){name=$('name')?.value||name;vehicle=i;sound('tap');render()}
+
+function sound(key){try{let a=new Audio(AUDIO[key]);a.volume=key==='splash'?.32:.22;a.play().catch(()=>{})}catch{}}
+function startAmbient(){if(!ambient){ambient=new Audio(AUDIO.ambient);ambient.loop=true;ambient.volume=.17;}ambient.play().catch(()=>{})}
+document.addEventListener('pointerdown',startAmbient,{once:true,passive:true});
+document.addEventListener('keydown',startAmbient,{once:true});
+function nextCard(){if(state!=='learn')return;sound('tap');let s=DATA.stages[stage],c=s.cards[card];notes.push({title:c.title,text:c.text,depth:Math.round(depth)});let previous=stage===0?0:DATA.stages[stage-1].depth;let next=card===0?Math.round(previous+(s.depth-previous)*.5):s.depth;animateTo(next,()=>{if(card===0){card=1;state='learn';render()}else{state='checkpoint';render()}})}
+function animateTo(next,done){state='descent';target=next;sound('descent');render();let from=depth,begin=performance.now(),duration=reduced?0:1650;function tick(now){let t=duration?Math.min(1,(now-begin)/duration):1;drawDescent(reduced?0:t);let easing=t*t*(3-2*t);depth=from+(next-from)*easing;paintDepth();if(t<1)anim=requestAnimationFrame(tick);else{depth=next;done()}}anim=requestAnimationFrame(tick)}
+function paintDepth(){let d=$('liveDepth');if(d)d.textContent=fmt(depth)+' m';$('deep').style.setProperty('--dark',Math.min(.85,depth/4000));$('submarine').style.setProperty('--sub-light',Math.max(.66,1-depth/24000));}
+function startQuiz(){if(state!=='checkpoint')return;state='quiz';question=0;nextQ()}
+function nextQ(){miniReset();answer=-1;correct=false;order=[0,1,2];for(let i=2;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}render()}
+function choose(i){if(correct||state!=='quiz'||activeMini())return;answer=i;correct=order[i]===DATA.stages[stage].questions[question].correct;if(correct){completed++;sound('success')}else sound('tap');render()}
+function advance(){if(!correct||state!=='quiz')return;if(++question<3){nextQ();return}if(stage===6){state='end';render();return}stage++;card=question=0;state='learn';render()}
+function typeDiscovery(line=document.querySelector('.bubble p.sub')){
+ if(!line||line.dataset.typing)return;
+ const full=line.textContent;
+ if(!full)return;
+ line.dataset.typing='on';
+ const sr=document.createElement('span');sr.className='sr-only';sr.textContent=full;
+ const run=document.createElement('span');run.setAttribute('aria-hidden','true');
+ const shown=document.createTextNode(''),caret=document.createElement('i'),rest=document.createElement('span');
+ caret.className='typing-caret';rest.className='unwritten';rest.textContent=full;
+ run.append(shown,caret,rest);line.replaceChildren(sr,run);
+ let start=null,frame=0,last=-1;
+ function finish(){cancelAnimationFrame(frame);line.textContent=full;line.dataset.typing='done';line.onclick=null}
+ function tick(now){
+  if(!line.isConnected)return;
+  if(waveBusy||document.hidden){start=null;frame=requestAnimationFrame(tick);return}
+  if(start===null)start=now;
+  const n=Math.max(0,Math.floor((now-start-160)/(reduced?16:32)));
+  if(n>=full.length){finish();return}
+  if(n!==last){shown.data=full.slice(0,n);rest.textContent=full.slice(n);last=n}
+  frame=requestAnimationFrame(tick);
+ }
+ line.onclick=finish;frame=requestAnimationFrame(tick);
+}
+
+let templatePromise;
+function loadDiploma(){
+ if(!templatePromise)templatePromise=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');script.src='Arte/diploma-template.js';
+  script.onload=async()=>{try{const img=new Image();img.src=window.diplomaTemplate;await img.decode();resolve(img)}catch(e){reject(e)}finally{script.remove()}};
+  script.onerror=()=>{script.remove();reject(new Error('Plantilla de diploma no disponible'))};
+  document.head.append(script);
+ }).catch(e=>{templatePromise=null;throw e});
+ return templatePromise;
+}
+async function diploma(){
+ const btn=document.querySelector('[onclick="diploma()"]');
+ if(!btn||btn.disabled)return;
+ const explorer=name;btn.disabled=true;
+ try{
+  const img=await loadDiploma(),canvas=document.createElement('canvas');
+  canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+  const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
+  const w=canvas.width,h=canvas.height;ctx.fillStyle='#102b46';ctx.textAlign='center';
+  ctx.textBaseline='alphabetic';
+  let size=46;ctx.font='italic '+size+'px Georgia,serif';
+  while(size>17&&ctx.measureText(explorer).width>w*.59){ctx.font='italic '+(--size)+'px Georgia,serif'}
+  ctx.fillText(explorer,w/2,h*.498,w*.60);
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG')),'image/png'));
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='Diploma de Explorador Oceánico.png';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+ }catch{btn.textContent='Reintentar descarga'}finally{btn.disabled=false}
+}
+
+function showLesson(){if(!notes.length)return;notePage=notes.length-1;renderNote();$('notebook').showModal()}
+function renderNote(){let n=notes[notePage];$('notes').innerHTML=`<p class="small">Registrado a ${fmt(n.depth)} m</p><h2>${escape(n.title)}</h2><p>${escape(n.text)}</p>`;$('noteIndex').textContent=`${notePage+1} / ${notes.length}`;$('prevNote').disabled=notePage===0;$('nextNote').disabled=notePage===notes.length-1;typeDiscovery($('notes').lastElementChild)}
+function pageNote(d){notePage=Math.max(0,Math.min(notes.length-1,notePage+d));renderNote()}
+
+
+const MINI_ICONS={"copepod": "Arte/copepod.webp", "snow": "Arte/snow.webp", "rock": "Arte/rock.webp", "bubble": "Arte/bubble.webp", "amphi": "Arte/amphi.webp", "jelly": "Arte/jelly.webp", "fish": "Arte/fish.webp", "legs": "Arte/legs.webp", "fin": "Arte/fin.webp", "tentacle": "Arte/tentacle.webp", "plankton": "Arte/plankton.webp", "lander": "Arte/lander.webp"};
+let miniRound=0, miniTaken=new Set(), miniHits=0, miniPaused=reduced, miniFeedback='';
+const activeMini=()=>{let m=DATA.stages[stage].mini;return m&&m.slot===question?m:null};
+function miniReset(){miniRound=0;miniTaken=new Set();miniHits=0;miniPaused=reduced;miniFeedback='';}
+function miniTotal(m){return m.rounds.reduce((n,r)=>n+r.items.filter(x=>x.valid).length,0)}
+function miniToggle(){miniPaused=!miniPaused;let grid=document.querySelector('.mini-grid');if(grid)grid.classList.toggle('paused',miniPaused);let b=$('miniPause');if(b){b.textContent=miniPaused?'Activar movimiento':'Pausar movimiento';b.setAttribute('aria-pressed',String(miniPaused))}}
+function miniTap(index){let m=activeMini();if(!m||state!=='quiz'||correct||miniTaken.has(index))return;let r=m.rounds[miniRound],it=r.items[index];if(!it)return;if(!it.valid){miniFeedback='Casi. Observa la pista y vuelve a intentarlo.';sound('tap');$('miniFeedback').textContent=miniFeedback;return}miniTaken.add(index);miniHits++;sound('tap');if(miniTaken.size===r.items.filter(x=>x.valid).length){if(miniRound===m.rounds.length-1){correct=true;completed++;miniFeedback=m.finish;sound('success')}else{miniRound++;miniTaken=new Set();miniFeedback='¡Bien! Ahora completa el siguiente detalle.'}}else miniFeedback='¡Registro correcto!';render()}
+function miniHtml(m){let total=miniTotal(m),r=m.rounds[miniRound];return `<div class="card mini-card"><div class="mini-top"><span class="checkpoint">CHECKPOINT · DESAFÍO ${question+1}/3 · PRÁCTICA</span><span class="mini-count">${miniHits}/${total}</span></div><h2>${escape(m.title)}</h2><p class="sub">${escape(m.description)}</p><div class="mini-steps" aria-hidden="true">${Array.from({length:total},(_,i)=>`<i class="${i<miniHits?'done':''}"></i>`).join('')}</div><p class="small">${escape(r.prompt)}</p><div class="mini-grid ${m.mode==='moving'?'moving':''} ${miniPaused?'paused':''}">${r.items.map((it,i)=>`<div class="mini-lane"><button class="mini-target ${miniTaken.has(i)?'done':''}" onclick="miniTap(${i})" ${correct||miniTaken.has(i)?'disabled':''} aria-label="${escape(it.label)}${miniTaken.has(i)?' registrado':''}"><img alt="" src="${MINI_ICONS[it.icon]}"><span>${miniTaken.has(i)?'✓ ':''}${escape(it.label)}</span></button></div>`).join('')}</div><p id="miniFeedback" class="mini-feedback" role="status" aria-live="polite">${escape(miniFeedback||'Sin tiempo límite. Puedes repetir sin perder progreso.')}</p><div class="mission-action">${correct?'<button class="primary" onclick="advance()">Continuar →</button>':m.mode==='moving'?`<button class="link" id="miniPause" aria-pressed="${miniPaused}" onclick="miniToggle()">${miniPaused?'Activar movimiento':'Pausar movimiento'}</button>`:''}<button class="link" onclick="showLesson()">Bitácora</button></div><p class="mini-tip">Ilustraciones esquemáticas · actividad virtual</p></div>`}
+
+let lastPage='';
+function render(transition=true){
+ const toField=state==='quiz'&&!!activeMini();
+ if(transition&&(toField!==!!field||(state==='end'&&lastPage!=='end'))){washInto(()=>render(false));return}
+ closeField();drawDescent(0);
+ let s=DATA.stages[stage],c=$('content'),under=['learn','descent','checkpoint','quiz','end'].includes(state);
+ let a=$('app');a.classList.toggle('menu',state==='menu');a.classList.toggle('is-ocean',under);$('scene').hidden=!(under||state==='launch');$('scene').classList.toggle('launching',state==='launch');
+ const page=state==='end'?'end':[state,stage,card,question].join('-');
+ c.className='content';
+ if(page!==lastPage&&!toField&&!reduced){c.animate([{opacity:.15,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:310,easing:'ease-out'})}
+ lastPage=page;$('head').textContent=state==='menu'?'EXPEDICIÓN CIENTÍFICA':state==='launch'?'LANZAMIENTO':`ESTACIÓN ${Math.min(stage+1,7)} DE 7`;
+ if(under||state==='launch'){$('submarine').src=IMG[V[vehicle].sprite];$('submarine').classList.toggle('moving',state==='descent');paintDepth()}
+ if(state==='menu'){
+ setBg(innerWidth<innerHeight?'ship_portrait':'ship_real',1);
+ c.innerHTML=`<div class="hero"><h1 class="title"><img class="brand-logo" src="${brandLogo.src}" alt="ABISMO · Chile a 8000 metros de profundidad"></h1></div><div class="card menuform"><label class="label" for="name">NOMBRE DEL EXPLORADOR/A</label><input id="name" placeholder="Tu nombre" maxlength="50" value="${escape(name)}" autocomplete="off"><span class="label">ELIGE TU CÁPSULA</span><div class="select">${V.map((v,i)=>`<button class="vehicle ${i===vehicle?'active':''}" aria-pressed="${i===vehicle}" onclick="selectVehicle(${i})"><img src="${IMG[v.sprite]}" alt="Modelo preliminar de ${v.name}"><strong>${v.name}</strong><span>${v.year}</span><span>${v.ship}</span></button>`).join('')}</div><button class="primary" onclick="startExpedition()">INICIAR EXPEDICIÓN　→</button><p class="small">Una aventura científica · 7 estaciones · 18 preguntas · 3 minijuegos</p></div>`;return;
+ }
+ if(state==='launch'){
+ setBg(vehicle===0?(innerWidth<innerHeight?'ship_portrait':'ship_real'):'ocean');
+ c.innerHTML=`<div class="card launchmsg"><div class="eyebrow">INICIANDO INMERSIÓN · ${V[vehicle].year}</div><h2>${V[vehicle].ship}</h2><p class="sub">Descenso automático de ${V[vehicle].name}.</p><p class="small">${vehicle===0?'Composición animada de referencia.':'Escena oceánica provisional; buque de apoyo no representado.'}</p></div>`;return;
+ }
+ let b=depth<200?'ocean':depth<1000?'twilight':depth<6000?'midnight':'trench';
+ setBg(b,1);
+ let top=`<div class="hud"><div class="meterline"><div><div class="stage-title">PROFUNDIDAD ACTUAL</div><div class="depth" id="liveDepth">${fmt(depth)} m</div></div><div class="depth-info small">${V[vehicle].name}<br>${completed}/21 desafíos · meta ${fmt(s.depth)} m</div></div><div class="rail" aria-label="Progreso de siete estaciones">${DATA.stages.map((_,i)=>`<i class="${i<stage||state==='end'?'done':i===stage?'current':''}"></i>`).join('')}</div></div>`;
+ let guide=(title,body,button,label)=>`<div class="dialogue"><img class="guide" src="${IMG[state==="checkpoint"?"logro":([0,1,5].includes(stage)&&card===1?"muestra":"tableta")]}" alt="Dra. Valentina, guía ficticia"><div class="bubble"><div class="speaker">Dra. Valentina · Guía científica</div><h2>${escape(title)}</h2><p class="sub">${escape(body)}</p><div class="mission-action"><button class="primary" onclick="${button}">${label}</button>${notes.length?'<button class="link" onclick="showLesson()">Bitácora</button>':''}</div></div></div>`;
+ if(state==='descent'){c.innerHTML=top+`<div class="card"><div class="eyebrow">DESCENSO AUTOMÁTICO</div><h2>Hacia ${fmt(target)} m</h2><p class="sub">Continuamos la exploración.</p></div>`;return}
+ if(state==='end'){loadDiploma().catch(()=>{});c.innerHTML=top+`<div class="card center"><img class="celebra" src="${IMG.logro}" alt=""><div class="badge">EXPLORADOR/A HADAL</div><h2>¡Lo lograste, ${escape(name)}!</h2><p class="sub">8.000 metros · 21 desafíos · 14 descubrimientos</p><button class="primary" onclick="diploma()">Descargar diploma　↓</button><button class="link" onclick="showLesson()">Revisar bitácora</button></div>`;return}
+ if(state==='learn'){let f=s.cards[card];c.innerHTML=top+`<div class="counter"><span class="eyebrow">DESCUBRIMIENTO ${card+1}/2</span><span class="small">${notes.length}/14 guardados</span></div>`+guide(f.title,f.text,'nextCard()',card===1?'Llegar al checkpoint ↓':'Siguiente ↓');typeDiscovery();return}
+ if(state==='checkpoint'){c.innerHTML=top+`<div class="checkpoint">CHECKPOINT ALCANZADO · ${fmt(s.depth)} M</div>`+guide(s.title,'¡Llegamos! Completa tres desafíos sobre lo que acabamos de descubrir para seguir descendiendo.','startQuiz()','Comenzar desafío →');typeDiscovery();return}
+ let m=activeMini();if(m){openField(m);return;}let q=s.questions[question];c.innerHTML=top+`<div class="card"><div class="checkpoint">CHECKPOINT · DESAFÍO ${question+1}/3</div><div class="quiz-title"><img alt="" src="${MINI_ICONS[["plankton","snow","lander","lander","lander","amphi","lander"][stage]]}"><h2>${escape(q.prompt)}</h2></div>${order.map((o,i)=>`<button class="choice ${answer===i?(correct?'selected':'wrong'):''}" onclick="choose(${i})" ${correct?'disabled':''}><b class="letter">${String.fromCharCode(65+i)}</b> ${escape(q.options[o])}</button>`).join('')}${answer>=0?`<p class="feedback">${correct?'¡Correcto! '+escape(q.explanation||'Excelente descubrimiento.'):'Intenta otra vez. Puedes consultar tu bitácora.'}</p>`:''}<div class="mission-action">${correct?'<button class="primary" onclick="advance()">Continuar →</button>':''}<button class="link" onclick="showLesson()">Bitácora</button></div></div>`;
+}
+const brandLogo=new Image();brandLogo.src='Arte/ABISMO_logo.webp';
+/* Shared presentation layers. Environment artwork remains behind the capsule. */
+function drawDescent(progress){
+ const speed=Math.sin(progress*Math.PI);
+ const rig=$('rig');
+ rig.style.setProperty('--pitch',(-3.5*speed).toFixed(2)+'deg');
+ rig.style.setProperty('--travel',(6*Math.sin(progress*Math.PI*1.35)*speed).toFixed(2)+'vh');
+ rig.style.setProperty('--slip',(-7*speed).toFixed(2)+'px');
+ rig.style.setProperty('--blur',(.85*speed).toFixed(2)+'px');
+ rig.style.setProperty('--thrust',speed.toFixed(2));
+}
+let waveBusy=false;
+function washInto(change){
+ if(waveBusy)return;
+ if(reduced){change();return}
+ waveBusy=true;
+ const layer=$('wash'),app=$('app'),movie=$('breaker');
+ let swapped=false,done=false,tick=0,watchdog=0;
+ function swap(){if(!swapped){swapped=true;change()}}
+ function end(){
+  if(done)return;done=true;
+  cancelAnimationFrame(tick);clearTimeout(watchdog);
+  movie.onended=movie.onerror=null;movie.pause();movie.hidden=true;
+  layer.querySelector('img')?.remove();layer.hidden=true;
+  swap();waveBusy=false;app.inert=false;
+ }
+ function fallback(){
+  if(done||layer.querySelector('img'))return;
+  movie.onerror=null;movie.hidden=true;movie.pause();cancelAnimationFrame(tick);
+  const image=new Image();image.alt='';layer.append(image);
+  image.onload=()=>{if(done)return;clearTimeout(watchdog);setTimeout(()=>{if(!done)swap()},880);watchdog=setTimeout(end,1380)};
+  image.onerror=end;image.src='Arte/Ola_2x.webp#'+Date.now();
+ }
+ function follow(){
+  if(done)return;
+  if(movie.currentTime>=.87)swap();
+  tick=requestAnimationFrame(follow)
+ }
+ app.inert=true;layer.hidden=false;
+ watchdog=setTimeout(end,3300);
+ if(!movie.canPlayType('video/webm; codecs="vp9"')||(/^((?!chrome|android).)*safari/i.test(navigator.userAgent))){fallback();return}
+ movie.hidden=false;movie.currentTime=0;movie.onended=end;movie.onerror=fallback;
+ movie.play().then(()=>{if(!done)follow()}).catch(fallback);
+}
+function enterFullView(){
+ const el=document.documentElement;
+ if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
+}
+function startExpedition(){
+ if(waveBusy||state!=='menu')return;
+ name=$('name').value.trim()||'Explorador/a';
+ enterFullView();startAmbient();sound('tap');
+ washInto(()=>{
+  state='launch';render(false);
+  timer=setTimeout(()=>{sound('splash');state='learn';render()},reduced?120:1400);
+ });
+}
+
+function recordSignal(node){
+ const glass=$('glass'),b=node.getBoundingClientRect(),g=glass.getBoundingClientRect();
+ if(reduced)return;
+ const pulse=document.createElement('i');pulse.className='signal';pulse.style.left=(b.left+b.width/2-g.left)+'px';pulse.style.top=(b.top+b.height/2-g.top)+'px';
+ glass.append(pulse);pulse.addEventListener('animationend',()=>pulse.remove(),{once:true});
+}
+function collectionStrip(f){
+ const tray=$('collection');tray.replaceChildren();
+ const entries=f.hunt?Array.from({length:6},(_,i)=>'micro'+i):['snow','snow','snow'];
+ entries.forEach((key,i)=>{
+  const filled=f.hunt?f.types.has(i):i<f.hits;
+  const image=document.createElement('img');image.alt='';image.src= 'Arte/'+key+'.webp';image.classList.toggle('filled',filled);tray.append(image);
+ });
+ tray.setAttribute('aria-label',f.hunt?f.types.size+' tipos de plancton registrados':f.hits+' muestras recogidas');
+}
+function collectSnow(f,node){
+ if(!f.live||!node.isConnected)return;
+ node.remove();
+ if(node.dataset.valid!=='yes'){$('msg').textContent='La roca o burbuja queda fuera de la muestra.';return}
+ f.hits++;sound('tap');collectionStrip(f);$('hits').textContent=f.hits+' / 3';$('msg').textContent='Muestra '+f.hits+' recogida.';
+ if(f.hits===3)finishField(true);
+}
+
+const specimens=['Copépodo calanoide','Copépodo ciclopoide','Cadena de diatomeas','Dinoflagelado','Larva de kril','Radiolario'];
+let field=null;
+function closeField(){
+ if(field){cancelAnimationFrame(field.frame);field=null}
+ $('app').classList.remove('sampling');
+}
+const fieldRules={
+ moving:'Toca al menos 5 organismos antes de que terminen los 10 segundos. Cada tipo distinto se añade a tu colección.',
+ sort:'Pon el dedo sobre el canastillo y arrástralo de lado a lado. Recoge 3 restos orgánicos y deja pasar las rocas y las burbujas.',
+ match:'Desliza para comparar las muestras. Usa la lupa y pulsa «Analizar muestra» cuando encuentres el rasgo que te pido.'
+};
+function openField(m){
+ const hunt=m.mode==='moving',lab=m.mode==='match';
+ $('app').classList.add('sampling');
+ $('content').innerHTML='<section class="field"><div class="fieldhead"><span>ESTACIÓN '+fmt(depth)+' M</span><span>'+completed+'/21 desafíos</span></div><h2>'+escape(m.title)+'</h2><div id="glass" data-depth="'+depth+'"><div class="optics" aria-hidden="true"><i class="lamp"></i><i class="silt far"></i><i class="silt near"></i></div><div id="targets"></div><div id="gate"><article class="coach"><img src="Arte/valentina-idea.webp" alt="La Dra. Valentina levanta el dedo índice"><div><strong>Dra. Valentina</strong><p>'+fieldRules[m.mode]+'</p><button id="begin" class="primary">Listo</button></div></article></div></div><div class="readout"><strong id="hits"></strong><div id="collection" role="img" aria-label="Colección"></div><strong id="clock">'+(hunt?'10,0 s':'')+'</strong></div><div id="msg" role="status"></div><nav id="fieldNav"></nav></section>';
+ field={m,hunt,lab,hits:0,time:0,next:0,serial:0,last:null,frame:0,live:false,round:0,index:0,types:new Set(),net:.5,zoom:false};
+ if(!lab)collectionStrip(field);else $('collection').hidden=true;
+ typeDiscovery(document.querySelector('.coach p'));
+ $('begin').onclick=beginCountdown;
+ $('hits').textContent='0 / '+(hunt?5:lab?2:3);
+}
+function beginCountdown(){
+ const f=field,gate=$('gate');gate.innerHTML='<strong id="countdown" role="status">3</strong>';
+ let elapsed=0,last=null;
+ function frame(now){
+  if(field!==f)return;
+  if(document.hidden){last=null}else{
+   if(last!==null)elapsed+=Math.min(now-last,100);
+   last=now;
+   if(elapsed>=3000){
+    gate.innerHTML='<button id="begin" class="primary">Continuar →</button>';
+    startField();return
+   }
+   const digit=String(3-Math.floor(elapsed/1000));if($('countdown').textContent!==digit)$('countdown').textContent=digit;
+  }
+  f.frame=requestAnimationFrame(frame);
+ }
+ f.frame=requestAnimationFrame(frame);
+}
+function deployNet(f){
+ const glass=$('glass'),net=document.createElement('div');net.id='sampler';net.tabIndex=0;
+ net.setAttribute('role','slider');net.setAttribute('aria-label','Canastillo. Arrastra para moverlo, o usa las flechas.');
+ net.setAttribute('aria-valuemin','0');net.setAttribute('aria-valuemax','100');
+ glass.append(net);
+ let tracking=null, offset=0;
+ function move(x){f.net=Math.max(.12,Math.min(.88,x));net.style.left=(f.net*100)+'%';net.setAttribute('aria-valuenow',String(Math.round((f.net-.12)/.76*100)))}
+ move(.5);
+ net.onpointerdown=e=>{
+  if(!f.live||tracking!==null)return;
+  const r=glass.getBoundingClientRect();tracking=e.pointerId;offset=(e.clientX-r.left)/r.width-f.net;
+  net.setPointerCapture(e.pointerId);net.classList.add('held');e.preventDefault()
+ };
+ net.onpointermove=e=>{if(e.pointerId!==tracking)return;const r=glass.getBoundingClientRect();move((e.clientX-r.left)/r.width-offset)};
+ net.onlostpointercapture=()=>{tracking=null;net.classList.remove('held')};
+ net.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(f.net+(e.key==='ArrowRight'?.055:-.055))}};
+}
+
+const snowItems=[
+ ['detrito','Agregado orgánico',true],['rock','Roca',false],['diatomeas','Restos de diatomeas',true],
+ ['bubble','Burbuja',false],['muda','Muda de crustáceo',true]
+];
+function startField(){
+ const f=field;f.live=true;$('gate').hidden=true;
+ if(f.lab){showSlide();return}
+ if(!f.hunt)deployNet(f);
+ addTarget(f);f.next=f.hunt?.45:.68;
+ function frame(now){
+  if(field!==f||!f.live)return;
+  if(!document.hidden){
+   if(f.last!==null)f.time+=(now-f.last)/1000;f.last=now;
+   if(f.hunt){$('clock').textContent=Math.max(0,10-f.time).toFixed(1).replace('.',',')+' s';if(f.time>=10){finishField(f.hits>=5);return}}
+   if(f.time>=f.next){addTarget(f);f.next=f.time+(f.hunt?.52:.66)}
+   for(const node of [...$('targets').children]){
+    const p=(f.time-Number(node.dataset.birth))/Number(node.dataset.life);
+    if(f.hunt){
+     if(p>=1){node.remove();continue}
+     node.style.left=((node.dataset.rev==='1'?1-p:p)*110-5)+'%';
+     if(!reduced)node.style.transform='translate(-50%,-50%) translateY('+Math.sin(p*6+Number(node.dataset.birth))*9+'px)';
+    }else{
+     // The object's lower edge crosses the net mouth once, including after a delayed frame.
+     const y=-.10+p*1.25;
+     const contact=y+f.objectRadius;
+     node.style.top=(y*100)+'%';
+     if(!node.checked&&contact>=.80){
+      node.checked=true;
+      if(Math.abs(Number(node.dataset.x)-f.net)<=.113){collectSnow(f,node);if(!f.live)return;continue}
+     }
+     if(y>1.12)node.remove();
+    }
+   }
+  }else f.last=null;
+  f.frame=requestAnimationFrame(frame);
+ }
+ f.frame=requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange',()=>{if(field)field.last=null});
+function addTarget(f){
+ const i=f.serial++,n=document.createElement(f.hunt?'button':'div');
+ const variant=f.hunt?i%6:i%snowItems.length;
+ const [key,label,valid]=f.hunt?['micro'+variant,specimens[variant],true]:snowItems[variant];
+ n.className='specimen';n.setAttribute('aria-label',label);n.innerHTML='<img alt="" draggable="false" src="Arte/'+key+'.webp">';
+ n.dataset.valid=valid?'yes':'no';n.dataset.birth=f.time;n.dataset.life=f.hunt?2.1+Math.random()*.55:2.0+Math.random()*.45;n.dataset.rev=i%2;
+ if(f.hunt){
+  n.style.top=(24+(i*29)%57)+'%';n.style.left=(i%2?105:-5)+'%';
+  n.onclick=()=>{
+   if(!f.live||field!==f)return;
+   if(f.last!==null&&f.time+(performance.now()-f.last)/1000>=10){finishField(f.hits>=5);return}
+   recordSignal(n);n.remove();f.types.add(variant);collectionStrip(f);f.hits++;sound('tap');
+   $('hits').textContent=f.hits+' / 5';$('msg').textContent=f.hits>=5?'Meta alcanzada. ¡Sigue registrando!':label+' registrado';
+  }
+ }else{
+  const x=.13+.74*((i*.61803399+Math.random()*.14)%1);n.dataset.x=x;n.style.left=x*100+'%';n.style.top='-10%';
+ }
+ $('targets').append(n);
+ if(!f.hunt)f.objectRadius=n.offsetHeight/(2*Math.max(1,$('glass').clientHeight));
+}
+
+function showSlide(){
+ const f=field,slides=f.round?['fin','tentacle','legs']:['fish','amphi','jelly'];
+ const labels=f.round?['Aleta','Tentáculo','Patas articuladas']:['Pez','Anfípodo','Medusa'];
+ $('targets').innerHTML='<div class="slide"><img alt="'+labels[f.index]+'" src="Arte/'+slides[f.index]+'.webp"><span>Muestra '+(f.index+1)+' de 3</span></div>';
+ const lens=document.createElement('button');lens.id='inspect';lens.type='button';
+ function focusLens(){const slide=$('targets').querySelector('.slide');slide.classList.toggle('magnified',f.zoom);lens.setAttribute('aria-pressed',String(f.zoom));lens.textContent=f.zoom?'− 1×':'+ 2×';lens.setAttribute('aria-label',f.zoom?'Restablecer aumento':'Ampliar el detalle')}
+ lens.onclick=()=>{f.zoom=!f.zoom;focusLens()};$('targets').append(lens);focusLens();
+ $('msg').textContent=f.round?'Busca el apéndice articulado del crustáceo.':'Localiza el anfípodo de cuerpo segmentado.';
+ $('fieldNav').innerHTML='<button id="prev" aria-label="Muestra anterior">‹</button><button id="scan">Analizar muestra</button><button id="next" aria-label="Muestra siguiente">›</button>';
+ function move(d){f.index=(f.index+d+3)%3;showSlide()}
+ $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+ let x;$('glass').ontouchstart=e=>{x=e.changedTouches[0].clientX};$('glass').ontouchend=e=>{let d=e.changedTouches[0].clientX-x;if(Math.abs(d)>35)move(d<0?1:-1)};
+ $('scan').onclick=()=>{if(slides[f.index]!== (f.round?'legs':'amphi')){
+ const hints={fish:'Busca patas articuladas en vez de aletas.',jelly:'Observa si hay segmentos bajo el cuerpo.',fin:'Una aleta no tiene articulaciones visibles.',tentacle:'El tentáculo es flexible. Busca un apéndice dividido en segmentos.'};
+ $('msg').textContent=hints[slides[f.index]];return}
+ sound('success');f.hits++;$('hits').textContent=f.hits+' / 2';if(f.round){finishField(true);return}f.zoom=true;f.round=1;f.index=0;showSlide()};
+}
+function finishField(win){
+ const f=field;if(!f.live)return;f.live=false;cancelAnimationFrame(f.frame);
+ $('sampler')?.remove();$('glass').onpointerdown=null;$('glass').onpointermove=null;
+ $('glass').ontouchend=null;$('glass').ontouchstart=null;$('targets').replaceChildren();$('fieldNav').replaceChildren();$('gate').hidden=false;
+ const b=$('begin');
+ if(win){correct=true;completed++;sound('success');b.textContent='Continuar →';b.onclick=advance;$('msg').textContent=f.hunt?'¡Ronda completa! '+f.hits+' registros · '+f.types.size+' de 6 tipos observados.':f.m.finish}
+ else{b.textContent='Volver a intentar';b.onclick=()=>{openField(f.m);beginCountdown()};$('msg').textContent='Registraste '+f.hits+'. Necesitas 5. Puedes repetir la ronda.'}
+}
+
+render();
+</script></body></html>
