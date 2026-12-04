@@ -195,13 +195,15 @@ html { -webkit-text-size-adjust:100%;text-size-adjust:100%; }
 .memory-card-inner {position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .34s cubic-bezier(.2,.7,.2,1);}
 .memory-card.revealed .memory-card-inner,.memory-card.matched .memory-card-inner {transform:rotateY(180deg);}
 .memory-back,.memory-face {position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:2px;backface-visibility:hidden;border-radius:inherit;}
-.memory-back {background:radial-gradient(ellipse at 50% 30%,#2d6570,#0a303c 72%);}
-.memory-back:after {position:absolute;inset:6px;content:"";border:1px solid #b7e0c655;border-radius:inherit;}
-.memory-back i {font:800 clamp(15px,5vw,24px)/1 system-ui;letter-spacing:.16em;color:#dbecd0;text-shadow:0 0 12px #b9f1c955;}
-.memory-face {transform:rotateY(180deg);padding:4px;background:linear-gradient(150deg,#d8ebe0,#b6d0ca 62%,#86aaa9);color:#12343a;}
+.memory-back {background:#fff;}
+.memory-back:after {position:absolute;inset:6px;content:"";border:1px solid #dbe6ee;border-radius:inherit;}
+.memory-back img {width:clamp(40px,14vw,78px);height:clamp(29px,8vw,48px);opacity:.62;object-fit:contain;}
+.memory-back small {font:750 clamp(8px,2.3vw,10px)/1.5 system-ui;letter-spacing:.18em;color:#8ba7bb;}
+.memory-face {transform:rotateY(180deg);padding:4px;background:#fff;color:#12343a;}
 .memory-face img {width:clamp(32px,9.5vw,67px);height:clamp(32px,9.5vw,67px);object-fit:contain;filter:drop-shadow(0 2px 3px #08262d44);}
 .memory-face span {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 clamp(8px,2.4vw,11px)/1.1 system-ui;}
 .memory-card.matched {border-color:#b6f2cf;box-shadow:0 0 0 2px #a8f0d055,0 0 18px #9ef3c633;}
+.memory-card.matched .memory-face {background:#edf9f3;}
 .memory-card:focus-visible {outline:3px solid #fff2ae;outline-offset:1px;z-index:1;}
 @media(max-height:560px) and (orientation:landscape) {
   .field .memory-board {left:40%;inset-block:var(--play-start,70px) calc(var(--safe-bottom,17px) + 45px);grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));}
@@ -210,4 +212,90 @@ html { -webkit-text-size-adjust:100%;text-size-adjust:100%; }
 @media(prefers-reduced-motion:reduce) {
   #scene .particle,.memory-card-inner {animation:none!important;transition:none!important;}
   .field .launchmsg {animation:none;}
+}
+
+/* v1.5 — scientific expedition identity, enamel controls and bathymetric console. */
+#app.menu .hero {background:none;border:0;border-radius:0;padding:15px 14px;margin:0 0 8px;box-shadow:none;}
+#app.menu .hero:before {display:none;}
+#app.menu .brand-logo {width:100%;max-height:15dvh;margin:auto;object-position:center;filter:brightness(0) invert(1) drop-shadow(0 2px 8px #00182666);}
+#app.menu .content {max-width:480px;gap:7px;}
+#app.menu .menuform {background:linear-gradient(145deg,#0d3546ed,#092431f5);border-color:#94c3c754;padding:16px;gap:9px;border-radius:20px;}
+#app .menuform .label {font:700 10px/1.3 system-ui;letter-spacing:.12em;color:#bbd6dc;}
+#app .menuform input {background:#041b29a8;border-color:#85b3bf6b;border-radius:10px;min-height:44px;}
+#app .menuform .select {gap:9px;}
+#app .card button.vehicle {border:1px solid #7195a36b;border-radius:12px;padding:9px 7px;gap:4px;background:#12323f;color:#e9f2f5;text-align:center;align-items:center;box-shadow:none;}
+#app .card button.vehicle.active {border-color:#8cdecb;background:#204e55;box-shadow:inset 0 0 0 1px #8cdecb;}
+#app .vehicle img {height:62px;object-fit:contain;}
+#app .vehicle strong {font-size:13px;font-weight:700;}
+#app .vehicle .vehicle-check {font-size:10px;color:#b5d6db;}
+#app .vehicle.active .vehicle-check {color:#b7f6df;}
+#app :is(.card,.bubble,.field) button.primary,#app .field #begin {background:linear-gradient(155deg,#a6e8dc,#78caba);color:#082d39;border:1px solid #c2f1e6;border-radius:12px;box-shadow:inset 0 1px #e2fff4,0 4px 12px #0019202b;font-weight:750;}
+#app.menu .primary {display:flex;align-items:center;justify-content:space-between;letter-spacing:0;font-size:16px;min-height:48px;}
+#app.menu .menuform>.small {text-align:center;color:#b0cad3;font-size:10px;}
+#app .card .choice {background:#133b4b;border-color:#6294a56b;color:#f0f8fa;border-radius:12px;}
+#app .card .choice.selected {background:#245b50;border-color:#9ce5c2;}
+#app .card .choice.wrong {background:#633d40;border-color:#e6ac99;}
+.card .choice .letter {border-color:#87b6c37d;background:#ffffff0a;color:#c9e7ec;}
+.bubble {background:#f4f8f4;color:#123542;box-shadow:0 6px 28px #00182344;}
+.bubble:before {background:#f4f8f4;}
+.speaker,.mark,.stage-title,.checkpoint {font-family:system-ui,-apple-system,sans-serif;}
+
+#app.is-ocean .dive-console {display:grid;grid-template-columns:minmax(0,1fr) 82px;gap:5px 12px;padding:11px 13px 8px;border:1px solid #62828a;border-radius:14px;background:linear-gradient(135deg,#294853,#122b37 56%,#1c3944);box-shadow:inset 0 1px #a4c2c54d,0 7px 22px #00131b55;}
+.dive-console:before,.dive-console:after {content:"";position:absolute;width:4px;height:4px;border:1px solid #91abb3;border-radius:50%;background:#082735;top:5px;}
+.dive-console:before {left:5px;}.dive-console:after {right:5px;}
+.console-readings {min-width:0;align-self:center;}
+.console-label {display:flex;align-items:center;gap:5px;color:#c9e1e0;font:750 9px/1.3 system-ui;letter-spacing:.07em;white-space:nowrap;}
+.console-label i {width:5px;height:5px;background:#a1e6c8;border-radius:50%;box-shadow:0 0 6px #8ee9b866;flex-shrink:0;}
+.console-label #depthZone {margin-left:auto;color:#a6c6cf;font-size:8px;font-weight:550;letter-spacing:0;}
+.depth-screen {display:flex;align-items:baseline;gap:5px;margin-top:4px;padding:3px 7px 5px;background:#031c25;border:1px solid #02151e;border-radius:6px;box-shadow:inset 0 2px 5px #0007;color:#c4f4df;}
+.depth-screen output {font:650 clamp(26px,7.7vw,37px)/1.05 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.06em;font-variant-numeric:tabular-nums;}
+.depth-screen>span {font-size:12px;color:#88b9b4;}
+.depth-screen .dive-state {margin-left:auto;align-self:center;font-size:8px;letter-spacing:.03em;}
+.pressure-reading {display:flex;align-items:baseline;gap:4px;margin-top:6px;font:650 9px/1.1 system-ui;color:#bdd6df;white-space:nowrap;}
+.pressure-reading output {color:#f2ddaa;font:750 15px/1 ui-monospace,Consolas,monospace;}
+.pressure-reading small {margin-left:auto;font-size:9px;font-weight:500;color:#a9c8cf;}
+.pressure-dial {position:relative;align-self:center;text-align:center;}
+.pressure-dial svg {display:block;width:82px;height:82px;filter:drop-shadow(0 2px 2px #00152280);}
+.pressure-dial>span {display:block;margin-top:1px;font:650 7px/1 system-ui;letter-spacing:.06em;color:#adc7d0;}
+.dial-rim {fill:#e8efeb;stroke:#73919b;stroke-width:2;}
+.dial-arc {fill:none;stroke:#bccdcb;stroke-width:2;}
+.dial-ticks {stroke:#5a7881;stroke-width:1;}.dial-ticks .major {stroke:#284d5f;stroke-width:1.8;}
+.dial-needle {fill:#ad5d42;}.dial-pin {fill:#244b5d;stroke:#a6bfbd;stroke-width:2;}
+.pressure-dial text {fill:#365867;font:600 9px system-ui;}
+.console-footer {grid-column:1/-1;display:flex;justify-content:space-between;gap:7px;color:#c1d7dd;font:500 9px/1.2 system-ui;}
+.dive-console .rail {grid-column:1/-1;gap:4px;}
+.dive-console .rail i {height:3px;}.dive-console .rail i.done {background:#8dbaac;}
+.field:before {display:none;}
+.field #glass:before {content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#02131bc9,transparent 21%,transparent 77%,#031722a1);}
+#rig {will-change:transform;}
+#rig .hull {animation:hydrostatic-trim 6s ease-in-out infinite;}
+#rig .beam {transition:opacity .4s;opacity:calc(.48 + var(--thrust,0) * .22);}
+.engine:before {content:"";position:absolute;left:-1px;top:-4px;width:54px;height:12px;border-radius:50%;transform:rotate(-12deg);background:linear-gradient(90deg,#c0e6ee40,transparent);filter:blur(3px);}
+@keyframes hydrostatic-trim {0%,100%{translate:0 -1px;rotate:-.25deg}50%{translate:1px 2px;rotate:.25deg}}
+@media(max-height:690px) and (orientation:portrait) {
+  #app.menu .hero {padding:9px 12px;margin-bottom:2px;}
+  #app.menu .brand-logo {max-height:12dvh;}
+  #app.menu .menuform {padding:12px;gap:6px;}
+  #app .vehicle img {height:45px;}
+  #app.is-ocean .dive-console {grid-template-columns:minmax(0,1fr) 66px;padding:8px 10px 6px;gap:4px 9px;}
+  .pressure-dial svg {width:66px;height:66px;}
+  .depth-screen output {font-size:28px;}
+  .pressure-reading {margin-top:4px;font-size:8px;}
+  .pressure-reading output {font-size:13px;}
+  #rig {top:39%;height:17vh;}
+}
+@media(max-width:350px) {
+  .console-label #depthZone {font-size:7px;}
+  .depth-screen .dive-state {font-size:7px;}
+  .pressure-reading small {font-size:8px;}
+  #app .vehicle strong {font-size:12px;}
+}
+@media(max-height:560px) and (orientation:landscape) {
+  #app.menu .menuform {padding:7px;gap:4px;}
+  #app.menu .hero {padding:6px;}
+  #app .vehicle img {height:30px;}
+  #app .menuform input,#app.menu .primary {min-height:34px;padding:6px 10px;}
+  #app.is-ocean .dive-console {grid-template-columns:minmax(0,1fr) 64px;}
+  .pressure-dial svg {width:64px;height:64px;}
+  .depth-screen output {font-size:26px;}
 }

@@ -24,6 +24,7 @@ document.addEventListener('keydown',e=>{
 });
 
 function waterZone(metres){
+  if(metres===200)return 'scene02still';
   if(metres<200) return 'ocean';
   if(metres<1000) return 'twilight';
   if(metres<4000) return 'midnight';
@@ -34,6 +35,7 @@ function waterZone(metres){
 const backgrounds=new Map();
 let requestedBg='', fadingBg=null;
 const PREVIEW_SCENES={
+  scene02:{src:'Arte/preview-videos/02-descenso-200m.mp4',poster:'Arte/preview-videos/02-estacion-200m.jpg'},
   menu:{src:'Arte/preview-videos/01-menu-pacifico.mp4',poster:'Arte/preview-videos/01-menu-pacifico.jpg'},
   scene09:{src:'Arte/preview-videos/09-d06-terraza.mp4',poster:'Arte/preview-videos/09-d06-terraza.jpg'},
   scene10:{src:'Arte/preview-videos/10-d07-fondo-hadal.mp4',poster:'Arte/preview-videos/10-d07-fondo-hadal.jpg'}
@@ -45,9 +47,9 @@ function setSceneVideo(key){
     if(video.dataset.key){video.pause();video.removeAttribute('src');video.load();}
     video.dataset.key='';video.dataset.active='false';return;
   }
-  if(video.dataset.key===key){if(video.paused)playSceneVideo(video,key);return;}
+  if(video.dataset.key===key){if(video.paused&&video.dataset.hold!=='true')playSceneVideo(video,key);return;}
   const clip=PREVIEW_SCENES[key];
-  video.dataset.active='false';video.pause();video.poster=clip.poster;video.dataset.key=key;
+  video.dataset.active='false';video.pause();video.poster=clip.poster;video.dataset.key=key;video.dataset.hold='false';video.loop=key!=='scene02';
   video.addEventListener('playing',()=>{if(video.dataset.key===key)video.dataset.active='true'},{once:true});
   video.addEventListener('error',()=>{if(video.dataset.key===key)video.dataset.active='false'},{once:true});
   video.muted=true;video.defaultMuted=true;video.autoplay=true;video.controls=false;
@@ -56,10 +58,35 @@ function setSceneVideo(key){
   playSceneVideo(video,key);
 }
 function playSceneVideo(video,key){
+  if(video.dataset.hold==='true')return;
   const attempt=video.play();
   if(attempt?.then)attempt.then(()=>{if(video.dataset.key===key)video.dataset.active='true'}).catch(()=>{if(video.dataset.key===key)video.dataset.active='false'});
 }
 function resumeSceneVideo(){const video=$('sceneVideo');if(video?.dataset.key&&video.paused)playSceneVideo(video,video.dataset.key)}
+
+// Advance with the decoded movie clock. Intentional holds survive taps/renders.
+function playScene02Segment(endTime,done,progress=()=>{}){
+  const video=$('sceneVideo');setSceneVideo('scene02');
+  const from=video.currentTime,expectedState=state;
+  let previous=from,stalled=0,last=performance.now();
+  video.dataset.hold='false';playSceneVideo(video,'scene02');
+  function tick(now){
+    if(state!==expectedState||video.dataset.key!=='scene02')return;
+    const dt=Math.min(250,now-last);last=now;
+    if(document.hidden){video.pause();anim=requestAnimationFrame(tick);return}
+    const time=video.currentTime;
+    stalled=time>previous+.001?0:stalled+dt;previous=time;
+    const p=Math.min(1,Math.max(0,(time-from)/Math.max(.01,endTime-from)));
+    progress(p);
+    if(time>=endTime||video.ended||video.error||stalled>7000){
+      video.dataset.hold='true';video.pause();
+      if(video.error||stalled>7000){video.dataset.active='false';setBg('scene02still')}
+      progress(1);done();return;
+    }
+    anim=requestAnimationFrame(tick);
+  }
+  anim=requestAnimationFrame(tick);
+}
 document.addEventListener('pointerdown',resumeSceneVideo,{passive:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)resumeSceneVideo()});
 function prepareBg(key){
@@ -90,22 +117,31 @@ function setBg(key){
 function drawDescent(progress){
   const velocity=Math.sin(progress*Math.PI)**2;
   const rig=$('rig');
-  rig.style.setProperty('--pitch',(-3*velocity).toFixed(2)+'deg');
-  rig.style.setProperty('--travel',(2.1*velocity+2.2*Math.sqrt(depth/8000)).toFixed(2)+'vh');
-  rig.style.setProperty('--slip',(-5*velocity).toFixed(2)+'px');
+  // Smooth acceleration, trim recovery and a little lateral inertia.
+  const trim=-3.8*velocity+.85*Math.sin(progress*2*Math.PI)*velocity;
+  rig.style.setProperty('--pitch',trim.toFixed(2)+'deg');
+  rig.style.setProperty('--travel',(2.6*velocity+2.2*Math.sqrt(depth/8000)).toFixed(2)+'vh');
+  rig.style.setProperty('--slip',(-8*velocity+2*Math.sin(progress*2*Math.PI)*velocity).toFixed(2)+'px');
   rig.style.setProperty('--thrust',velocity.toFixed(2));
   rig.style.setProperty('--blur',(0.32*velocity).toFixed(2)+'px');
 }
 function animateTo(next,done){
   const from=depth, distance=next-from;
-  const duration=reduced?0:Math.round(620+Math.min(470,Math.sqrt(distance)*12));
+  const duration=reduced?0:Math.round(800+Math.min(600,Math.sqrt(Math.abs(distance))*14));
   target=next;state='descent';
   prepareBg(waterZone(next));sound('descent');render();
+  if(stage===0&&!reduced){
+    const track=$('dive-track');
+    playScene02Segment(next<200?8:13.95,()=>{depth=next;done()},p=>{
+      depth=from+distance*p;paintDepth();drawDescent(p);
+      if(track)track.style.transform='scaleX('+p+')';
+    });return;
+  }
   const start=performance.now(),track=$('dive-track');
   function tick(now){
     if(state!=='descent') return;
     const t=duration?Math.min(1,(now-start)/duration):1;
-    const ease=t*t*(3-2*t);
+    const ease=t*t*t*(t*(t*6-15)+10);
     depth=from+distance*ease;
     paintDepth();drawDescent(reduced?0:t);
     if(track) track.style.transform='scaleX('+ease+')';

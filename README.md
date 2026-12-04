@@ -37,3 +37,11 @@ Para revisar la publicación: abrir la página en el celular, pulsar **Iniciar e
 La entrada ahora pasa a un fondo oceánico limpio: elimina la foto del barco y la caída duplicada del submarino. La ola queda para entrar y salir de los visores y el cierre. La inmersión suma tres capas ligeras de partículas con velocidades distintas.
 
 El plancton dura 10 segundos y pide cinco capturas válidas; incluye plástico, detrito, roca y burbujas como distractores. La canastilla se mueve directamente con el dedo y debe recoger cinco partículas orgánicas de tamaños y velocidades variadas. El laboratorio hadal reemplaza el escaneo por memoria: 12 láminas para encontrar seis pares.
+
+## Identidad e instrumentos · v1.5.0
+
+Los objetos incorrectos descuentan un punto en plancton y una muestra en la canastilla, con mínimo cero. El memorice usa tarjetas blancas con un submarino azul tenue al reverso. El menú incorpora un logo mate de investigación y una recreación del Fendouzhe basada en fotografías reales; botones en verde agua y descenso con aceleración y frenado más suaves.
+
+La consola combina profundidad, zona oceánica y un manómetro de presión exterior estimada: aproximadamente 805 bar a 8.000 m con el modelo de densidad constante. No es telemetría real ni presión de cabina. [Fuentes, supuestos y pruebas reproducibles](docs/IDENTIDAD_E_INSTRUMENTOS_15.md).
+
+La escena 2 incorpora el video entregado de descenso: 2,07 MB, sin audio, con entrada al agua y dos tramos sincronizados con el medidor. El final estable se sostiene en la estación de 200 m. Los siguientes fondos de profundidad siguen provisionales hasta recibir el resto de la secuencia.

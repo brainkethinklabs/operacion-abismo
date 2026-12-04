@@ -1,6 +1,6 @@
 const fieldRules={
-  moving:'En 10 segundos, toca 5 organismos de plancton. Evita la basura, las rocas y los detritos que no sean el objetivo.',
-  sort:'Desliza la canastilla con el dedo. Recoge 5 partículas orgánicas; deja pasar rocas y burbujas.',
+  moving:'Tienes 10 segundos. Toca el plancton para sumar 1. La basura, las rocas y otros distractores restan 1. Termina con al menos 5 puntos.',
+  sort:'Pon el dedo sobre la canastilla y deslízala. Reúne 5 partículas orgánicas. Cada roca o burbuja te descuenta una muestra.',
   match:'Memoriza las 12 láminas y encuentra los 6 pares de organismos y estructuras del mundo hadal.'
 };
 const plankton=['Copépodo calanoide','Copépodo ciclopoide','Cadena de diatomeas','Dinoflagelado','Larva de kril','Radiolario'];
@@ -117,7 +117,7 @@ function catchPlankton(f,item,n){
   if(!f.live||field!==f||!n.isConnected)return;
   if(f.last!==null&&f.time+(performance.now()-f.last)/1000>=10){finishField(f.hits>=5);return}
   n.remove();
-  if(!item.valid){f.streak=0;f.lastHit=f.time;pulse(f,item.x,item.y,'EVITA');sound('tap');$('msg').textContent=item.label+' · no es plancton objetivo.';return}
+  if(!item.valid){penalizeSample(f,item,item.x,item.y);return}
   f.streak=f.time-f.lastHit<=1.4?f.streak+1:1;f.lastHit=f.time;f.best=Math.max(f.streak,f.best);
   f.hits++;f.types.add(item.variant);updateCollection(f);
   pulse(f,item.x,item.y,f.streak>1?'×'+f.streak:'+1');sound('capture');
@@ -125,12 +125,21 @@ function catchPlankton(f,item,n){
   $('msg').textContent=f.hits>=5?'¡Mínimo logrado! Sigue buscando plancton.':plankton[item.variant];
 }
 function catchSnow(f,item,n){
+  if(!f.live||field!==f||!n.isConnected)return;
   n.remove();
   $('sampler').animate([{borderColor:item.valid?'#a2ffdc':'#eac69a'},{borderColor:'#79c9bf'}],{duration:280});
-  if(!item.valid){$('msg').textContent=item.label+' fuera de la muestra.';return}
+  if(!item.valid){penalizeSample(f,item,f.net,f.mouth);return}
   f.hits++;f.samples.push(item.key);updateCollection(f);sound('sample');
   pulse(f,f.net,f.mouth,'+1');$('hits').textContent=f.hits+' / 5';$('msg').textContent=item.label+' recogido.';
   if(f.hits===5)finishField(true);
+}
+function penalizeSample(f,item,x,y){
+  const deducted=f.hits>0;
+  f.hits=Math.max(0,f.hits-1);f.streak=0;f.lastHit=-Infinity;
+  if(!f.hunt&&deducted)f.samples.pop();
+  updateCollection(f);$('hits').textContent=f.hits+' / 5';
+  pulse(f,x,y,deducted?'−1':'EVITA');sound('tap');
+  $('msg').textContent=item.label+' · '+(deducted?'−1 '+(f.hunt?'punto.':'muestra.'):'El conteo permanece en 0.');
 }
 function deployNet(f){
   const glass=$('glass'),net=document.createElement('div');net.id='sampler';net.tabIndex=0;
@@ -225,7 +234,8 @@ document.addEventListener('visibilitychange',()=>{
 function showMemory(){
   const f=field,area=$('targets'),cards=memoryPairs.flatMap(([key,label],pair)=>[
     {key,label,pair},{key,label,pair}
-  ]).sort(()=>Math.random()-.5);
+  ]);
+  for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}
   f.cards=cards;
   area.innerHTML='<div class="memory-board" id="memoryBoard" role="group" aria-label="Memoria hadal, doce láminas"></div>';
   const board=$('memoryBoard');
@@ -233,7 +243,7 @@ function showMemory(){
     card.index=index;
     const button=document.createElement('button');button.type='button';button.className='memory-card';
     button.setAttribute('aria-label','Lámina oculta '+(index+1));button.setAttribute('aria-pressed','false');
-    button.innerHTML='<span class="memory-card-inner"><span class="memory-back" aria-hidden="true"><i>AB</i></span><span class="memory-face" aria-hidden="true"><img src="Arte/'+card.key+'.webp" alt=""><span>'+card.label+'</span></span></span>';
+    button.innerHTML='<span class="memory-card-inner"><span class="memory-back" aria-hidden="true"><img src="Arte/submarino-isotipo.svg" alt=""><small>ABISMO</small></span><span class="memory-face" aria-hidden="true"><img src="Arte/'+card.key+'.webp" alt=""><span>'+card.label+'</span></span></span>';
     button.onclick=()=>revealMemoryCard(f,card,button);board.append(button);
     card.button=button;card.revealed=false;card.matched=false;
   });
@@ -269,9 +279,9 @@ function finishField(win){
   f.live=false;cancelAnimationFrame(f.frame);clearTimeout(f.turnTimer);
   $('sampler')?.remove();$('targets').replaceChildren();$('fieldNav').replaceChildren();$('msg').textContent='';
   const gate=$('gate');gate.hidden=false;
-  const summary=f.hunt?f.hits+' capturas correctas · '+f.types.size+' tipos observados · racha de '+f.best:
+  const summary=f.hunt?f.hits+' puntos finales · '+f.types.size+' tipos observados · racha de '+f.best:
     f.lab?'6 pares encontrados en '+f.attempts+' intentos. Las láminas son material educativo ilustrativo.':'5 partículas orgánicas recogidas.';
-  const progress=f.hunt?f.hits+' de 5 organismos válidos.':f.lab?f.hits+' de 6 pares.':f.hits+' de 5 partículas orgánicas.';
+  const progress=f.hunt?f.hits+' de 5 puntos necesarios.':f.lab?f.hits+' de 6 pares.':f.hits+' de 5 partículas orgánicas.';
   gate.innerHTML='<section class="field-result"><h2>'+(win?'¡Registro completo!':'Inténtalo otra vez')+'</h2><p>'+(win?summary:'Registraste '+progress)+'</p><button id="begin" class="primary">'+(win?'Continuar →':'Volver a intentar')+'</button></section>';
   if(win){correct=true;completed++;sound('success');$('begin').onclick=advance}
   else $('begin').onclick=()=>{openField(f.m);beginCountdown()};
