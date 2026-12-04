@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     # Do not evaluate page JS before this snapshot: CDP evaluation can activate the page.
     page.wait_for_timeout(3500)
     assert page.evaluate('window.firstMenuPlayback')=={'gesture':False,'muted':True,'inline':True,'controls':False}
-    assert page.locator('meta[name=application-version]').get_attribute('content')=='1.7.2'
+    assert page.locator('meta[name=application-version]').get_attribute('content')=='1.7.3'
     page.wait_for_function("$('sceneVideo').currentTime>.3&&!$('sceneVideo').paused")
     before=page.evaluate("$('sceneVideo').currentTime")
     page.wait_for_timeout(500)

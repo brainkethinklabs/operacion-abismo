@@ -33,8 +33,8 @@ with sync_playwright() as pw:
         assert first!=page.locator('#menuSurface').screenshot(),'Video frames not advancing on surface'
         page.screenshot(path=str(OUT/(engine+'-portada-mp4.png')))
         assert page.locator('#menuLoop').count()==0
-        for selector in ['link[rel=apple-touch-icon]','link[rel=icon][type="image/png"]','link[rel=icon][type="image/svg+xml"]']:
-            assert 'v172' in page.locator(selector).get_attribute('href')
+        for selector in ['link[rel=apple-touch-icon]','link[rel=icon][sizes="32x32"]','link[rel=icon][sizes="192x192"]']:
+            assert 'v173' in page.locator(selector).get_attribute('href')
         # Simulate a denied play request. The original MP4 stays in place.
         page.evaluate("""()=>{
           const v=$('sceneVideo');window.realPlay=v.play.bind(v);v.pause();
