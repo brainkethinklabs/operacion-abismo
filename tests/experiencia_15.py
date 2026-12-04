@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(URL)
-    assert page.locator('meta[name=application-version]').get_attribute('content') == '1.6.0'
+    assert page.locator('meta[name=application-version]').get_attribute('content') == '1.7.0'
     for width, height in [(320,568),(360,640),(390,844),(430,932),(768,1024),(844,390)]:
         page.set_viewport_size({'width':width,'height':height})
         page.evaluate("()=>{state='menu';render(false)}")

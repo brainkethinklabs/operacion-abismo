@@ -26,13 +26,20 @@ function updateOceanLighting(){
       const moving=state==='descent',z=Math.min(1,depth/8000);
       for(const p of particles){
         if(!reduced){
-          p.y-=(moving?9+20*p.layer:1.2+2.5*p.layer)*dt/h;
-          p.x+=Math.sin(now*.00017+p.phase)*dt*(.001+.002*p.layer);
+          p.y-=(moving?18+44*p.layer:3+6*p.layer)*dt/h;
+          p.x+=Math.sin(now*.00024+p.phase)*dt*(.002+.004*p.layer);
           if(p.y<-.02){p.y=1.02;p.x=random()}
           if(p.x<-.02)p.x=1.02;if(p.x>1.02)p.x=-.02;
         }
         const illumination=Math.max(.12,1-Math.hypot((p.x-.2)*1.1,(p.y-.43)*1.7));
-        ctx.fillStyle='rgba(183,210,209,'+((.06+p.layer*.15)*(.65+illumination*.5)*(1-.32*z)).toFixed(3)+')';
+        ctx.fillStyle='rgba(183,210,209,'+((.12+p.layer*.2)*(.65+illumination*.6)*(1-.25*z)).toFixed(3)+')';
+        if(moving&&!reduced&&p.layer>.72){
+          const x=p.x*w,y=p.y*h,length=9+p.layer*16;
+          const streak=ctx.createLinearGradient(x,y,x+2,y+length);
+          streak.addColorStop(0,'#b5d9df00');streak.addColorStop(.5,'#b5d9df16');streak.addColorStop(1,'#b5d9df00');
+          ctx.fillStyle=streak;ctx.fillRect(x,y,1.2,length);
+          ctx.fillStyle='#c0dedb40';
+        }
         ctx.beginPath();ctx.ellipse(p.x*w,p.y*h,p.radius,p.radius*(.55+.3*p.layer),p.phase,0,Math.PI*2);ctx.fill();
       }
     }

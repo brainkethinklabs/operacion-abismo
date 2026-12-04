@@ -51,3 +51,6 @@ La escena 2 incorpora el video entregado de descenso: 2,07 MB, sin audio, con en
 Los cuatro videos entregados forman ahora un descenso continuo de 200 a 8.000 m, con tres empalmes breves y pausas sincronizadas con los descubrimientos y estaciones. La copia móvil pesa 7,3 MB y no contiene audio. Se corrigió la asignación de videos de los tres visores: ahora reproducen sus fondos mientras el recorrido principal permanece detenido.
 
 La profundidad oscurece gradualmente el ambiente; las partículas tienen posiciones irregulares y paralaje. Se suavizaron el movimiento del casco, el motor y los efectos de interacción. La investigadora aparece más grande, el logo usa el PNG transparente aprobado y desaparecen los contadores de descubrimientos de las tarjetas. [Mapa de montaje, detalles y verificación](docs/RECORRIDO_AUDIOVISUAL_16.md).
+## Versión 1.7.0 — inmersión y diploma
+
+Tarjetas de lectura a ancho completo con la acción separada; agua y partículas activas durante las paradas; estelas y burbujas suavizadas. La ola oculta el cambio bajo un velo de agua, manteniendo WebM y fallback WebP. Diploma blanco con colaboradores negros transparentes, fauna hadal y submarinos delineados. Detalles, prompts y pruebas en `docs/INMERSION_DIPLOMA_17.md`.
