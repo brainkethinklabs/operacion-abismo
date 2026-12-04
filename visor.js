@@ -1,18 +1,21 @@
 const fieldRules={
-  moving:'Toca 5 organismos en 10 segundos. Encadena capturas y descubre los 6 tipos de plancton.',
-  sort:'Arrastra el canastillo. Atrapa 3 restos orgánicos y deja pasar las rocas y las burbujas.',
-  match:'Desliza para cambiar de muestra. Toca un detalle para ampliarlo y pulsa «Analizar» para identificarlo.'
+  moving:'En 10 segundos, toca 5 organismos de plancton. Evita la basura, las rocas y los detritos que no sean el objetivo.',
+  sort:'Desliza la canastilla con el dedo. Recoge 5 partículas orgánicas; deja pasar rocas y burbujas.',
+  match:'Memoriza las 12 láminas y encuentra los 6 pares de organismos y estructuras del mundo hadal.'
 };
 const plankton=['Copépodo calanoide','Copépodo ciclopoide','Cadena de diatomeas','Dinoflagelado','Larva de kril','Radiolario'];
+const planktonDistractors=[
+  ['plastico','Fragmento de plástico'],['detrito','Detrito fuera del objetivo'],
+  ['rock','Partícula mineral'],['bubble','Burbuja']
+];
 const snowItems=[
   ['detrito','Agregado orgánico',true],['rock','Roca',false],['diatomeas','Restos de diatomeas',true],
   ['bubble','Burbuja',false],['muda','Muda de crustáceo',true]
 ];
-const labRounds=[
-  {items:[['fish','Pez'],['amphi','Anfípodo'],['jelly','Medusa']],answer:'amphi',task:'Encuentra el anfípodo de cuerpo segmentado.'},
-  {items:[['fin','Aleta'],['tentacle','Tentáculo'],['legs','Patas articuladas']],answer:'legs',task:'Identifica las patas articuladas del crustáceo.'}
+const memoryPairs=[
+  ['amphi','Anfípodo'],['jelly','Medusa'],['fish','Pez'],
+  ['legs','Patas articuladas'],['fin','Aleta'],['tentacle','Tentáculos']
 ];
-const labHints={fish:'Observa las aletas. Busca un cuerpo con segmentos.',jelly:'Observa la forma de campana. Busca segmentos.',fin:'Busca un apéndice formado por segmentos.',tentacle:'Busca una pata con articulaciones visibles.'};
 const preparedArt=new Set();
 let field=null;
 
@@ -26,7 +29,7 @@ function prepareVisor(metres){
 }
 function closeField(){
   if(field){
-    cancelAnimationFrame(field.frame);clearTimeout(field.scanTimer);
+    cancelAnimationFrame(field.frame);clearTimeout(field.turnTimer);
     field.resize.disconnect();field=null;
   }
   const preview=$('visorVideo');if(preview){preview.pause();preview.removeAttribute('src');preview.load();preview.remove();}
@@ -37,8 +40,9 @@ function openField(m){
   const hunt=m.mode==='moving',lab=m.mode==='match';
   $('app').classList.add('sampling');
   $('content').innerHTML='<section class="field"><div class="instrument"><div class="fieldhead"><span>ESTACIÓN '+fmt(depth)+' M</span><span>'+completed+'/21 desafíos</span></div><h2>'+escape(m.title)+'</h2><div class="readout"><strong id="hits"></strong><div id="collection" role="img"></div><strong id="clock"></strong></div></div><div id="glass" data-depth="'+depth+'"><div class="optics" aria-hidden="true"><i class="lamp"></i><i class="silt far"></i><i class="silt near"></i></div><div id="targets"></div><div id="gate"><article class="coach"><img width="490" height="620" src="Arte/valentina-idea-12.webp" alt="La Dra. Valentina"><div><strong>Dra. Valentina</strong><p>'+fieldRules[m.mode]+'</p><button id="begin" class="primary">Listo</button></div></article></div></div><div id="msg" role="status"></div><nav id="fieldNav"></nav></section>';
-  const f={m,hunt,lab,hits:0,time:0,next:0,serial:0,last:null,frame:0,live:false,round:0,index:0,
-    types:new Set(),samples:[],net:.5,zoom:false,lastHit:-Infinity,streak:0,best:0,scanTimer:0,scanning:false};
+  const f={m,hunt,lab,hits:0,time:0,next:0,serial:0,last:null,frame:0,live:false,
+    types:new Set(),samples:[],net:.5,lastHit:-Infinity,streak:0,best:0,turnTimer:0,
+    organismSerial:0,openCards:[],attempts:0,locked:false};
   field=f;
   const glass=$('glass');
   const visorClips={
@@ -63,25 +67,25 @@ function openField(m){
   if(!hunt&&!lab){
     const legend=document.createElement('ul');
     legend.className='sample-key';legend.setAttribute('aria-label','Objetos que puedes recoger');
-    for(const [key,title] of [['detrito','Detrito'],['diatomeas','Diatomeas'],['muda','Muda']]){
+    for(const [key,title] of [['detrito','Agregado'],['diatomeas','Diatomeas'],['muda','Muda']]){
       const item=document.createElement('li'),image=new Image();
       image.src='Arte/'+key+'.webp';image.alt='';item.append(image,title);legend.append(item);
     }
     $('begin').before(legend);
   }
   $('clock').textContent=hunt?'10,0 s':'';
-  $('hits').textContent='0 / '+(hunt?5:lab?2:3);
+  $('hits').textContent='0 / '+(hunt?5:lab?6:5);
   typeDiscovery(document.querySelector('.coach p'));
   $('begin').onclick=beginCountdown;
 }
 function updateCollection(f){
   const tray=$('collection');
   const items=f.hunt?plankton.map((_,i)=>['micro'+i,f.types.has(i)]):
-    Array.from({length:3},(_,i)=>[f.samples[i]||'snow',!!f.samples[i]]);
+    Array.from({length:5},(_,i)=>[f.samples[i]||'snow',!!f.samples[i]]);
   tray.replaceChildren(...items.map(([key,filled])=>{
     const img=new Image();img.alt='';img.src='Arte/'+key+'.webp';img.classList.toggle('filled',filled);return img;
   }));
-  tray.setAttribute('aria-label',f.hunt?f.types.size+' de 6 tipos identificados':f.samples.length+' de 3 muestras');
+  tray.setAttribute('aria-label',f.hunt?f.types.size+' de 6 tipos identificados':f.samples.length+' de 5 muestras');
 }
 function beginCountdown(){
   const f=field;
@@ -112,19 +116,21 @@ function pulse(f,x,y,label){
 function catchPlankton(f,item,n){
   if(!f.live||field!==f||!n.isConnected)return;
   if(f.last!==null&&f.time+(performance.now()-f.last)/1000>=10){finishField(f.hits>=5);return}
+  n.remove();
+  if(!item.valid){f.streak=0;f.lastHit=f.time;pulse(f,item.x,item.y,'EVITA');sound('tap');$('msg').textContent=item.label+' · no es plancton objetivo.';return}
   f.streak=f.time-f.lastHit<=1.4?f.streak+1:1;f.lastHit=f.time;f.best=Math.max(f.streak,f.best);
   f.hits++;f.types.add(item.variant);updateCollection(f);
-  pulse(f,item.x,item.y,f.streak>1?'×'+f.streak:'+1');n.remove();sound('capture');
+  pulse(f,item.x,item.y,f.streak>1?'×'+f.streak:'+1');sound('capture');
   $('hits').textContent=f.hits+' / 5';
-  $('msg').textContent=f.hits===5?'¡Objetivo cumplido! Sigue registrando.':plankton[item.variant];
+  $('msg').textContent=f.hits>=5?'¡Mínimo logrado! Sigue buscando plancton.':plankton[item.variant];
 }
 function catchSnow(f,item,n){
   n.remove();
   $('sampler').animate([{borderColor:item.valid?'#a2ffdc':'#eac69a'},{borderColor:'#79c9bf'}],{duration:280});
   if(!item.valid){$('msg').textContent=item.label+' fuera de la muestra.';return}
   f.hits++;f.samples.push(item.key);updateCollection(f);sound('sample');
-  pulse(f,f.net,f.mouth,'+1');$('hits').textContent=f.hits+' / 3';$('msg').textContent=item.label+' recogido.';
-  if(f.hits===3)finishField(true);
+  pulse(f,f.net,f.mouth,'+1');$('hits').textContent=f.hits+' / 5';$('msg').textContent=item.label+' recogido.';
+  if(f.hits===5)finishField(true);
 }
 function deployNet(f){
   const glass=$('glass'),net=document.createElement('div');net.id='sampler';net.tabIndex=0;
@@ -151,13 +157,20 @@ function deployNet(f){
   };
 }
 function addTarget(f){
-  const i=f.serial++,variant=f.hunt?i%6:i%snowItems.length;
-  const [key,label,valid]=f.hunt?['micro'+variant,plankton[variant],true]:snowItems[variant];
+  const i=f.serial++,variant=i%snowItems.length;
+  let key,label,valid=true,organismIndex=-1;
+  if(f.hunt){
+    valid=i%3!==2;
+    if(valid){organismIndex=f.organismSerial++%plankton.length;key='micro'+organismIndex;label=plankton[organismIndex]}
+    else [key,label]=planktonDistractors[Math.floor(i/3)%planktonDistractors.length];
+  }else [key,label,valid]=snowItems[variant];
   const n=document.createElement(f.hunt?'button':'div');
   n.className='specimen';n.setAttribute('aria-label',label);
-  const img=new Image();img.alt='';img.draggable=false;img.src='Arte/'+key+'.webp';n.append(img);
-  const item={key,label,valid,variant,birth:f.time,phase:Math.random()*Math.PI*2,
-    life:f.hunt?2.2+Math.random()*.52:2.45+Math.random()*.55,
+  const img=new Image();img.alt='';img.draggable=false;img.src='Arte/'+key+(key==='plastico'?'.svg':'.webp');n.append(img);
+  const size=f.hunt?1:.68+Math.random()*.62;
+  n.style.setProperty('--spec-size',size.toFixed(2));
+  const item={key,label,valid,variant:organismIndex,birth:f.time,phase:Math.random()*Math.PI*2,
+    life:f.hunt?2.2+Math.random()*.52:2.05+Math.random()*1.55,
     laneIndex:(i*3)%7,base:.18+.64*((i*.618+Math.random()*.11)%1),reverse:!!(i%2),x:0,y:0};
   n.spec=item;n.dataset.valid=valid?'yes':'no';
   if(f.hunt){
@@ -169,7 +182,7 @@ function addTarget(f){
 }
 function startField(f){
   f.live=true;$('gate').hidden=true;
-  if(f.lab){showSlide();return}
+  if(f.lab){showMemory();return}
   if(!f.hunt)deployNet(f);
   let lastClock='';
   function step(now){
@@ -209,62 +222,57 @@ document.addEventListener('visibilitychange',()=>{
   if(field)field.last=null;
   if(ambient){if(document.hidden)ambient.pause();else ambient.play().catch(()=>{})}
 });
-function showSlide(){
-  const f=field,round=labRounds[f.round],[key,label]=round.items[f.index];
-  const area=$('targets');
-  area.innerHTML='<div class="slide"><button class="specimen-view" aria-label="Explorar detalle de '+label+'"><img draggable="false" alt="'+label+'" src="Arte/'+key+'.webp"><i class="reticle" aria-hidden="true"></i></button><span>Muestra '+(f.index+1)+' de 3</span></div><button id="inspect"></button>';
-  const view=area.querySelector('.specimen-view'),lens=$('inspect'),slide=area.querySelector('.slide');
-  function focus(on,x=.5,y=.5){
-    f.zoom=on;slide.classList.toggle('magnified',on);
-    view.style.setProperty('--fx',(x*100)+'%');view.style.setProperty('--fy',(y*100)+'%');
-    lens.setAttribute('aria-pressed',String(on));lens.setAttribute('aria-label',on?'Restablecer aumento':'Ampliar el detalle');
-    lens.textContent=on?'− 1×':'+ 2×';
+function showMemory(){
+  const f=field,area=$('targets'),cards=memoryPairs.flatMap(([key,label],pair)=>[
+    {key,label,pair},{key,label,pair}
+  ]).sort(()=>Math.random()-.5);
+  f.cards=cards;
+  area.innerHTML='<div class="memory-board" id="memoryBoard" role="group" aria-label="Memoria hadal, doce láminas"></div>';
+  const board=$('memoryBoard');
+  cards.forEach((card,index)=>{
+    card.index=index;
+    const button=document.createElement('button');button.type='button';button.className='memory-card';
+    button.setAttribute('aria-label','Lámina oculta '+(index+1));button.setAttribute('aria-pressed','false');
+    button.innerHTML='<span class="memory-card-inner"><span class="memory-back" aria-hidden="true"><i>AB</i></span><span class="memory-face" aria-hidden="true"><img src="Arte/'+card.key+'.webp" alt=""><span>'+card.label+'</span></span></span>';
+    button.onclick=()=>revealMemoryCard(f,card,button);board.append(button);
+    card.button=button;card.revealed=false;card.matched=false;
+  });
+  $('fieldNav').replaceChildren();$('msg').textContent='Encuentra los 6 pares · 12 láminas.';
+}
+function revealMemoryCard(f,card,button){
+  if(!f.live||field!==f||f.locked||card.revealed||card.matched)return;
+  card.revealed=true;f.openCards.push(card);button.classList.add('revealed');
+  button.setAttribute('aria-label',card.label);button.setAttribute('aria-pressed','true');sound('tap');
+  if(f.openCards.length<2)return;
+  f.attempts++;
+  const [first,second]=f.openCards;f.openCards=[];
+  if(first.pair===second.pair){
+    first.matched=second.matched=true;first.button.classList.add('matched');second.button.classList.add('matched');
+    first.button.disabled=second.button.disabled=true;f.hits++;
+    $('hits').textContent=f.hits+' / 6';$('msg').textContent='Par encontrado · '+f.hits+' de 6.';sound('sample');
+    if(f.hits===6)finishField(true);
+    return;
   }
-  focus(f.zoom);
-  lens.onclick=()=>{if(!f.scanning){sound('scan');focus(!f.zoom)}};
-  $('msg').textContent=round.task;
-  $('fieldNav').innerHTML='<button id="prev" aria-label="Muestra anterior">‹</button><button id="scan">Analizar muestra</button><button id="next" aria-label="Muestra siguiente">›</button>';
-  function move(delta){if(!f.scanning){f.index=(f.index+delta+3)%3;f.zoom=false;sound('tap');showSlide()}}
-  $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
-  let start=null;
-  area.onpointerdown=e=>{
-    if(!e.isPrimary||!f.live||f.scanning||e.target.closest('#inspect'))return;
-    start={x:e.clientX,y:e.clientY,onSample:view.contains(e.target)};
-    area.setPointerCapture(e.pointerId);
-  };
-  area.onpointercancel=()=>{start=null};
-  area.onpointerup=e=>{
-    if(!start||!e.isPrimary||!f.live)return;
-    const dx=e.clientX-start.x,dy=e.clientY-start.y,onSample=start.onSample;start=null;
-    if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy)){move(dx<0?1:-1);return}
-    if(!onSample)return;
-    const r=view.getBoundingClientRect();focus(true,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);sound('scan');
-  };
-  view.onclick=e=>{if(e.detail===0&&!f.scanning){focus(!f.zoom);sound('scan')}};
-  $('scan').onclick=()=>{
-    if(f.scanning)return;
-    f.scanning=true;view.classList.add('analyzing');sound('scan');
-    $('msg').textContent='Analizando '+label.toLowerCase()+'…';
-    for(const b of $('fieldNav').children)b.disabled=true;
-    f.scanTimer=setTimeout(()=>{
-      if(field!==f||!f.live)return;
-      f.scanning=false;view.classList.remove('analyzing');
-      for(const b of $('fieldNav').children)b.disabled=false;
-      if(key!==round.answer){$('msg').textContent=labHints[key];return}
-      f.hits++;$('hits').textContent=f.hits+' / 2';
-      if(f.hits===2){finishField(true);return}
-      sound('sample');f.round=1;f.index=0;f.zoom=false;showSlide();
-    },reduced?20:360);
-  };
+  f.locked=true;$('msg').textContent='No coinciden. Observa las láminas y prueba otra vez.';
+  f.turnTimer=setTimeout(()=>{
+    if(field!==f||!f.live)return;
+    for(const opened of [first,second]){
+      opened.revealed=false;opened.button.classList.remove('revealed');
+      opened.button.setAttribute('aria-label','Lámina oculta '+(opened.index+1));
+      opened.button.setAttribute('aria-pressed','false');
+    }
+    f.locked=false;$('msg').textContent='Encuentra los 6 pares · '+f.hits+' de 6.';
+  },reduced?280:720);
 }
 function finishField(win){
   const f=field;if(!f?.live)return;
-  f.live=false;cancelAnimationFrame(f.frame);clearTimeout(f.scanTimer);
+  f.live=false;cancelAnimationFrame(f.frame);clearTimeout(f.turnTimer);
   $('sampler')?.remove();$('targets').replaceChildren();$('fieldNav').replaceChildren();$('msg').textContent='';
   const gate=$('gate');gate.hidden=false;
-  const summary=f.hunt?f.hits+' capturas · '+f.types.size+' tipos · racha de '+f.best:
-    f.lab?'Anfípodo y patas articuladas identificados.':'Tres muestras orgánicas recogidas.';
-  gate.innerHTML='<section class="field-result"><h2>'+(win?'¡Registro completo!':'Inténtalo otra vez')+'</h2><p>'+(win?summary:'Registraste '+f.hits+' de 5 organismos.')+'</p><button id="begin" class="primary">'+(win?'Continuar →':'Volver a intentar')+'</button></section>';
+  const summary=f.hunt?f.hits+' capturas correctas · '+f.types.size+' tipos observados · racha de '+f.best:
+    f.lab?'6 pares encontrados en '+f.attempts+' intentos. Las láminas son material educativo ilustrativo.':'5 partículas orgánicas recogidas.';
+  const progress=f.hunt?f.hits+' de 5 organismos válidos.':f.lab?f.hits+' de 6 pares.':f.hits+' de 5 partículas orgánicas.';
+  gate.innerHTML='<section class="field-result"><h2>'+(win?'¡Registro completo!':'Inténtalo otra vez')+'</h2><p>'+(win?summary:'Registraste '+progress)+'</p><button id="begin" class="primary">'+(win?'Continuar →':'Volver a intentar')+'</button></section>';
   if(win){correct=true;completed++;sound('success');$('begin').onclick=advance}
   else $('begin').onclick=()=>{openField(f.m);beginCountdown()};
 }

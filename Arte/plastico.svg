@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none">
+  <defs>
+    <linearGradient id="film" x1="27" y1="27" x2="130" y2="94" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8F4EC" stop-opacity=".94"/>
+      <stop offset=".48" stop-color="#8DBDC0" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#456D78" stop-opacity=".86"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="36" y1="20" x2="117" y2="102" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF7D7"/>
+      <stop offset="1" stop-color="#73959A"/>
+    </linearGradient>
+    <filter id="shadow" x="12" y="8" width="137" height="112" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dy="4"/>
+      <feColorMatrix values="0 0 0 0 .004 0 0 0 0 .07 0 0 0 0 .1 0 0 0 .42 0"/>
+      <feBlend in2="SourceGraphic" result="shadow"/>
+      <feBlend in="SourceGraphic" in2="shadow"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)" transform="rotate(-8 80 60)">
+    <path d="m29 31 22-8 11 6 13-8 17 7 14-4 23 14-4 14 7 11-10 12 2 17-19-4-12 9-17-7-14 7-12-11-17 2-8-15-12-5 7-15-7-12 13-10Z" fill="url(#film)" stroke="url(#edge)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="m48 34 13 17 17-19 12 21 20-14M38 67l18-5 13 23 18-13 14 20M89 33l-2 17m28 3-17 16" stroke="#F4FFF0" stroke-opacity=".75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m72 35 10 4m-43 39 14 4m48-39 12 5m-11 31 10 1" stroke="#3F6D78" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>
+    <path d="M59 29c12 3 18 8 24 18m-32 19c7 6 10 11 12 18" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

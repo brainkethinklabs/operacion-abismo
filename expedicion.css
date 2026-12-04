@@ -152,3 +152,62 @@ html { -webkit-text-size-adjust:100%;text-size-adjust:100%; }
 .field #glass>.optics{z-index:1}
 .field #glass>#targets{z-index:2}
 .field #glass>#gate{z-index:3}
+
+/* Layered water particles create parallax without adding heavy canvas effects. */
+#scene .particle {pointer-events:none;mask-image:linear-gradient(transparent,#000 18%,#000 84%,transparent);will-change:transform;}
+#scene .particle.far {
+  opacity:.22;background-image:radial-gradient(circle,#d9edf0 0 1px,transparent 1.7px),radial-gradient(circle,#88bdcc 0 .8px,transparent 1.6px);
+  background-size:113px 149px,181px 217px;animation-duration:34s;filter:blur(.15px);
+}
+#scene .particle.mid {
+  opacity:.34;background-image:radial-gradient(circle,#e7f7e9 0 1.2px,transparent 2px),radial-gradient(circle,#9bcbd4 0 1px,transparent 2px),radial-gradient(circle,#d4e9e0 0 .8px,transparent 1.7px);
+  background-size:83px 119px,137px 171px,193px 231px;animation-duration:20s;
+}
+#scene .particle.near {
+  opacity:.2;background-image:radial-gradient(circle,#e8f8f1 0 1.8px,transparent 3px),radial-gradient(circle,#acd9dd 0 1.3px,transparent 2.7px);
+  background-size:59px 91px,157px 193px;animation-duration:12s;filter:blur(.45px);
+}
+.scene.launching .deep {animation:none;opacity:.58;}
+#scene.launching .particle {animation:none!important;opacity:.08;transform:translate3d(0,0,0);}
+.scene.launching #rig {opacity:0;transition:opacity .48s ease;}
+.scene.launching .submarine,.scene.launching .beam {animation:none!important;}
+.scene.launching .submarine {opacity:0;}
+#app .launchmsg {animation:launch-card-in .42s ease both;}
+@keyframes launch-card-in {from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+
+/* The snow collector needs five visible progress slots and varied specimen scale. */
+.field #glass[data-depth="1000"] .specimen {width:calc(clamp(39px,12vw,60px)*var(--spec-size,1));height:calc(clamp(32px,6vh,48px)*var(--spec-size,1));}
+.instrument #collection img {flex:0 0 auto;transition:opacity .16s,transform .2s,filter .2s;}
+.instrument #collection img:not(.filled) {opacity:.3;filter:grayscale(1);}
+.instrument #collection img.filled {transform:translateY(-1px);filter:drop-shadow(0 0 5px #b1ffe0a0);}
+
+/* Twelve-card matching board, sized for a phone held vertically. */
+.field .memory-board {
+  position:absolute;inset:var(--play-start,110px) var(--safe-x,6vw) calc(var(--safe-bottom,17px) + 60px);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));
+  gap:clamp(5px,1.5vw,10px);perspective:900px;
+}
+.field .memory-card {
+  min-width:0;min-height:0;padding:0;border:1px solid #a8d6d777;border-radius:clamp(9px,2.5vw,16px);
+  color:#e6fbf3;background:#062530a8;box-shadow:inset 0 1px #e4fff21c,0 5px 12px #00121c62;
+  perspective:700px;touch-action:manipulation;overflow:hidden;
+}
+.memory-card-inner {position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .34s cubic-bezier(.2,.7,.2,1);}
+.memory-card.revealed .memory-card-inner,.memory-card.matched .memory-card-inner {transform:rotateY(180deg);}
+.memory-back,.memory-face {position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:2px;backface-visibility:hidden;border-radius:inherit;}
+.memory-back {background:radial-gradient(ellipse at 50% 30%,#2d6570,#0a303c 72%);}
+.memory-back:after {position:absolute;inset:6px;content:"";border:1px solid #b7e0c655;border-radius:inherit;}
+.memory-back i {font:800 clamp(15px,5vw,24px)/1 system-ui;letter-spacing:.16em;color:#dbecd0;text-shadow:0 0 12px #b9f1c955;}
+.memory-face {transform:rotateY(180deg);padding:4px;background:linear-gradient(150deg,#d8ebe0,#b6d0ca 62%,#86aaa9);color:#12343a;}
+.memory-face img {width:clamp(32px,9.5vw,67px);height:clamp(32px,9.5vw,67px);object-fit:contain;filter:drop-shadow(0 2px 3px #08262d44);}
+.memory-face span {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 clamp(8px,2.4vw,11px)/1.1 system-ui;}
+.memory-card.matched {border-color:#b6f2cf;box-shadow:0 0 0 2px #a8f0d055,0 0 18px #9ef3c633;}
+.memory-card:focus-visible {outline:3px solid #fff2ae;outline-offset:1px;z-index:1;}
+@media(max-height:560px) and (orientation:landscape) {
+  .field .memory-board {left:40%;inset-block:var(--play-start,70px) calc(var(--safe-bottom,17px) + 45px);grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));}
+  .memory-face img {width:clamp(24px,6vw,48px);height:clamp(24px,6vw,48px);}
+}
+@media(prefers-reduced-motion:reduce) {
+  #scene .particle,.memory-card-inner {animation:none!important;transition:none!important;}
+  .field .launchmsg {animation:none;}
+}

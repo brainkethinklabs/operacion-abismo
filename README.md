@@ -31,3 +31,9 @@ La prueba usa los seis clips optimizados en `Arte/preview-videos/`. La portada r
 Los MP4 publicados no contienen pista de audio. Los videos se asignan bajo demanda con `preload="none"`; al abandonar una escena, se pausa y se suelta el origen. La portada intenta autoplay y vuelve a intentarlo al primer toque o al regresar a la pestaña. El JPG correspondiente sirve de poster/fallback. Las escenas 02–08 conservan el arte actual hasta recibir sus videos.
 
 Para revisar la publicación: abrir la página en el celular, pulsar **Iniciar expedición**, avanzar hasta 7.680 m para la escena 09, y abrir los visores de 200 m, 1.000 m y 7.902 m. La portada permite comprobar el clip 01. Los videos van mudos para permitir autoplay móvil; el audio de la experiencia sigue separado y los controles del juego quedan por encima del fondo.
+
+## Pulido del recorrido y minijuegos · v1.4.0
+
+La entrada ahora pasa a un fondo oceánico limpio: elimina la foto del barco y la caída duplicada del submarino. La ola queda para entrar y salir de los visores y el cierre. La inmersión suma tres capas ligeras de partículas con velocidades distintas.
+
+El plancton dura 10 segundos y pide cinco capturas válidas; incluye plástico, detrito, roca y burbujas como distractores. La canastilla se mueve directamente con el dedo y debe recoger cinco partículas orgánicas de tamaños y velocidades variadas. El laboratorio hadal reemplaza el escaneo por memoria: 12 láminas para encontrar seis pares.
