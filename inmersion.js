@@ -34,6 +34,30 @@ function waterZone(metres){
 
 const backgrounds=new Map();
 let requestedBg='', fadingBg=null;
+// Paint the original MP4 frames above the native media layer on the menu.
+// This keeps Safari's native play overlay out of the composition; no substitute clip.
+let menuFrame=0,menuSurfaceToken=0;
+function setMenuVideoSurface(active){
+  cancelAnimationFrame(menuFrame);menuFrame=0;
+  const token=++menuSurfaceToken,canvas=$('menuSurface'),video=$('sceneVideo');
+  canvas.hidden=!active;if(!active)return;
+  const context=canvas.getContext('2d',{alpha:false});
+  canvas.width=720;canvas.height=1280;
+  context.fillStyle='#061923';context.fillRect(0,0,720,1280);
+  let lastTime=-1,lastDraw=0,painted=false;
+  // The video's existing poster is shown only until a real video frame is available.
+  const poster=new Image();poster.src=PREVIEW_SCENES.menu.poster;
+  poster.onload=()=>{if(token===menuSurfaceToken&&!painted)context.drawImage(poster,0,0,720,1280)};
+  function draw(now){
+    if(token!==menuSurfaceToken)return;
+    if(!document.hidden&&video.dataset.key==='menu'&&video.readyState>=2&&
+      (video.currentTime!==lastTime||!painted)&&now-lastDraw>=40){
+      context.drawImage(video,0,0,720,1280);lastTime=video.currentTime;lastDraw=now;painted=true;
+    }
+    menuFrame=requestAnimationFrame(draw);
+  }
+  menuFrame=requestAnimationFrame(draw);
+}
 const PREVIEW_SCENES={
   scene02:{src:'Arte/preview-videos/02-descenso-200m.mp4',poster:'Arte/preview-videos/02-estacion-200m.jpg'},
   menu:{src:'Arte/preview-videos/01-menu-pacifico.mp4',poster:'Arte/preview-videos/01-menu-pacifico.jpg'},
@@ -71,6 +95,7 @@ function revealFilm(video){
 function setSceneVideo(key,holdTime=null){
   const video=$('sceneVideo');
   if(!video)return Promise.resolve(false);
+  if((key==='menu')!==!$('menuSurface').hidden)setMenuVideoSurface(key==='menu');
   if(!key||!PREVIEW_SCENES[key]){
     filmGeneration++;video.pause();video.removeAttribute('src');video.load();
     video.dataset.key='';video.dataset.active='false';$('filmBridge').hidden=true;
@@ -153,6 +178,8 @@ function playScene02Segment(endTime,done,progress=()=>{}){
   return playFilmSegment('scene02',state==='launch'?0:introTime(depth),endTime,done,progress);
 }
 document.addEventListener('pointerdown',resumeSceneVideo,{passive:true});
+document.addEventListener('touchend',resumeSceneVideo,{passive:true});
+document.addEventListener('click',resumeSceneVideo,{passive:true});
 window.addEventListener('pageshow',resumeSceneVideo);
 $('sceneVideo').addEventListener('canplay',resumeSceneVideo);
 document.addEventListener('visibilitychange',()=>{

@@ -15,7 +15,7 @@ function updateOceanLighting(){
     w=innerWidth;h=innerHeight;const ratio=Math.min(1.5,devicePixelRatio||1);
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);
     baseCount=Math.min(68,Math.max(32,Math.round(w*h/9000)));
-    particles=Array.from({length:Math.round(baseCount*1.3)},()=>({
+    particles=Array.from({length:Math.round(baseCount*2)},()=>({
       x:random(),y:random(),layer:random(),phase:random()*6.28,radius:.35+random()*.9
     }));
   }
@@ -28,13 +28,13 @@ function updateOceanLighting(){
       for(let i=0;i<(moving?baseCount:particles.length);i++){
         const p=particles[i];
         if(!reduced){
-          p.y-=(moving?18+44*p.layer:3+6*p.layer)*dt/h;
+          p.y-=(moving?18+44*p.layer:4+8*p.layer)*dt/h;
           p.x+=Math.sin(now*.00024+p.phase)*dt*(.002+.004*p.layer);
           if(p.y<-.02){p.y=1.02;p.x=random()}
           if(p.x<-.02)p.x=1.02;if(p.x>1.02)p.x=-.02;
         }
         const illumination=Math.max(.12,1-Math.hypot((p.x-.2)*1.1,(p.y-.43)*1.7));
-        ctx.fillStyle='rgba(183,210,209,'+((.12+p.layer*.2)*(.65+illumination*.6)*(1-.25*z)).toFixed(3)+')';
+        ctx.fillStyle='rgba(183,210,209,'+((.12+p.layer*.2)*(.65+illumination*.6)*(moving?1:1.18)*(1-.25*z)).toFixed(3)+')';
         if(moving&&!reduced&&p.layer>.72){
           const x=p.x*w,y=p.y*h,length=9+p.layer*16;
           const streak=ctx.createLinearGradient(x,y,x+2,y+length);

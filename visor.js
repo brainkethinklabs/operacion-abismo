@@ -1,7 +1,8 @@
+const MEMORY_LIMIT=20;
 const fieldRules={
   moving:'Tienes 10 segundos. Toca el plancton para sumar 1. La basura, las rocas y otros distractores restan 1. Termina con al menos 5 puntos.',
   sort:'Pon el dedo sobre la canastilla y deslízala. Reúne 5 partículas orgánicas. Cada roca o burbuja te descuenta una muestra.',
-  match:'Tienes 15 segundos. Encuentra los 6 pares entre las 12 láminas. El tiempo comienza después del 3, 2, 1.'
+  match:`Tienes ${MEMORY_LIMIT} segundos. Encuentra los 6 pares entre las 12 láminas. El tiempo comienza después del 3, 2, 1.`
 };
 const plankton=['Copépodo calanoide','Copépodo ciclopoide','Cadena de diatomeas','Dinoflagelado','Larva de kril','Radiolario'];
 const planktonDistractors=[
@@ -80,7 +81,7 @@ function openField(m){
     }
     $('begin').before(legend);
   }
-  $('clock').textContent=hunt?'10,0 s':lab?'15,0 s':'';
+  $('clock').textContent=hunt?'10,0 s':lab?MEMORY_LIMIT+',0 s':'';
   $('hits').textContent='0 / '+(hunt?5:lab?6:5);
   typeDiscovery(document.querySelector('.coach p'));
   $('begin').onclick=beginCountdown;
@@ -207,7 +208,7 @@ function startField(f){
       if(f.last!==null)f.time+=(now-f.last)/1000;
       f.last=now;
       if(f.hunt||f.lab){
-        const remaining=Math.max(0,(f.lab?15:10)-f.time);
+        const remaining=Math.max(0,(f.lab?MEMORY_LIMIT:10)-f.time);
         const clock=remaining.toFixed(1).replace('.',',')+' s';
         if(clock!==lastClock){$('clock').textContent=clock;lastClock=clock}
         $('clock').classList.toggle('urgent',remaining<=5);
@@ -260,7 +261,7 @@ function showMemory(){
 }
 function revealMemoryCard(f,card,button){
   if(!f.live||field!==f||document.hidden)return;
-  if(f.time+(f.last===null?0:(performance.now()-f.last)/1000)>=15){$('clock').textContent='0,0 s';finishField(false);return}
+  if(f.time+(f.last===null?0:(performance.now()-f.last)/1000)>=MEMORY_LIMIT){$('clock').textContent='0,0 s';finishField(false);return}
   if(f.locked||card.revealed||card.matched)return;
   card.revealed=true;f.openCards.push(card);button.classList.add('revealed');
   button.setAttribute('aria-label',card.label);button.setAttribute('aria-pressed','true');sound('tap');

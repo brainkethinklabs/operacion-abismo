@@ -1,4 +1,4 @@
-"""Autoplay without gestures, denser snow and the real 15-second memory limit."""
+"""Autoplay without gestures, denser snow and the real 20-second memory limit."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     # Do not evaluate page JS before this snapshot: CDP evaluation can activate the page.
     page.wait_for_timeout(3500)
     assert page.evaluate('window.firstMenuPlayback')=={'gesture':False,'muted':True,'inline':True,'controls':False}
-    assert page.locator('meta[name=application-version]').get_attribute('content')=='1.7.1'
+    assert page.locator('meta[name=application-version]').get_attribute('content')=='1.7.2'
     page.wait_for_function("$('sceneVideo').currentTime>.3&&!$('sceneVideo').paused")
     before=page.evaluate("$('sceneVideo').currentTime")
     page.wait_for_timeout(500)
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     print('Basket: at least five objects emitted in 2.1 s, multiple active sizes/speeds',flush=True)
 
     page.evaluate("()=>{stage=5;depth=7902;question=0;state='quiz';render(false)}")
-    assert page.locator('#clock').inner_text()=='15,0 s'
+    assert page.locator('#clock').inner_text()=='20,0 s'
     page.get_by_role('button',name='Listo',exact=True).tap()
     page.wait_for_timeout(1100)
     assert page.evaluate('!field.live&&field.time===0')
@@ -42,7 +42,7 @@ with sync_playwright() as pw:
     before=page.evaluate('field.time');page.wait_for_timeout(300)
     assert page.evaluate('field.time')==before
     page.evaluate("()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))}")
-    page.wait_for_function('field.time>14.3',timeout=20000)
+    page.wait_for_function('field.time>19.3',timeout=20000)
     # A pending mismatch must not replace the timeout result after the deadline.
     pair=page.evaluate('field.cards.map(c=>c.pair)')
     other=next(i for i,p in enumerate(pair) if p!=pair[0])
@@ -54,16 +54,16 @@ with sync_playwright() as pw:
     assert page.evaluate('completed')==0
     page.wait_for_timeout(800)
     assert page.locator('.field-result').count()==1
-    print('Memory: countdown excluded; 15 active seconds expire without credit; mismatch cleaned up',flush=True)
+    print('Memory: countdown excluded; 20 active seconds expire without credit; mismatch cleaned up',flush=True)
 
     page.get_by_role('button',name='Volver a intentar',exact=True).tap()
     assert page.evaluate('field.time===0&&field.hits===0')
-    assert page.locator('#clock').inner_text()=='15,0 s'
+    assert page.locator('#clock').inner_text()=='20,0 s'
     page.wait_for_function('field.live')
     pairs=page.evaluate('field.cards.map(c=>c.pair)')
     for pair in range(6):
         for i in [i for i,p in enumerate(pairs) if p==pair]:page.locator('.memory-card').nth(i).tap()
-    assert page.evaluate('completed===1&&!field.live&&field.time<15')
+    assert page.evaluate('completed===1&&!field.live&&field.time<20')
     page.get_by_role('button',name='Continuar →',exact=True).tap()
     page.wait_for_function('!waveBusy&&!field')
     page.wait_for_function("$('sceneVideo').readyState>=2&&!$('sceneVideo').seeking")
