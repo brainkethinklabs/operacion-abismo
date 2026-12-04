@@ -86,7 +86,7 @@ function setSceneVideo(key,holdTime=null){
   video.dataset.key=key;video.dataset.hold=holdTime===null?'false':'true';
   video.loop=key==='menu';video.muted=true;video.defaultMuted=true;video.playsInline=true;
   video.autoplay=holdTime===null;video.controls=false;
-  video.preload=holdTime===null?'metadata':'auto';
+  video.preload='auto';
   video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
   if(holdTime!==null)video.pause();
   filmReady=new Promise(resolve=>{
@@ -112,7 +112,8 @@ function setSceneVideo(key,holdTime=null){
     }
     const timeout=setTimeout(()=>finish(false),7000);
     events.forEach(e=>video.addEventListener(e,check));
-    if(changed){video.src=clip.src;video.load()}
+    // Keep the declarative menu autoplay request alive during initial setup.
+    if(changed&&video.getAttribute('src')!==clip.src){video.src=clip.src;video.load()}
     check();
   });
   if(holdTime===null)playSceneVideo(video,key);
@@ -152,6 +153,8 @@ function playScene02Segment(endTime,done,progress=()=>{}){
   return playFilmSegment('scene02',state==='launch'?0:introTime(depth),endTime,done,progress);
 }
 document.addEventListener('pointerdown',resumeSceneVideo,{passive:true});
+window.addEventListener('pageshow',resumeSceneVideo);
+$('sceneVideo').addEventListener('canplay',resumeSceneVideo);
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){$('sceneVideo')?.pause();$('visorVideo')?.pause()}
   else resumeSceneVideo();

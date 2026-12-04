@@ -1,7 +1,7 @@
 const fieldRules={
   moving:'Tienes 10 segundos. Toca el plancton para sumar 1. La basura, las rocas y otros distractores restan 1. Termina con al menos 5 puntos.',
   sort:'Pon el dedo sobre la canastilla y deslízala. Reúne 5 partículas orgánicas. Cada roca o burbuja te descuenta una muestra.',
-  match:'Memoriza las 12 láminas y encuentra los 6 pares de organismos y estructuras del mundo hadal.'
+  match:'Tienes 15 segundos. Encuentra los 6 pares entre las 12 láminas. El tiempo comienza después del 3, 2, 1.'
 };
 const plankton=['Copépodo calanoide','Copépodo ciclopoide','Cadena de diatomeas','Dinoflagelado','Larva de kril','Radiolario'];
 const planktonDistractors=[
@@ -80,7 +80,7 @@ function openField(m){
     }
     $('begin').before(legend);
   }
-  $('clock').textContent=hunt?'10,0 s':'';
+  $('clock').textContent=hunt?'10,0 s':lab?'15,0 s':'';
   $('hits').textContent='0 / '+(hunt?5:lab?6:5);
   typeDiscovery(document.querySelector('.coach p'));
   $('begin').onclick=beginCountdown;
@@ -198,21 +198,23 @@ function addTarget(f){
 }
 function startField(f){
   f.live=true;$('gate').hidden=true;
-  if(f.lab){showMemory();return}
-  if(!f.hunt)deployNet(f);
+  if(f.lab)showMemory();
+  if(!f.hunt&&!f.lab){deployNet(f);addTarget(f);f.next=.22;}
   let lastClock='';
   function step(now){
     if(field!==f||!f.live)return;
     if(!document.hidden){
       if(f.last!==null)f.time+=(now-f.last)/1000;
       f.last=now;
-      if(f.hunt){
-        const remaining=Math.max(0,10-f.time);
+      if(f.hunt||f.lab){
+        const remaining=Math.max(0,(f.lab?15:10)-f.time);
         const clock=remaining.toFixed(1).replace('.',',')+' s';
         if(clock!==lastClock){$('clock').textContent=clock;lastClock=clock}
-        if(remaining===0){finishField(f.hits>=5);return}
+        $('clock').classList.toggle('urgent',remaining<=5);
+        if(remaining===0){finishField(f.hits>=(f.lab?6:5));return}
       }
-      if(f.time>=f.next){addTarget(f);f.next=f.time+(f.hunt?(f.hits<5?.48:.41):.66)}
+      if(f.lab){f.frame=requestAnimationFrame(step);return}
+      if(f.time>=f.next){addTarget(f);f.next=f.time+(f.hunt?(f.hits<5?.48:.41):.42)}
       for(const n of [...$('targets').children]){
         const item=n.spec,p=(f.time-item.birth)/item.life;
         if(p>=1){n.remove();continue}
@@ -257,7 +259,9 @@ function showMemory(){
   $('fieldNav').replaceChildren();$('msg').textContent='Encuentra los 6 pares · 12 láminas.';
 }
 function revealMemoryCard(f,card,button){
-  if(!f.live||field!==f||f.locked||card.revealed||card.matched)return;
+  if(!f.live||field!==f||document.hidden)return;
+  if(f.time+(f.last===null?0:(performance.now()-f.last)/1000)>=15){$('clock').textContent='0,0 s';finishField(false);return}
+  if(f.locked||card.revealed||card.matched)return;
   card.revealed=true;f.openCards.push(card);button.classList.add('revealed');
   button.setAttribute('aria-label',card.label);button.setAttribute('aria-pressed','true');sound('tap');
   if(f.openCards.length<2)return;
@@ -289,7 +293,7 @@ function finishField(win){
   const summary=f.hunt?f.hits+' puntos finales · '+f.types.size+' tipos observados · racha de '+f.best:
     f.lab?'6 pares encontrados en '+f.attempts+' intentos. Las láminas son material educativo ilustrativo.':'5 partículas orgánicas recogidas.';
   const progress=f.hunt?f.hits+' de 5 puntos necesarios.':f.lab?f.hits+' de 6 pares.':f.hits+' de 5 partículas orgánicas.';
-  gate.innerHTML='<section class="field-result"><h2>'+(win?'¡Registro completo!':'Inténtalo otra vez')+'</h2><p>'+(win?summary:'Registraste '+progress)+'</p><button id="begin" class="primary">'+(win?'Continuar →':'Volver a intentar')+'</button></section>';
+  gate.innerHTML='<section class="field-result"><h2>'+(win?'¡Registro completo!':f.lab?'Se acabó el tiempo':'Inténtalo otra vez')+'</h2><p>'+(win?summary:'Registraste '+progress)+'</p><button id="begin" class="primary">'+(win?'Continuar →':'Volver a intentar')+'</button></section>';
   if(win){correct=true;completed++;sound('success');$('begin').onclick=advance}
   else $('begin').onclick=()=>{openField(f.m);beginCountdown()};
 }

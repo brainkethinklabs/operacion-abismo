@@ -272,6 +272,10 @@ html { -webkit-text-size-adjust:100%;text-size-adjust:100%; }
 #rig .beam {transition:opacity .4s;opacity:calc(.48 + var(--thrust,0) * .22);}
 .engine:before {content:"";position:absolute;left:-1px;top:-4px;width:54px;height:12px;border-radius:50%;transform:rotate(-12deg);background:linear-gradient(90deg,#c0e6ee40,transparent);filter:blur(3px);}
 @keyframes hydrostatic-trim {0%,100%{translate:0 -1px;rotate:-.25deg}50%{translate:1px 2px;rotate:.25deg}}
+@keyframes station-trim {0%,100%{translate:-1px -2px;rotate:-.5deg}50%{translate:1.5px 2.5px;rotate:.5deg}}
+#scene.stationary #rig .hull {animation:station-trim 7.5s ease-in-out infinite;}
+#sceneVideo::-webkit-media-controls,#sceneVideo::-webkit-media-controls-start-playback-button {display:none!important;-webkit-appearance:none;}
+.field #clock.urgent {color:#ffe1a0;box-shadow:inset 0 0 0 1px #e9c57a66;}
 @media(max-height:690px) and (orientation:portrait) {
   #app.menu .hero {padding:9px 12px;margin-bottom:2px;}
   #app.menu .brand-logo {max-height:12dvh;}

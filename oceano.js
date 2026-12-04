@@ -9,12 +9,13 @@ function updateOceanLighting(){
 // Small, non-repeating suspended particles; no canvas filters or large textures.
 (()=>{
   const canvas=$('marineParticles'),scene=$('scene'),ctx=canvas.getContext('2d');
-  let w=0,h=0,last=0,frame=0,particles=[],seed=4817;
+  let w=0,h=0,last=0,frame=0,particles=[],baseCount=0,seed=4817;
   const random=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
   function resize(){
     w=innerWidth;h=innerHeight;const ratio=Math.min(1.5,devicePixelRatio||1);
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);
-    particles=Array.from({length:Math.min(68,Math.max(32,Math.round(w*h/9000)))},()=>({
+    baseCount=Math.min(68,Math.max(32,Math.round(w*h/9000)));
+    particles=Array.from({length:Math.round(baseCount*1.3)},()=>({
       x:random(),y:random(),layer:random(),phase:random()*6.28,radius:.35+random()*.9
     }));
   }
@@ -24,7 +25,8 @@ function updateOceanLighting(){
     if(!scene.hidden){
       ctx.clearRect(0,0,w,h);
       const moving=state==='descent',z=Math.min(1,depth/8000);
-      for(const p of particles){
+      for(let i=0;i<(moving?baseCount:particles.length);i++){
+        const p=particles[i];
         if(!reduced){
           p.y-=(moving?18+44*p.layer:3+6*p.layer)*dt/h;
           p.x+=Math.sin(now*.00024+p.phase)*dt*(.002+.004*p.layer);
