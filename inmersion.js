@@ -37,58 +37,125 @@ let requestedBg='', fadingBg=null;
 const PREVIEW_SCENES={
   scene02:{src:'Arte/preview-videos/02-descenso-200m.mp4',poster:'Arte/preview-videos/02-estacion-200m.jpg'},
   menu:{src:'Arte/preview-videos/01-menu-pacifico.mp4',poster:'Arte/preview-videos/01-menu-pacifico.jpg'},
-  scene09:{src:'Arte/preview-videos/09-d06-terraza.mp4',poster:'Arte/preview-videos/09-d06-terraza.jpg'},
-  scene10:{src:'Arte/preview-videos/10-d07-fondo-hadal.mp4',poster:'Arte/preview-videos/10-d07-fondo-hadal.jpg'}
+  journey:{src:'Arte/preview-videos/03-recorrido-200-8000-v16.mp4',poster:'Arte/preview-videos/03-recorrido-inicio-v16.jpg'}
 };
-function setSceneVideo(key){
-  const video=$('sceneVideo');
-  if(!video)return;
-  if(!key||!PREVIEW_SCENES[key]){
-    if(video.dataset.key){video.pause();video.removeAttribute('src');video.load();}
-    video.dataset.key='';video.dataset.active='false';return;
+// Stops are editorial anchors, not physical descent speed or measured bathymetry.
+const DIVE_CUES=[[200,0],[600,4.7],[1000,9.45],[2500,14.3],[4000,19.16],
+  [5000,21.3],[6000,23.2],[6840,26.1],[7680,28.86],[7791,31.25],
+  [7902,33.8],[7951,36.3],[8000,39.08]];
+function journeyTime(metres){
+  if(metres<=200)return 0;
+  for(let i=1;i<DIVE_CUES.length;i++){
+    const [d,t]=DIVE_CUES[i],[a,b]=DIVE_CUES[i-1];
+    if(metres<=d)return b+(t-b)*(metres-a)/(d-a);
   }
-  if(video.dataset.key===key){if(video.paused&&video.dataset.hold!=='true')playSceneVideo(video,key);return;}
-  const clip=PREVIEW_SCENES[key];
-  video.dataset.active='false';video.pause();video.poster=clip.poster;video.dataset.key=key;video.dataset.hold='false';video.loop=key!=='scene02';
-  video.addEventListener('playing',()=>{if(video.dataset.key===key)video.dataset.active='true'},{once:true});
-  video.addEventListener('error',()=>{if(video.dataset.key===key)video.dataset.active='false'},{once:true});
-  video.muted=true;video.defaultMuted=true;video.autoplay=true;video.controls=false;
-  video.setAttribute('muted','');video.setAttribute('autoplay','');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
-  video.src=clip.src;video.load();
-  playSceneVideo(video,key);
+  return DIVE_CUES.at(-1)[1];
+}
+function introTime(metres){return metres<=100?4+metres*.04:8+(metres-100)*.0595}
+let filmGeneration=0,filmReady=Promise.resolve(true),segmentGeneration=0,bridgeAnimation;
+function captureFilmBridge(video){
+  const canvas=$('filmBridge');bridgeAnimation?.cancel();
+  if(video.readyState<2||video.dataset.active!=='true'){canvas.hidden=true;return}
+  canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+  canvas.getContext('2d').drawImage(video,0,0);canvas.style.opacity='1';canvas.hidden=false;
+}
+function revealFilm(video){
+  video.dataset.active='true';
+  const canvas=$('filmBridge');
+  if(canvas.hidden)return;
+  if(bridgeAnimation?.playState==='running')return;
+  if(reduced){canvas.hidden=true;return}
+  bridgeAnimation=canvas.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease-in-out',fill:'forwards'});
+  bridgeAnimation.onfinish=()=>{canvas.hidden=true};
+}
+function setSceneVideo(key,holdTime=null){
+  const video=$('sceneVideo');
+  if(!video)return Promise.resolve(false);
+  if(!key||!PREVIEW_SCENES[key]){
+    filmGeneration++;video.pause();video.removeAttribute('src');video.load();
+    video.dataset.key='';video.dataset.active='false';$('filmBridge').hidden=true;
+    return Promise.resolve(false);
+  }
+  const changed=video.dataset.key!==key;
+  if(!changed&&holdTime===null){if(video.paused)playSceneVideo(video,key);return filmReady}
+  if(!changed&&video.readyState>=2&&!video.seeking&&Math.abs(video.currentTime-(holdTime??0))<.09){
+    video.dataset.hold='true';video.pause();return Promise.resolve(true);
+  }
+  const generation=++filmGeneration,clip=PREVIEW_SCENES[key];
+  if(changed){captureFilmBridge(video);video.dataset.active='false';video.pause();video.poster=clip.poster;}
+  video.dataset.key=key;video.dataset.hold=holdTime===null?'false':'true';
+  video.loop=key==='menu';video.muted=true;video.defaultMuted=true;video.playsInline=true;
+  video.autoplay=holdTime===null;video.controls=false;
+  video.preload=holdTime===null?'metadata':'auto';
+  video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
+  if(holdTime!==null)video.pause();
+  filmReady=new Promise(resolve=>{
+    let sought=false,settled=false;
+    const events=['loadedmetadata','loadeddata','canplay','seeked','error'];
+    function finish(ok){
+      if(settled)return;settled=true;clearTimeout(timeout);events.forEach(e=>video.removeEventListener(e,check));
+      if(generation===filmGeneration){
+        if(ok)revealFilm(video);
+        else {video.dataset.active='false';$('filmBridge').hidden=true;}
+      }
+      resolve(ok);
+    }
+    function check(){
+      if(generation!==filmGeneration){finish(false);return}
+      if(video.error){finish(false);return}
+      if(video.readyState<1)return;
+      if(holdTime!==null&&!sought){
+        sought=true;const t=Math.min(holdTime,Math.max(0,video.duration-.06));
+        if(Math.abs(video.currentTime-t)>.05){video.currentTime=t;return}
+      }
+      if(video.readyState>=2&&!video.seeking)finish(true);
+    }
+    const timeout=setTimeout(()=>finish(false),7000);
+    events.forEach(e=>video.addEventListener(e,check));
+    if(changed){video.src=clip.src;video.load()}
+    check();
+  });
+  if(holdTime===null)playSceneVideo(video,key);
+  return filmReady;
 }
 function playSceneVideo(video,key){
-  if(video.dataset.hold==='true')return;
-  const attempt=video.play();
-  if(attempt?.then)attempt.then(()=>{if(video.dataset.key===key)video.dataset.active='true'}).catch(()=>{if(video.dataset.key===key)video.dataset.active='false'});
+  if(video.dataset.hold==='true'||video.dataset.key!==key||document.hidden)return;
+  video.play().then(()=>{if(video.dataset.key===key&&video.readyState>=2)revealFilm(video)}).catch(()=>{});
 }
-function resumeSceneVideo(){const video=$('sceneVideo');if(video?.dataset.key&&video.paused)playSceneVideo(video,video.dataset.key)}
-
-// Advance with the decoded movie clock. Intentional holds survive taps/renders.
-function playScene02Segment(endTime,done,progress=()=>{}){
-  const video=$('sceneVideo');setSceneVideo('scene02');
-  const from=video.currentTime,expectedState=state;
-  let previous=from,stalled=0,last=performance.now();
-  video.dataset.hold='false';playSceneVideo(video,'scene02');
+function resumeSceneVideo(){
+  const video=$('sceneVideo');if(video?.dataset.key&&video.paused)playSceneVideo(video,video.dataset.key);
+  const visor=$('visorVideo');if(visor&&visor.paused&&!document.hidden)visor.play().catch(()=>{});
+}
+async function playFilmSegment(key,startTime,endTime,done,progress=()=>{}){
+  const token=++segmentGeneration,expectedState=state,video=$('sceneVideo');
+  const ready=await setSceneVideo(key,startTime);
+  if(token!==segmentGeneration||state!==expectedState)return;
+  if(!ready){progress(1);done();return}
+  let previous=video.currentTime,stalled=0,last=performance.now();
+  video.dataset.hold='false';playSceneVideo(video,key);
   function tick(now){
-    if(state!==expectedState||video.dataset.key!=='scene02')return;
+    if(token!==segmentGeneration||state!==expectedState||video.dataset.key!==key)return;
     const dt=Math.min(250,now-last);last=now;
     if(document.hidden){video.pause();anim=requestAnimationFrame(tick);return}
     const time=video.currentTime;
     stalled=time>previous+.001?0:stalled+dt;previous=time;
-    const p=Math.min(1,Math.max(0,(time-from)/Math.max(.01,endTime-from)));
+    const p=Math.min(1,Math.max(0,(time-startTime)/Math.max(.01,endTime-startTime)));
     progress(p);
     if(time>=endTime||video.ended||video.error||stalled>7000){
-      video.dataset.hold='true';video.pause();
-      if(video.error||stalled>7000){video.dataset.active='false';setBg('scene02still')}
-      progress(1);done();return;
+      video.dataset.hold='true';video.pause();progress(1);done();return;
     }
     anim=requestAnimationFrame(tick);
   }
   anim=requestAnimationFrame(tick);
 }
+function playScene02Segment(endTime,done,progress=()=>{}){
+  return playFilmSegment('scene02',state==='launch'?0:introTime(depth),endTime,done,progress);
+}
 document.addEventListener('pointerdown',resumeSceneVideo,{passive:true});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)resumeSceneVideo()});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){$('sceneVideo')?.pause();$('visorVideo')?.pause()}
+  else resumeSceneVideo();
+});
 function prepareBg(key){
   if(!backgrounds.has(key)){
     const image=new Image();
@@ -126,29 +193,13 @@ function drawDescent(progress){
   rig.style.setProperty('--blur',(0.32*velocity).toFixed(2)+'px');
 }
 function animateTo(next,done){
-  const from=depth, distance=next-from;
-  const duration=reduced?0:Math.round(800+Math.min(600,Math.sqrt(Math.abs(distance))*14));
-  target=next;state='descent';
-  prepareBg(waterZone(next));sound('descent');render();
-  if(stage===0&&!reduced){
-    const track=$('dive-track');
-    playScene02Segment(next<200?8:13.95,()=>{depth=next;done()},p=>{
-      depth=from+distance*p;paintDepth();drawDescent(p);
-      if(track)track.style.transform='scaleX('+p+')';
-    });return;
-  }
-  const start=performance.now(),track=$('dive-track');
-  function tick(now){
-    if(state!=='descent') return;
-    const t=duration?Math.min(1,(now-start)/duration):1;
-    const ease=t*t*t*(t*(t*6-15)+10);
-    depth=from+distance*ease;
-    paintDepth();drawDescent(reduced?0:t);
-    if(track) track.style.transform='scaleX('+ease+')';
-    if(!reduced) $('scene').style.setProperty('--water-rise',(-Math.sqrt(depth)*2.4).toFixed(1)+'px');
-    if(t>=.5) setBg(waterZone(next));
-    if(t<1) anim=requestAnimationFrame(tick);
-    else {depth=next;done()}
-  }
-  anim=requestAnimationFrame(tick);
+  const from=depth;
+  target=next;state='descent';prepareBg(waterZone(next));sound('descent');render();
+  if(reduced){depth=next;paintDepth();done();return}
+  const track=$('dive-track'),key=stage===0?'scene02':'journey';
+  const map=stage===0?introTime:journeyTime;
+  playFilmSegment(key,map(from),map(next),()=>{depth=next;drawDescent(0);done()},p=>{
+    depth=from+(next-from)*p;paintDepth();drawDescent(p);
+    if(track)track.style.transform='scaleX('+p+')';
+  });
 }

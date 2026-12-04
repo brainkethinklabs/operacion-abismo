@@ -299,3 +299,32 @@ html { -webkit-text-size-adjust:100%;text-size-adjust:100%; }
   .pressure-dial svg {width:64px;height:64px;}
   .depth-screen output {font-size:26px;}
 }
+
+/* v1.6 — continuous film, depth grading, natural suspended particles. */
+#sceneVideo.scene-video,#filmBridge {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;pointer-events:none;}
+#filmBridge[hidden] {display:none;}
+#app.is-ocean #sceneVideo,#app.is-ocean #filmBridge {filter:brightness(var(--ocean-light,1)) saturate(.87);}
+#sceneVideo.scene-video[data-active="true"] {opacity:1;}
+#depthAtmosphere {position:absolute;inset:0;z-index:-3;pointer-events:none;opacity:0;background:linear-gradient(150deg,#00172626,#010a19);}
+#app.is-ocean #depthAtmosphere {opacity:var(--water-veil,.1);}
+#app.sampling #depthAtmosphere,#app.sampling #filmBridge {visibility:hidden;}
+#marineParticles {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.is-ocean .deep {opacity:0;}
+.field #glass .visor-bg-video {opacity:1;filter:brightness(.85) saturate(.9);}
+.field #glass[data-depth="1000"] .visor-bg-video {filter:brightness(.7) saturate(.82);}
+.field #glass[data-depth="7902"] .visor-bg-video {filter:brightness(.6) saturate(.8);}
+.field .silt {opacity:.15;}
+#app .dialogue {grid-template-columns:clamp(120px,34vw,195px) minmax(0,1fr);gap:5px;}
+#app .guide {max-height:37dvh;filter:drop-shadow(0 5px 8px #00141c50);animation:guide-settle .65s cubic-bezier(.2,.7,.2,1) both;}
+#app .bubble {animation:guide-settle .38s ease-out both;}
+#app .coach>img {max-height:30dvh;width:110%;max-width:none;margin-left:-10%;}
+#rig .hull {animation:hydrostatic-trim 7.5s ease-in-out infinite;}
+#rig .submarine {transition:filter .6s ease;}
+#rig .beam {opacity:calc(.38 + var(--lamp-strength,.1) + var(--thrust,0) * .12);}
+#rig .engine {opacity:calc(var(--thrust,0) * var(--exhaust-density,1) * .6);}
+#rig .engine i {background:#b5ddd51a;border-color:#c3e3e433;}
+@keyframes guide-settle {from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+@media(max-width:350px) {#app .dialogue {grid-template-columns:116px minmax(0,1fr);}#app .bubble {padding:9px;}}
+@media(max-height:690px) and (orientation:portrait) {#app .guide {max-height:32dvh;}}
+@media(max-height:560px) and (orientation:landscape) {#app .dialogue {grid-template-columns:85px minmax(0,1fr);}#app .guide {max-height:34dvh;}}
+@media(prefers-reduced-motion:reduce) {#app .guide,#app .bubble {animation:none!important;}}

@@ -45,3 +45,9 @@ Los objetos incorrectos descuentan un punto en plancton y una muestra en la cana
 La consola combina profundidad, zona oceánica y un manómetro de presión exterior estimada: aproximadamente 805 bar a 8.000 m con el modelo de densidad constante. No es telemetría real ni presión de cabina. [Fuentes, supuestos y pruebas reproducibles](docs/IDENTIDAD_E_INSTRUMENTOS_15.md).
 
 La escena 2 incorpora el video entregado de descenso: 2,07 MB, sin audio, con entrada al agua y dos tramos sincronizados con el medidor. El final estable se sostiene en la estación de 200 m. Los siguientes fondos de profundidad siguen provisionales hasta recibir el resto de la secuencia.
+
+## Recorrido audiovisual completo · v1.6.0
+
+Los cuatro videos entregados forman ahora un descenso continuo de 200 a 8.000 m, con tres empalmes breves y pausas sincronizadas con los descubrimientos y estaciones. La copia móvil pesa 7,3 MB y no contiene audio. Se corrigió la asignación de videos de los tres visores: ahora reproducen sus fondos mientras el recorrido principal permanece detenido.
+
+La profundidad oscurece gradualmente el ambiente; las partículas tienen posiciones irregulares y paralaje. Se suavizaron el movimiento del casco, el motor y los efectos de interacción. La investigadora aparece más grande, el logo usa el PNG transparente aprobado y desaparecen los contadores de descubrimientos de las tarjetas. [Mapa de montaje, detalles y verificación](docs/RECORRIDO_AUDIOVISUAL_16.md).
