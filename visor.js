@@ -29,6 +29,7 @@ function closeField(){
     cancelAnimationFrame(field.frame);clearTimeout(field.scanTimer);
     field.resize.disconnect();field=null;
   }
+  const preview=$('visorVideo');if(preview){preview.pause();preview.removeAttribute('src');preview.load();preview.remove();}
   $('app').classList.remove('sampling');
 }
 function openField(m){
@@ -40,6 +41,13 @@ function openField(m){
     types:new Set(),samples:[],net:.5,zoom:false,lastHit:-Infinity,streak:0,best:0,scanTimer:0,scanning:false};
   field=f;
   const glass=$('glass');
+  const visorClips={
+    200:['11-visor-plancton.mp4','11-visor-plancton.jpg'],
+    1000:['12-visor-nieve-marina.mp4','12-visor-nieve-marina.jpg'],
+    7902:['13-visor-laboratorio-hadal.mp4','13-visor-laboratorio-hadal.jpg']
+  };
+  const clip=visorClips[m.depth];
+  if(clip){const video=document.createElement('video');video.id='visorVideo';video.className='visor-bg-video';video.muted=true;video.defaultMuted=true;video.loop=true;video.autoplay=true;video.playsInline=true;video.preload='none';video.poster='Arte/preview-videos/'+clip[1];video.setAttribute('aria-hidden','true');video.src='Arte/preview-videos/'+clip[0];glass.prepend(video);video.play().catch(()=>{});}
   function measure(){
     f.width=glass.clientWidth;f.height=glass.clientHeight;
     const instruments=glass.parentElement.querySelector('.instrument');

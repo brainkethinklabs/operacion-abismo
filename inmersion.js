@@ -33,6 +33,25 @@ function waterZone(metres){
 
 const backgrounds=new Map();
 let requestedBg='', fadingBg=null;
+const PREVIEW_SCENES={
+  menu:{src:'Arte/preview-videos/01-menu-pacifico.mp4',poster:'Arte/preview-videos/01-menu-pacifico.jpg'},
+  scene09:{src:'Arte/preview-videos/09-d06-terraza.mp4',poster:'Arte/preview-videos/09-d06-terraza.jpg'},
+  scene10:{src:'Arte/preview-videos/10-d07-fondo-hadal.mp4',poster:'Arte/preview-videos/10-d07-fondo-hadal.jpg'}
+};
+function setSceneVideo(key){
+  const video=$('sceneVideo');
+  if(!video)return;
+  if(reduced||!key||!PREVIEW_SCENES[key]){
+    if(video.dataset.key){video.pause();video.removeAttribute('src');video.load();}
+    video.dataset.key='';video.dataset.active='false';return;
+  }
+  if(video.dataset.key===key&&video.dataset.active==='true'&&!video.paused)return;
+  const clip=PREVIEW_SCENES[key];
+  video.dataset.active='false';video.pause();video.poster=clip.poster;video.dataset.key=key;
+  video.addEventListener('playing',()=>{if(video.dataset.key===key)video.dataset.active='true'},{once:true});
+  video.src=clip.src;video.load();
+  video.play().catch(()=>{if(video.dataset.key===key)video.dataset.active='false'});
+}
 function prepareBg(key){
   if(!backgrounds.has(key)){
     const image=new Image();
