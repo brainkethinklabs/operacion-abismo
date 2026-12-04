@@ -145,7 +145,7 @@ html { -webkit-text-size-adjust:100%;text-size-adjust:100%; }
   .catch-flash,.specimen-view.analyzing:after {animation:none;}
 }
 /* Temporary Seedance preview clips: active scene only, no global preload. */
-#sceneVideo.scene-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-4;opacity:0;pointer-events:none;transition:opacity .42s ease}
+#sceneVideo.scene-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:0;pointer-events:none;transition:opacity .42s ease}
 #sceneVideo.scene-video[data-active="true"]{opacity:.9}
 #app.sampling #sceneVideo{visibility:hidden}
 .field #glass .visor-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.84;z-index:0;pointer-events:none}

@@ -24,10 +24,10 @@ El plancton responde al primer contacto y registra rachas. La nieve marina sigue
 
 Las cuatro poses de la investigadora están disponibles en [PNG transparente](Retratos/). El juego carga las copias comprimidas desde la carpeta de arte.
 
-## Previsualización de videos por escena · v1.3.0
+## Previsualización de videos por escena · v1.3.1
 
 La prueba usa los seis clips optimizados en `Arte/preview-videos/`. La portada repite el Pacífico; el tramo de 7.680–7.902 m usa la escena 09 y el tramo desde 7.902 m usa la escena 10. Los tres minijuegos muestran en el visor sus fondos de plancton, nieve marina y laboratorio hadal.
 
-Los videos se asignan bajo demanda, en silencio y con `preload="none"`; al abandonar una escena, se pausa y se suelta el origen. El JPG correspondiente sirve de poster/fallback. En dispositivos con movimiento reducido se mantiene el fondo fijo. Las escenas 02–08 conservan el arte actual hasta recibir sus videos.
+Los MP4 publicados no contienen pista de audio. Los videos se asignan bajo demanda con `preload="none"`; al abandonar una escena, se pausa y se suelta el origen. La portada intenta autoplay y vuelve a intentarlo al primer toque o al regresar a la pestaña. El JPG correspondiente sirve de poster/fallback. Las escenas 02–08 conservan el arte actual hasta recibir sus videos.
 
 Para revisar la publicación: abrir la página en el celular, pulsar **Iniciar expedición**, avanzar hasta 7.680 m para la escena 09, y abrir los visores de 200 m, 1.000 m y 7.902 m. La portada permite comprobar el clip 01. Los videos van mudos para permitir autoplay móvil; el audio de la experiencia sigue separado y los controles del juego quedan por encima del fondo.

@@ -41,17 +41,27 @@ const PREVIEW_SCENES={
 function setSceneVideo(key){
   const video=$('sceneVideo');
   if(!video)return;
-  if(reduced||!key||!PREVIEW_SCENES[key]){
+  if(!key||!PREVIEW_SCENES[key]){
     if(video.dataset.key){video.pause();video.removeAttribute('src');video.load();}
     video.dataset.key='';video.dataset.active='false';return;
   }
-  if(video.dataset.key===key&&video.dataset.active==='true'&&!video.paused)return;
+  if(video.dataset.key===key){if(video.paused)playSceneVideo(video,key);return;}
   const clip=PREVIEW_SCENES[key];
   video.dataset.active='false';video.pause();video.poster=clip.poster;video.dataset.key=key;
   video.addEventListener('playing',()=>{if(video.dataset.key===key)video.dataset.active='true'},{once:true});
+  video.addEventListener('error',()=>{if(video.dataset.key===key)video.dataset.active='false'},{once:true});
+  video.muted=true;video.defaultMuted=true;video.autoplay=true;video.controls=false;
+  video.setAttribute('muted','');video.setAttribute('autoplay','');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
   video.src=clip.src;video.load();
-  video.play().catch(()=>{if(video.dataset.key===key)video.dataset.active='false'});
+  playSceneVideo(video,key);
 }
+function playSceneVideo(video,key){
+  const attempt=video.play();
+  if(attempt?.then)attempt.then(()=>{if(video.dataset.key===key)video.dataset.active='true'}).catch(()=>{if(video.dataset.key===key)video.dataset.active='false'});
+}
+function resumeSceneVideo(){const video=$('sceneVideo');if(video?.dataset.key&&video.paused)playSceneVideo(video,video.dataset.key)}
+document.addEventListener('pointerdown',resumeSceneVideo,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)resumeSceneVideo()});
 function prepareBg(key){
   if(!backgrounds.has(key)){
     const image=new Image();
